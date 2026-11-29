@@ -296,6 +296,7 @@ details.lec>summary .meta b{color:var(--moss-d)}
     <button class="tab" data-v="div" data-need="renderDiv">Diversity</button>
     <button class="tab" data-v="pests" data-need="renderPests">Pests</button>
     <button class="tab" data-v="hpr" data-need="renderHpr">Host plant resistance</button>
+    <button class="tab" data-v="animals" data-need="renderAnimals">Animal systems</button>
     <button class="tab" data-v="big" data-need="renderBig">Big picture</button>
   </div>
 
@@ -316,6 +317,7 @@ details.lec>summary .meta b{color:var(--moss-d)}
   <div class="view" id="v-div"><div id="div"></div></div>
   <div class="view" id="v-pests"><div id="pests"></div></div>
   <div class="view" id="v-hpr"><div id="hpr"></div></div>
+  <div class="view" id="v-animals"><div id="animals"></div></div>
   <div class="view" id="v-big"><div id="big"></div></div>
 
   <div class="foot">Ecology Field Guide IV · built from your Module 4 lecture transcripts (4.1 to 4.12) and your Quiz 12 to 14 banks · your ticks stay on this device</div>
@@ -1607,6 +1609,57 @@ function renderHpr(){
  host.querySelectorAll('[data-go]').forEach(function(b){ b.addEventListener('click',function(){ goLec(b.getAttribute('data-go')); }); });
 }
 
+var ANDEC="Decode the name: agro = crops, silvo = trees, pastoral = animals on pasture. Add the parts and you have the system.";
+var ANHIST=[
+ {t:"Hunter-gatherers",s:"People followed large wild herds across the plains and hunted as needed."},
+ {t:"Pastoral nomadism",s:"People move through the landscape with domesticated herds (sheep, goats), turning inedible plants into animal food. Still lived today in harsh lands of the Middle East where no other farming works."},
+ {t:"Managed grazing",s:"With permanent settlements, animals are confined to specific natural areas instead of followed. Still common: grazing on Bureau of Land Management public lands in the US West. \"Domesticated animals feeding in natural areas\" = True."},
+ {t:"Planted pasture",s:"People plant grasses, grains or legumes specifically to feed the animals."},
+ {t:"Integrated animal-crop systems",s:"Animals and crops on one farm, feeding each other. Every civilization studied had these; no documented crops-only system (Mayans included)."}
+];
+var ANTYPES=[
+ {t:"Agropastoral",parts:"crops + animals",lec:"4.11",s:"A rotation that alternates a food crop with a grazed forage crop: field crop one season, forage the next.",e:"The forage doubles as a cover crop (fewer weeds and pests) and feeds the livestock."},
+ {t:"Agrosilviculture",parts:"crops + trees",lec:"4.7",s:"Annual crops grown with trees. No animals.",e:"Alley cropping: maize between rows of Leucaena."},
+ {t:"Silvopastoral",parts:"trees + animals",lec:"4.7",s:"Trees combined with pasture and animal production.",e:"Cattle browsing Leucaena or moringa (nitrogen-rich leaves, good forage) in a living fence."},
+ {t:"Agrosilvopastoral",parts:"crops + trees + animals",lec:"4.7",s:"All three together: an annual crop, trees and animals in one system. (In 4.7 she says \"silvopastoral\" twice; the second one, with all three, is agrosilvopastoral.)",e:"The Dehesa in Spain (Quiz 14; not in the lectures): oak woodland grazed by pigs, cattle or sheep, with cereal crops."},
+ {t:"Rice-fish (aquaculture)",parts:"crops + fish",lec:"4.11",s:"Fish raised in the rice paddies.",e:"The fish control algae, weedy plants and pests."},
+ {t:"Rice-duck or goose (waterfowl)",parts:"crops + birds",lec:"4.11",s:"Ducks or geese kept with crops, most often in rice paddies.",e:"They control weeds, pest insects and invertebrates."},
+ {t:"CAFO (the contrast)",parts:"animals only, confined",lec:"4.11",s:"Concentrated animal feeding operation: industrialized rearing of animals in confined areas. Not integrated.",e:"Feed grown on arable land, manure concentrated (nutrient pollution), greenhouse gas in the production phase."}
+];
+var ANQ=[
+ ["Corn this summer, then cattle grazing a forage crop on the same field next season. Which system?","Agropastoral: crops + animals in rotation."],
+ ["Maize grown in alleys between rows of Leucaena trees, no animals.","Agrosilviculture: crops + trees."],
+ ["Cattle grazing a pasture under scattered trees.","Silvopastoral: trees + animals."],
+ ["The Dehesa in Spain: trees, crops and grazing animals together.","Agrosilvopastoral: all three. (Quiz 14)"],
+ ["People moving through a harsh landscape with their sheep and goats.","Pastoral nomadism."],
+ ["Cattle confined to a specific natural area, like BLM public land. True or false: this is managed grazing.","True (your Quiz 14 Set 3 miss)."],
+ ["Put in order: planted pasture, pastoral nomadism, integrated systems, hunter-gatherers, managed grazing.","Hunter-gatherers, pastoral nomadism, managed grazing, planted pasture, integrated systems."],
+ ["Ducks in a rice paddy: what work do they do? Economic or ecological benefit?","They control weeds and pest insects: animals doing work and services = economic viability (Quiz 14)."],
+ ["Which of these is NOT an integrated system: rice-fish, agropastoral rotation, CAFO, silvopastoral?","CAFO."]
+];
+function renderAnimals(){
+ var host=byId('animals'); if(!host) return;
+ var h='<div class="oneliner" style="margin:22px 4px 14px">'+esc(ANDEC)+'</div>';
+ h+='<div class="sec" style="margin:22px 4px 8px">How animal agriculture developed (4.11)</div><div class="flow">';
+ ANHIST.forEach(function(b,i){
+   h+='<div class="fstep"><div class="fnum">'+(i+1)+'</div><div class="fbody"><h3>'+esc(b.t)+'</h3><p>'+esc(b.s)+'</p></div></div>';
+   if(i<ANHIST.length-1) h+='<div class="farrow" aria-hidden="true">&#8595;</div>';
+ });
+ h+='</div><div class="sec" style="margin:24px 4px 8px">Types of combined systems</div><div class="wkgrid">';
+ ANTYPES.forEach(function(c){
+   h+='<div class="wk2"><div class="wk2top"><span class="wk2lec">'+esc(c.lec)+'</span><span class="wk2tag">'+esc(c.parts)+'</span></div>';
+   h+='<h3>'+esc(c.t)+'</h3><p class="wk2ask">'+esc(c.s)+'</p><p class="wk2v"><b>Example.</b> '+esc(c.e)+'</p></div>';
+ });
+ h+='</div><div class="sec" style="margin:24px 4px 8px">Quick checks (tap to see the answer)</div><div class="threads">';
+ ANQ.forEach(function(q,i){
+   h+='<details class="thr divq"><summary><b>'+(i+1)+'.</b> '+esc(q[0])+'</summary><p style="margin:8px 0 2px">'+esc(q[1])+'</p></details>';
+ });
+ h+='</div><div class="wk2btns" style="margin:16px 4px"><button class="dbtn" data-go="4.11">Open 4.11 listen-along</button><button class="dbtn" data-go="4.7">Open 4.7 listen-along</button><button class="dbtn" data-drill="4.11">Drill 4.11 questions</button></div>';
+ host.innerHTML=h;
+ host.querySelectorAll('[data-drill]').forEach(function(b){ b.addEventListener('click',function(){ drillLec(b.getAttribute('data-drill')); }); });
+ host.querySelectorAll('[data-go]').forEach(function(b){ b.addEventListener('click',function(){ goLec(b.getAttribute('data-go')); }); });
+}
+
 </script>
 <script>
 /* ---------- interactive prompt types: sort, match, order, choice, tf, estimate ---------- */
@@ -1916,6 +1969,7 @@ function renderExtras(){
  if(typeof renderDiv==='function') renderDiv();
  if(typeof renderPests==='function') renderPests();
  if(typeof renderHpr==='function') renderHpr();
+ if(typeof renderAnimals==='function') renderAnimals();
  document.querySelectorAll('.tab[data-need]').forEach(function(t){ if(typeof window[t.getAttribute('data-need')]!=='function') t.style.display='none'; });
 }
 function restoreTab(){ if(state.tab && document.querySelector('.tab[data-v="'+state.tab+'"]') && document.querySelector('.tab[data-v="'+state.tab+'"]').style.display!=='none') showTab(state.tab); }
