@@ -293,7 +293,7 @@ details.lec>summary .meta b{color:var(--moss-d)}
     <button class="tab on" data-v="listen">Listen along</button>
     <button class="tab" data-v="quiz">Quiz</button>
     <button class="tab" data-v="weak" data-need="renderWeak">Weak spots</button>
-    <button class="tab" data-v="div" data-need="renderDiv">Diversity indexes</button>
+    <button class="tab" data-v="div" data-need="renderDiv">Diversity</button>
     <button class="tab" data-v="pests" data-need="renderPests">Pests</button>
     <button class="tab" data-v="big" data-need="renderBig">Big picture</button>
   </div>
@@ -1442,6 +1442,15 @@ function renderBig(){
  host.querySelectorAll('[data-go]').forEach(function(b){ b.addEventListener('click',function(){ goLec(b.getAttribute('data-go')); }); });
 }
 
+var DIMS=[
+ {t:"Species diversity",tag:"how many kinds",s:"Richness plus evenness: the part the indexes above measure.",e:"Corn monoculture vs a three sisters field."},
+ {t:"Genetic diversity",tag:"within and between species",s:"Variety in genes, both across species and inside one species (many cultivars vs one clone).",e:"One clonal banana with no sigatoka resistance; two susceptible potato varieties in the famine. Wild relatives hold more."},
+ {t:"Vertical diversity",tag:"layers",s:"The number of distinct layers stacked from the ground up. (She words it as \"horizontal layers\": layers that lie flat, stacked vertically.)",e:"Agroforestry: canopy trees, banana, cacao or coffee below, ground cover at the bottom."},
+ {t:"Horizontal diversity",tag:"spatial pattern",s:"How organisms are spread across the ground: spatial distribution and patchiness (heterogeneity).",e:"Strip vs mixed intercrop, hedgerows, weedy borders, a patchwork of fields."},
+ {t:"Structural diversity",tag:"number of niches",s:"How many niches (places and roles) the habitat offers. More structure = more niches to fill.",e:"Agroforestry splits the habitat so plants with different light and nutrient needs grow together (niche partitioning, WYM Quiz 13)."},
+ {t:"Functional diversity",tag:"complexity",s:"The complexity of the habitat: how many different jobs and interactions there are (who eats whom, who fixes nitrogen, who pollinates).",e:"Legumes fixing N, predators and parasitoids, pollinators, animals cycling residues. Indexes sort soil life into functional groups."},
+ {t:"Temporal diversity",tag:"over time",s:"Change over time, including cycles: what grows when, and how the system shifts through seasons and years.",e:"Rotations, relay cropping, cover crops, fallows."}
+];
 var DIVC=[
  {t:"Species richness",tag:"counts",s:"The number of species in a place. A corn monoculture has a richness of one crop.",k:"Richness alone says nothing about how many of each."},
  {t:"Species evenness",tag:"shares",s:"How equal the species are in relative abundance. Low evenness means one or a few species dominate, which is what conventional agriculture builds by design.",k:"Higher evenness = higher diversity, even with the same richness."},
@@ -1455,6 +1464,12 @@ var DIVC=[
  {t:"Limits of any index",tag:"the catch",s:"You have to identify the species. Easy for birds, plants or pests; hard in soil, where a single mite may have no species name and no known role. The fix: sort organisms into functional groups.",k:"Calculations are not on the test: \"we're not going to worry about calculating\" (4.2)."}
 ];
 var DIVQ=[
+ ["A coffee farm under banana and tall shade trees, with ground cover below. Which lens describes the layers?","Vertical diversity: the number of layers from ground to canopy."],
+ ["Which lens is \"the number of niches in a habitat\"?","Structural diversity."],
+ ["Corn this year, soybean next year, a cover crop in winter. Which lens?","Temporal diversity: change over time."],
+ ["A field with hedgerows, weedy borders and strips of different crops. Which lens describes the pattern on the ground?","Horizontal diversity: spatial distribution and heterogeneity."],
+ ["A farm has N-fixers, predators, pollinators and animals that recycle residues. Which lens?","Functional diversity: the complexity of roles and interactions."],
+ ["Ten potato cultivars vs one clone. Which lens, and why does it matter?","Genetic diversity (within one species). One clone can be wiped out by a single disease (late blight, the famine)."],
  ["Field A has four crops at 25% each. Field B has the same four at 85%, 5%, 5%, 5%. Same richness? Which has the higher Shannon and inverse Simpson?","Same richness (4). Field A is higher on both, because its evenness is higher; field B is dominated by one crop."],
  ["Corn, beans and squash planted in alternating strips. Alpha diversity: high or low? Beta?","Low alpha (each strip holds one crop), high beta (the strips differ). Mix them in the same rows and it flips: high alpha, low beta."],
  ["Which index ignores evenness?","Margalef. It counts species and individuals only. Shannon and Simpson both account for evenness."],
@@ -1467,11 +1482,17 @@ var DIVQ=[
 ];
 function renderDiv(){
  var host=byId('div'); if(!host) return;
- var h='<div class="oneliner" style="margin:22px 4px 14px">Lecture 4.2 in one card set: what diversity is made of, the three scales, and the three indexes she names (the same three as your book). She says you will not calculate them on the test, so know what each one counts and what it ignores.</div>';
+ var h='<div class="oneliner" style="margin:22px 4px 14px">Lecture 4.2 in one card set: what diversity is made of, the three scales, the three indexes she names (the same three as your book). She says you will not calculate them on the test, so know what each one counts and what it ignores. Below them: the seven lenses (dimensions) of diversity, then quick checks.</div>';
  h+='<div class="wkgrid">';
  DIVC.forEach(function(c){
    h+='<div class="wk2"><div class="wk2top"><span class="wk2lec">4.2</span><span class="wk2tag">'+esc(c.tag)+'</span></div>';
    h+='<h3>'+esc(c.t)+'</h3><p class="wk2ask">'+esc(c.s)+'</p><p class="wk2v"><b>Hold on to.</b> '+esc(c.k)+'</p></div>';
+ });
+
+ h+='</div><div class="sec" style="margin:24px 4px 8px">Lenses on diversity: the dimensions of ecological diversity (4.2)</div><div class="oneliner" style="margin:0 4px 12px">Beyond counting species, she lists the book\'s umbrella of ecological diversity. Each lens looks at the same farm from a different angle.</div><div class="wkgrid">';
+ DIMS.forEach(function(c){
+   h+='<div class="wk2"><div class="wk2top"><span class="wk2lec">4.2</span><span class="wk2tag">'+esc(c.tag)+'</span></div>';
+   h+='<h3>'+esc(c.t)+'</h3><p class="wk2ask">'+esc(c.s)+'</p><p class="wk2v"><b>On a farm.</b> '+esc(c.e)+'</p></div>';
  });
  h+='</div><div class="sec" style="margin:24px 4px 8px">Quick checks (tap to see the answer)</div><div class="threads">';
  DIVQ.forEach(function(q,i){
