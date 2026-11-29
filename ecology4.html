@@ -238,6 +238,7 @@ details.lec>summary .meta b{color:var(--moss-d)}
 .wk2q{font-family:var(--serif);font-size:14px;color:var(--soil);background:#efe6d1;border-left:3px solid var(--wheat);border-radius:8px;padding:8px 10px;line-height:1.45}
 .wk2q span{display:block;font-family:var(--sans);font-size:10.5px;text-transform:uppercase;letter-spacing:.06em;font-weight:700;color:var(--clay-d);margin-bottom:3px}
 .wk2v{font-size:13.5px;color:var(--ink2);margin:8px 0;line-height:1.5}.wk2v b{color:var(--moss-d)}
+.divq summary{cursor:pointer;list-style:none}.divq summary::-webkit-details-marker{display:none}.divq[open]{border-left-color:var(--clay)}.divq p{color:var(--soil)}
 .wk2btns{display:flex;gap:6px;flex-wrap:wrap}.wk2btns .dbtn{padding:6px 12px;font-size:12.5px}
 .tipsfoot2{font-family:var(--serif);font-style:italic;font-size:13px;color:var(--ink3);margin:16px 4px 0}
 .flow{margin:0 4px;display:flex;flex-direction:column;align-items:stretch}
@@ -291,6 +292,7 @@ details.lec>summary .meta b{color:var(--moss-d)}
     <button class="tab on" data-v="listen">Listen along</button>
     <button class="tab" data-v="quiz">Quiz</button>
     <button class="tab" data-v="weak" data-need="renderWeak">Weak spots</button>
+    <button class="tab" data-v="div" data-need="renderDiv">Diversity indexes</button>
     <button class="tab" data-v="big" data-need="renderBig">Big picture</button>
   </div>
 
@@ -308,6 +310,7 @@ details.lec>summary .meta b{color:var(--moss-d)}
   </div>
 
   <div class="view" id="v-weak"><div id="weak"></div></div>
+  <div class="view" id="v-div"><div id="div"></div></div>
   <div class="view" id="v-big"><div id="big"></div></div>
 
   <div class="foot">Ecology Field Guide IV · built from your Module 4 lecture transcripts (4.1 to 4.12) and your Quiz 12 to 14 banks · your ticks stay on this device</div>
@@ -1436,6 +1439,47 @@ function renderBig(){
  host.querySelectorAll('[data-go]').forEach(function(b){ b.addEventListener('click',function(){ goLec(b.getAttribute('data-go')); }); });
 }
 
+var DIVC=[
+ {t:"Species richness",tag:"counts",s:"The number of species in a place. A corn monoculture has a richness of one crop.",k:"Richness alone says nothing about how many of each."},
+ {t:"Species evenness",tag:"shares",s:"How equal the species are in relative abundance. Low evenness means one or a few species dominate, which is what conventional agriculture builds by design.",k:"Higher evenness = higher diversity, even with the same richness."},
+ {t:"Diversity = richness + evenness",tag:"the rule",s:"Diversity rises when you add species and when the species become more evenly distributed. Every index below is a way of putting a number on that.",k:"Two levers: more kinds, fairer shares."},
+ {t:"Alpha diversity",tag:"within",s:"Diversity in a single location or unit. A mixed intercrop (corn, beans, squash mixed together) has high alpha diversity: one sample already holds all three.",k:"Isolated patches show decreased alpha diversity (WYM Quiz 12)."},
+ {t:"Beta diversity",tag:"between",s:"How much diversity changes between locations or habitats. A strip intercrop (two rows of one crop, then the next) has low alpha but high beta: each strip holds one crop, but the strips differ.",k:"Mixed intercrop: high alpha, low beta. Strip intercrop: low alpha, high beta."},
+ {t:"Gamma diversity",tag:"landscape",s:"Diversity at the regional or landscape scale: fields, hedgerows, woods and wetlands together.",k:"Adding diversity on a farm promotes it at all three levels (4.3)."},
+ {t:"Margalef index",tag:"richness only",s:"Uses only the number of species and the number of individuals. It ignores relative abundance, so it does not account for evenness, and it is rarely used. (The captions spell it \"Margulis\".)",k:"The one index of the three that ignores evenness."},
+ {t:"Shannon index",tag:"richness + evenness",s:"Accounts for the number of species and their relative abundance. It increases as you add species or as the species become more equal.",k:"She names Shannon and Simpson as the two you will see used often."},
+ {t:"Simpson index",tag:"inverse dominance",s:"At heart a dominance index; the course uses its inverse. So diversity is greater when no one species dominates. Quiz 12: Simpson expresses diversity \"in terms of inverse dominance\".",k:"Dominance up = inverse Simpson down."},
+ {t:"Limits of any index",tag:"the catch",s:"You have to identify the species. Easy for birds, plants or pests; hard in soil, where a single mite may have no species name and no known role. The fix: sort organisms into functional groups.",k:"Calculations are not on the test: \"we're not going to worry about calculating\" (4.2)."}
+];
+var DIVQ=[
+ ["Field A has four crops at 25% each. Field B has the same four at 85%, 5%, 5%, 5%. Same richness? Which has the higher Shannon and inverse Simpson?","Same richness (4). Field A is higher on both, because its evenness is higher; field B is dominated by one crop."],
+ ["Corn, beans and squash planted in alternating strips. Alpha diversity: high or low? Beta?","Low alpha (each strip holds one crop), high beta (the strips differ). Mix them in the same rows and it flips: high alpha, low beta."],
+ ["Which index ignores evenness?","Margalef. It counts species and individuals only. Shannon and Simpson both account for evenness."],
+ ["The Simpson index expresses diversity in terms of what?","Inverse dominance. Diversity is high when no one species dominates."],
+ ["A landscape with a forest, a pasture and a crop field: which diversity scale describes all three together?","Gamma (landscape). Each one alone = alpha; the change from one to the next = beta."],
+ ["You add a fourth crop that covers only 1% of the field. What happens to richness and to diversity?","Richness goes up by one. Diversity rises only a little, because the new crop is rare, so evenness stays low."],
+ ["Why are diversity indexes hard to use on soil organisms?","You must identify the species, and much soil life (for example mites) has no species name or known role. Researchers group organisms by function instead."],
+ ["True or false: isolated habitat patches are likely to show decreased alpha diversity.","True (WYM Quiz 12). Fewer colonists reach them and small populations blink out."],
+ ["Monoculture corn, conventional design: low richness, low evenness, or both?","Both by design: one crop (richness) dominating the field (evenness). Weeds are kept out to hold it that way."]
+];
+function renderDiv(){
+ var host=byId('div'); if(!host) return;
+ var h='<div class="oneliner" style="margin:22px 4px 14px">Lecture 4.2 in one card set: what diversity is made of, the three scales, and the three indexes she names (the same three as your book). She says you will not calculate them on the test, so know what each one counts and what it ignores.</div>';
+ h+='<div class="wkgrid">';
+ DIVC.forEach(function(c){
+   h+='<div class="wk2"><div class="wk2top"><span class="wk2lec">4.2</span><span class="wk2tag">'+esc(c.tag)+'</span></div>';
+   h+='<h3>'+esc(c.t)+'</h3><p class="wk2ask">'+esc(c.s)+'</p><p class="wk2v"><b>Hold on to.</b> '+esc(c.k)+'</p></div>';
+ });
+ h+='</div><div class="sec" style="margin:24px 4px 8px">Quick checks (tap to see the answer)</div><div class="threads">';
+ DIVQ.forEach(function(q,i){
+   h+='<details class="thr divq"><summary><b>'+(i+1)+'.</b> '+esc(q[0])+'</summary><p style="margin:8px 0 2px">'+esc(q[1])+'</p></details>';
+ });
+ h+='</div><div class="wk2btns" style="margin:16px 4px"><button class="dbtn" data-go="4.2">Open 4.2 listen-along</button><button class="dbtn" data-drill="4.2">Drill 4.2 questions</button></div>';
+ host.innerHTML=h;
+ host.querySelectorAll('[data-drill]').forEach(function(b){ b.addEventListener('click',function(){ drillLec(b.getAttribute('data-drill')); }); });
+ host.querySelectorAll('[data-go]').forEach(function(b){ b.addEventListener('click',function(){ goLec(b.getAttribute('data-go')); }); });
+}
+
 </script>
 <script>
 /* ---------- interactive prompt types: sort, match, order, choice, tf, estimate ---------- */
@@ -1742,6 +1786,7 @@ function renderQuiz(){
 function renderExtras(){
  if(typeof renderWeak==='function') renderWeak();
  if(typeof renderBig==='function') renderBig();
+ if(typeof renderDiv==='function') renderDiv();
  document.querySelectorAll('.tab[data-need]').forEach(function(t){ if(typeof window[t.getAttribute('data-need')]!=='function') t.style.display='none'; });
 }
 function restoreTab(){ if(state.tab && document.querySelector('.tab[data-v="'+state.tab+'"]') && document.querySelector('.tab[data-v="'+state.tab+'"]').style.display!=='none') showTab(state.tab); }
