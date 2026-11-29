@@ -239,6 +239,7 @@ details.lec>summary .meta b{color:var(--moss-d)}
 .wk2q span{display:block;font-family:var(--sans);font-size:10.5px;text-transform:uppercase;letter-spacing:.06em;font-weight:700;color:var(--clay-d);margin-bottom:3px}
 .wk2v{font-size:13.5px;color:var(--ink2);margin:8px 0;line-height:1.5}.wk2v b{color:var(--moss-d)}
 .divq summary{cursor:pointer;list-style:none}.divq summary::-webkit-details-marker{display:none}.divq[open]{border-left-color:var(--clay)}.divq p{color:var(--soil)}
+.pestq{display:block;width:100%;box-sizing:border-box;margin:0 0 4px;padding:10px 14px;font:inherit;font-size:15px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--soil)}
 .wk2btns{display:flex;gap:6px;flex-wrap:wrap}.wk2btns .dbtn{padding:6px 12px;font-size:12.5px}
 .tipsfoot2{font-family:var(--serif);font-style:italic;font-size:13px;color:var(--ink3);margin:16px 4px 0}
 .flow{margin:0 4px;display:flex;flex-direction:column;align-items:stretch}
@@ -293,6 +294,7 @@ details.lec>summary .meta b{color:var(--moss-d)}
     <button class="tab" data-v="quiz">Quiz</button>
     <button class="tab" data-v="weak" data-need="renderWeak">Weak spots</button>
     <button class="tab" data-v="div" data-need="renderDiv">Diversity indexes</button>
+    <button class="tab" data-v="pests" data-need="renderPests">Pests</button>
     <button class="tab" data-v="big" data-need="renderBig">Big picture</button>
   </div>
 
@@ -311,6 +313,7 @@ details.lec>summary .meta b{color:var(--moss-d)}
 
   <div class="view" id="v-weak"><div id="weak"></div></div>
   <div class="view" id="v-div"><div id="div"></div></div>
+  <div class="view" id="v-pests"><div id="pests"></div></div>
   <div class="view" id="v-big"><div id="big"></div></div>
 
   <div class="foot">Ecology Field Guide IV · built from your Module 4 lecture transcripts (4.1 to 4.12) and your Quiz 12 to 14 banks · your ticks stay on this device</div>
@@ -1480,6 +1483,68 @@ function renderDiv(){
  host.querySelectorAll('[data-go]').forEach(function(b){ b.addEventListener('click',function(){ goLec(b.getAttribute('data-go')); }); });
 }
 
+var PESTG=[
+ {g:"In the soil (low mobility, so mostly static)",items:[
+  {n:"Wireworm",lec:"4.8",tag:"insect larva",w:"The larva of a click beetle (family Elateridae): a thin, hard, worm-like grub that lives in the soil and chews roots, seeds and tubers such as potatoes and corn. It can stay in the soil as a larva for several years.",k:"Doesn't move much, so crop rotation works on it. Static: plant susceptible corn into wireworms and nothing reaches them in the soil. Florida potatoes with wireworms: rotate with a legume (cowpea, black-eyed pea), because wireworms also feed on sorghum and other grasses."},
+  {n:"Root-knot nematode",lec:"4.8",tag:"nematode",w:"A microscopic roundworm in the soil that feeds inside roots and makes swellings (galls, the knots). It feeds on a very wide range of crops and non-crop plants, including many legumes.",k:"Florida potatoes with root-knot nematodes: rotate with sorghum (or sunn hemp), not a legume. Galls are how you tell susceptible, tolerant and resistant plants apart (4.10)."},
+  {n:"Soybean cyst nematode",lec:"4.10",tag:"nematode",w:"A microscopic roundworm that parasitizes soybean roots. The females swell into cysts full of eggs that sit in the soil for years, and yield drops sharply.",k:"Rotation: year 1 corn (non-host), year 2 resistant soybean, year 3 susceptible soybean, which lessens directional selection. Its resistance-breaking is the course's resistance-management example."}
+ ]},
+ {g:"On the plant (mobile, so mostly dynamic)",items:[
+  {n:"Aphids",lec:"4.9",tag:"sap-sucking insect",w:"Tiny soft-bodied insects (Hemiptera) that cluster on leaves and stems and suck sap. They multiply fast and move between plants.",k:"Aphids on peas = dynamic: mobile, can spread and come back, so you scout and can treat again. Soybean aphids found at high levels = responsive treatment. Hairy leaves keep them off (host plant resistance; the cantaloupe crossbreeding example in 4.12)."},
+  {n:"Whiteflies",lec:"4.9",tag:"sap-sucking insect",w:"Tiny white winged insects on the undersides of leaves that suck sap and spread plant viruses (the cassava viruses in the Perusall reading).",k:"Crops can carry some whiteflies before any yield loss, which is why thresholds exist. Found on sweet potato, then treated = responsive."},
+  {n:"Cotton bollworm",lec:"4.12",tag:"caterpillar",w:"A moth caterpillar (Lepidoptera) that bores into cotton bolls, the part that becomes the fiber. It had resistance to many pesticides.",k:"India's Bt cotton nearly eradicated it, so spraying fell and farmers' health improved. Then the mirid bug moved in."},
+  {n:"Mirid bug",lec:"4.12",tag:"sap-sucking insect",w:"A small hemipteran bug with piercing-sucking mouthparts; Bt does not affect it. (The captions write \"mirrored bug\".)",k:"Once a very minor pest in Indian cotton. When spraying for bollworm stopped, a niche opened and it became a larger pest: an unintended consequence."},
+  {n:"Corn earworm",lec:"3.9",tag:"caterpillar",w:"A moth whose caterpillars eat corn ears. Complete metamorphosis: egg, larval stages, pupa, adult. The larvae do the damage; the adults are short-lived and don't feed. (From Module 3, used in Module 4 scenarios.)",k:"Corn earworm problem: Bt corn, not Roundup Ready (that one only handles weeds)."},
+  {n:"Corn rootworm",lec:"4.12",tag:"beetle larva",w:"The larva of a beetle that feeds on corn roots.",k:"Now resistant to Bt where farmers skip refuges: the \"superbug\" counterpart to super weeds."},
+  {n:"Colorado potato beetle",lec:"4.10",tag:"beetle",w:"A striped beetle whose adults and larvae strip potato leaves.",k:"The course's insecticide-resistance example: resistant to a wide variety of insecticides, so the old chemicals no longer work."},
+  {n:"Boll weevil",lec:"4.9",tag:"beetle",w:"A beetle whose larva develops inside the cotton boll. Adults overwinter in crop residue and field-margin litter.",k:"Sanitation success story: remove cotton residue after harvest and stray (volunteer) cotton plants, which cut chemical use substantially. Also the edge-as-pest-source example (4.1)."},
+  {n:"Hessian fly",lec:"4.9",tag:"fly larva",w:"A small fly whose larva (a maggot) feeds on wheat stems. When the seed head fills, the stem breaks and falls over, so the wheat can't be harvested. Maggots overwinter in the stubble.",k:"Planting-date success story: sow winter wheat after the Hessian fly-free date and remove chaff and stubble. Chemicals don't help once the wheat is infested."},
+  {n:"Screwworm fly",lec:"4.9",tag:"fly",w:"A fly whose maggots feed in wounds of livestock and other animals (background; the lecture focuses on the control method).",k:"Sterile male technique: mass-reared males are sterilized with radiation and released, females mate with them and produce no young, and the population collapses. Eradicated from the US."},
+  {n:"Stem borer",lec:"4.6",tag:"caterpillar",w:"Moth caterpillars that tunnel inside maize and sorghum stems (Africa).",k:"Molasses grass intercrop: its scent repels the borer and attracts parasitoid wasps. Damage 39% to 4%, parasitism 5% to 20%. Supports the natural enemy hypothesis."},
+  {n:"Lygus bugs",lec:"4.6",tag:"sap-sucking insect",w:"Hemipteran plant bugs that feed on cotton.",k:"Trap crop that worked: they leave cotton for planted strips of alfalfa."},
+  {n:"Flea beetles",lec:"4.6",tag:"beetle",w:"Small jumping beetles that chew holes in leaves.",k:"Trap crop example: they leave collard greens (the cash crop) for related cruciferous weeds, which give off stronger chemical signals."},
+  {n:"Apple orchard mites",lec:"4.9",tag:"mite",w:"Tiny spider relatives (not insects) that feed on apple leaves and damage the apples. Predatory mites in the same orchard eat them.",k:"IPM success case (WYM Quiz 13): know both species' biology; spray only when pest mites are high and predators can't keep up, otherwise let the predators work."}
+ ]},
+ {g:"Weeds",items:[
+  {n:"Pigweed",lec:"4.10",tag:"weed",w:"A fast-growing broadleaf weed in corn, soybean and cotton fields.",k:"Super weed: repeated Roundup on Roundup Ready crops selected for Roundup-resistant pigweed. Pairs with the Colorado potato beetle and wheat stem rust as \"pests overcome resistance\"."}
+ ]},
+ {g:"Diseases (pathogens, not animals)",items:[
+  {n:"Wheat stem rust",lec:"4.10",tag:"fungus",w:"A fungal disease of wheat that has existed worldwide for centuries.",k:"Green Revolution wheat was bred resistant; the pathogen evolved and beats those cultivars now, a major problem in Africa and spreading to the Middle East (the strain is known as Ug99; not named in the lecture). Resistance breaks down."},
+  {n:"Late blight",lec:"4.10",tag:"water mold",w:"The disease behind the Irish potato famine. The lecturer calls it a fungus; it is actually a water mold (Phytophthora). Use her wording on the exam.",k:"Clonal seed potatoes and only a couple of varieties, both susceptible, so the whole crop died. The low genetic diversity lesson."},
+  {n:"Black sigatoka",lec:"4.10",tag:"fungus",w:"A fungal leaf disease of banana.",k:"Bananas are nearly one clonal cultivar worldwide, so there are no resistant varieties and heavy fungicide use. Breeders are going back to wild relatives."},
+  {n:"Papaya ringspot virus",lec:"4.12",tag:"virus",w:"A virus that devastated papaya in Hawaii.",k:"GE virus resistance: most store papaya now carries it. The GE disease-resistance example."}
+ ]},
+ {g:"Invasive species (4.1)",items:[
+  {n:"Emerald ash borer",lec:"4.1",tag:"beetle",w:"A beetle from Asia, probably brought in on wooden packing crates; its larvae kill ash trees in northeastern US forests.",k:"An invasive spread by global commerce, not agriculture. Quiz 12 (WYM): emerald ash borer and Melaleuca = invasive species."},
+  {n:"Cane toad",lec:"4.1",tag:"toad",w:"A large toad brought in to control an agricultural pest.",k:"It didn't control the pest and spread into natural areas in Florida, the Caribbean and Australia: biocontrol gone wrong."},
+  {n:"Melaleuca",lec:"4.1",tag:"tree",w:"An Australian tree that invades Florida's natural areas.",k:"Invasive species example alongside the emerald ash borer."}
+ ]}
+];
+function renderPests(){
+ var host=byId('pests'); if(!host) return;
+ var n=0; PESTG.forEach(function(g){ n+=g.items.length; });
+ var h='<div class="oneliner" style="margin:22px 4px 14px">'+n+' pests from the Module 4 lectures, so an exam example never stops you cold. Each card: what the pest is, then the lecture story it belongs to. Soil pests that barely move are usually static (one chance, before planting); mobile pests on the plant are usually dynamic (scout, treat again).</div>';
+ h+='<input id="pestq" class="pestq" type="search" placeholder="Find a pest (e.g. weevil, nematode)" aria-label="Find a pest">';
+ PESTG.forEach(function(g){
+   h+='<div class="sec pestsec" style="margin:22px 4px 8px">'+esc(g.g)+'</div><div class="wkgrid">';
+   g.items.forEach(function(p){
+     h+='<div class="wk2 pestc" data-s="'+esc((p.n+' '+p.tag+' '+p.w+' '+p.k).toLowerCase())+'"><div class="wk2top"><span class="wk2lec">'+esc(p.lec)+'</span><span class="wk2tag">'+esc(p.tag)+'</span></div>';
+     h+='<h3>'+esc(p.n)+'</h3><p class="wk2ask">'+esc(p.w)+'</p><p class="wk2v"><b>In the course.</b> '+esc(p.k)+'</p>';
+     if(p.lec!=='3.9') h+='<div class="wk2btns"><button class="dbtn" data-go="'+esc(p.lec)+'">Open '+esc(p.lec)+' listen-along</button></div>';
+     h+='</div>';
+   });
+   h+='</div>';
+ });
+ host.innerHTML=h;
+ host.querySelectorAll('[data-go]').forEach(function(b){ b.addEventListener('click',function(){ goLec(b.getAttribute('data-go')); }); });
+ var q=byId('pestq');
+ q.addEventListener('input',function(){
+   var v=q.value.trim().toLowerCase();
+   host.querySelectorAll('.pestc').forEach(function(c){ c.style.display=(!v||c.getAttribute('data-s').indexOf(v)>-1)?'':'none'; });
+   host.querySelectorAll('.wkgrid').forEach(function(gr){ var any=[].some.call(gr.querySelectorAll('.pestc'),function(c){return c.style.display!=='none';}); gr.style.display=any?'':'none'; gr.previousElementSibling.style.display=any?'':'none'; });
+ });
+}
+
 </script>
 <script>
 /* ---------- interactive prompt types: sort, match, order, choice, tf, estimate ---------- */
@@ -1787,6 +1852,7 @@ function renderExtras(){
  if(typeof renderWeak==='function') renderWeak();
  if(typeof renderBig==='function') renderBig();
  if(typeof renderDiv==='function') renderDiv();
+ if(typeof renderPests==='function') renderPests();
  document.querySelectorAll('.tab[data-need]').forEach(function(t){ if(typeof window[t.getAttribute('data-need')]!=='function') t.style.display='none'; });
 }
 function restoreTab(){ if(state.tab && document.querySelector('.tab[data-v="'+state.tab+'"]') && document.querySelector('.tab[data-v="'+state.tab+'"]').style.display!=='none') showTab(state.tab); }
