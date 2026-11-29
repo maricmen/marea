@@ -295,6 +295,7 @@ details.lec>summary .meta b{color:var(--moss-d)}
     <button class="tab" data-v="weak" data-need="renderWeak">Weak spots</button>
     <button class="tab" data-v="div" data-need="renderDiv">Diversity</button>
     <button class="tab" data-v="pests" data-need="renderPests">Pests</button>
+    <button class="tab" data-v="hpr" data-need="renderHpr">Host plant resistance</button>
     <button class="tab" data-v="big" data-need="renderBig">Big picture</button>
   </div>
 
@@ -314,6 +315,7 @@ details.lec>summary .meta b{color:var(--moss-d)}
   <div class="view" id="v-weak"><div id="weak"></div></div>
   <div class="view" id="v-div"><div id="div"></div></div>
   <div class="view" id="v-pests"><div id="pests"></div></div>
+  <div class="view" id="v-hpr"><div id="hpr"></div></div>
   <div class="view" id="v-big"><div id="big"></div></div>
 
   <div class="foot">Ecology Field Guide IV · built from your Module 4 lecture transcripts (4.1 to 4.12) and your Quiz 12 to 14 banks · your ticks stay on this device</div>
@@ -1530,7 +1532,7 @@ var PESTG=[
   {n:"Pigweed",lec:"4.10",tag:"weed",w:"A fast-growing broadleaf weed in corn, soybean and cotton fields.",k:"Super weed: repeated Roundup on Roundup Ready crops selected for Roundup-resistant pigweed. Pairs with the Colorado potato beetle and wheat stem rust as \"pests overcome resistance\"."}
  ]},
  {g:"Diseases (pathogens, not animals)",items:[
-  {n:"Wheat stem rust",lec:"4.10",tag:"fungus",w:"A fungal disease of wheat that has existed worldwide for centuries.",k:"Green Revolution wheat was bred resistant; the pathogen evolved and beats those cultivars now, a major problem in Africa and spreading to the Middle East (the strain is known as Ug99; not named in the lecture). Resistance breaks down."},
+  {n:"Wheat stem rust",lec:"4.10",tag:"fungus",w:"A fungal disease of wheat that has existed worldwide for centuries.",k:"Green Revolution wheat was bred resistant; the pathogen evolved and beats those cultivars now, a major problem in Africa and spreading to the Middle East; she names the new strain Ug99. Resistance breaks down."},
   {n:"Late blight",lec:"4.10",tag:"water mold",w:"The disease behind the Irish potato famine. The lecturer calls it a fungus; it is actually a water mold (Phytophthora). Use her wording on the exam.",k:"Clonal seed potatoes and only a couple of varieties, both susceptible, so the whole crop died. The low genetic diversity lesson."},
   {n:"Black sigatoka",lec:"4.10",tag:"fungus",w:"A fungal leaf disease of banana.",k:"Bananas are nearly one clonal cultivar worldwide, so there are no resistant varieties and heavy fungicide use. Breeders are going back to wild relatives."},
   {n:"Papaya ringspot virus",lec:"4.12",tag:"virus",w:"A virus that devastated papaya in Hawaii.",k:"GE virus resistance: most store papaya now carries it. The GE disease-resistance example."}
@@ -1564,6 +1566,45 @@ function renderPests(){
    host.querySelectorAll('.pestc').forEach(function(c){ c.style.display=(!v||c.getAttribute('data-s').indexOf(v)>-1)?'':'none'; });
    host.querySelectorAll('.wkgrid').forEach(function(gr){ var any=[].some.call(gr.querySelectorAll('.pestc'),function(c){return c.style.display!=='none';}); gr.style.display=any?'':'none'; gr.previousElementSibling.style.display=any?'':'none'; });
  });
+}
+
+var HPRC=[
+ {t:"What HPR is",tag:"definition",s:"Using the plant itself to interfere with the pest: with how it finds the host, feeds, gets nutrition, or times its life cycle.",k:"Examples: sticky leaf hairs that keep aphids off the leaf, alkaloids (secondary chemistry) that taste bad or poison insects, and cultivars bred for resistance."},
+ {t:"Pests adapt",tag:"the problem",s:"Every population has genetic variation in susceptibility. Use one control again and again and you select the individuals that survive it, so they breed and take over.",k:"Pigweed vs Roundup (super weeds), Colorado potato beetle vs many insecticides, wheat stem rust (Ug99) vs Green Revolution wheat, soybean cyst nematode isolates vs resistant soybean."},
+ {t:"The soybean cyst nematode rotation",tag:"HPR done well",s:"Year 1: a non-host (corn). Year 2: a resistant soybean. Year 3: a susceptible soybean. The susceptible year sounds backwards, but it keeps ordinary nematodes breeding, which swamps directional selection.",k:"Never the same resistant cultivar 2-3 years in a row; that breeds nematodes that beat it. Rotate cultivars too."},
+ {t:"Resistance management",tag:"slow it down",s:"Goal: minimize selection pressure so resistance develops slowly. Lower pesticide doses (some susceptible pests survive and breed), refugia (a patch of susceptible plants), and alternating methods: different chemical classes, chemicals plus rotation, different cultivars each year.",k:"What speeds resistance: one method, year after year."},
+ {t:"Susceptible, tolerant, resistant",tag:"read the field",s:"Susceptible: good host, high infestation, yield drops. Tolerant: good host, high infestation, yield holds. Resistant: poor host, low infestation.",k:"Look at the galls first (host or not), then the yield (harmed or not). Her example: 4 soybean varieties, one susceptible, one tolerant, two resistant."},
+ {t:"Primary vs secondary defense",tag:"cost",s:"Primary: structural and always there (sticky hairs), energetically cheap, no yield cost. Secondary: produced when attacked (defense chemicals), energetically expensive, so it trades off against growth and fruit.",k:"Few galls + high yield = resistant with a cheap primary defense. Few galls + low yield = resistant but paying for a costly secondary defense."},
+ {t:"The cost: lost genetic diversity",tag:"trade-off",s:"Breeding from wild relatives to uniform cultivars narrows the germplasm, and GE speeds that up (a couple of years instead of a decade). Uniform cultivars yield more and resist one pathogen well in the short term, then become very susceptible as pests evolve.",k:"Very low diversity: banana (sterile clone, black sigatoka, heavy fungicide), potato, sugar cane, sweet potato, cassava. Potato famine: two clonal varieties, both susceptible to late blight."},
+ {t:"Diverse vs uniform crops",tag:"trade-off",s:"Diverse crops slow epidemics and handle many pathogens, but yield less and stop one specific pathogen less well. Keep diversity by growing several genotypes in one field, or different cultivars in different fields across a region.",k:"US Midwest: Roundup Ready and Bt corn shrank the number of varieties farmers grow."},
+ {t:"Gene banks",tag:"conserve",s:"Where future resistance comes from: wild relatives and heirloom varieties, kept in gene banks.",k:"US National Plant Germplasm System; the Svalbard seed vault (Arctic); Native Seeds/SEARCH in Tucson, a grassroots bank of Southwest and Mexican Indigenous varieties."}
+];
+var HPRQ=[
+ ["Which IPM program uses host plant resistance well: (a) a cover crop (non-host), then a resistant soybean; (b) the same resistant soybean every year; (c) a susceptible soybean every year; (d) insecticide only?","(a). A non-host breaks the cycle and the resistant cultivar does the HPR work. (b) breeds nematodes that beat the resistance, (c) uses no resistance, (d) is not HPR at all. (Quiz 13)"],
+ ["Why plant a susceptible soybean in year 3?","It lessens directional selection: ordinary nematodes keep breeding, so the resistance-breakers don't take over. (WYM Quiz 13)"],
+ ["Name three ways to slow resistance.","Lower doses, refugia (a patch of susceptible plants), and alternating methods (chemical classes, rotation, cultivars). Avoid one method every year."],
+ ["Many galls, yield as high as the resistant varieties.","Tolerant: a good host, but yield isn't harmed."],
+ ["Few galls, low yield.","Resistant, but likely paying for an expensive secondary defense that takes energy from yield."],
+ ["Sticky leaf hairs: primary or secondary defense?","Primary: structural, always there, cheap."],
+ ["True or false: pests cannot overcome resistance bred into cultivars.","False. Wheat stem rust (Ug99) and soybean cyst nematode both did."],
+ ["Why is black sigatoka so hard to fight in bananas?","Bananas are sterile clones with almost no genetic diversity, so there are no resistant varieties to plant. Growers rely on fungicides and are going back to wild relatives."],
+ ["Diverse heirloom potato field vs one uniform cultivar: one advantage of each.","Diverse: slows epidemics, copes with many pathogens. Uniform: higher yield and strong short-term resistance to one pathogen."]
+];
+function renderHpr(){
+ var host=byId('hpr'); if(!host) return;
+ var h='<div class="oneliner" style="margin:22px 4px 14px">Lecture 4.10 in one place: host plant resistance as an IPM tactic, how pests break it, how to make it last, and what it costs in genetic diversity.</div><div class="wkgrid">';
+ HPRC.forEach(function(c){
+   h+='<div class="wk2"><div class="wk2top"><span class="wk2lec">4.10</span><span class="wk2tag">'+esc(c.tag)+'</span></div>';
+   h+='<h3>'+esc(c.t)+'</h3><p class="wk2ask">'+esc(c.s)+'</p><p class="wk2v"><b>Hold on to.</b> '+esc(c.k)+'</p></div>';
+ });
+ h+='</div><div class="sec" style="margin:24px 4px 8px">Quick checks (tap to see the answer)</div><div class="threads">';
+ HPRQ.forEach(function(q,i){
+   h+='<details class="thr divq"><summary><b>'+(i+1)+'.</b> '+esc(q[0])+'</summary><p style="margin:8px 0 2px">'+esc(q[1])+'</p></details>';
+ });
+ h+='</div><div class="wk2btns" style="margin:16px 4px"><button class="dbtn" data-go="4.10">Open 4.10 listen-along</button><button class="dbtn" data-drill="4.10">Drill 4.10 questions</button></div>';
+ host.innerHTML=h;
+ host.querySelectorAll('[data-drill]').forEach(function(b){ b.addEventListener('click',function(){ drillLec(b.getAttribute('data-drill')); }); });
+ host.querySelectorAll('[data-go]').forEach(function(b){ b.addEventListener('click',function(){ goLec(b.getAttribute('data-go')); }); });
 }
 
 </script>
@@ -1874,6 +1915,7 @@ function renderExtras(){
  if(typeof renderBig==='function') renderBig();
  if(typeof renderDiv==='function') renderDiv();
  if(typeof renderPests==='function') renderPests();
+ if(typeof renderHpr==='function') renderHpr();
  document.querySelectorAll('.tab[data-need]').forEach(function(t){ if(typeof window[t.getAttribute('data-need')]!=='function') t.style.display='none'; });
 }
 function restoreTab(){ if(state.tab && document.querySelector('.tab[data-v="'+state.tab+'"]') && document.querySelector('.tab[data-v="'+state.tab+'"]').style.display!=='none') showTab(state.tab); }
