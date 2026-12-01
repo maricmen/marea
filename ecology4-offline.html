@@ -238,6 +238,9 @@ details.lec>summary .meta b{color:var(--moss-d)}
 .wk2q{font-family:var(--serif);font-size:14px;color:var(--soil);background:#efe6d1;border-left:3px solid var(--wheat);border-radius:8px;padding:8px 10px;line-height:1.45}
 .wk2q span{display:block;font-family:var(--sans);font-size:10.5px;text-transform:uppercase;letter-spacing:.06em;font-weight:700;color:var(--clay-d);margin-bottom:3px}
 .wk2v{font-size:13.5px;color:var(--ink2);margin:8px 0;line-height:1.5}.wk2v b{color:var(--moss-d)}
+.divq summary{cursor:pointer;list-style:none}.divq summary::-webkit-details-marker{display:none}.divq[open]{border-left-color:var(--clay)}.divq p{color:var(--soil)}
+.icfig{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:8px;margin:0 0 6px}.icfig svg{display:block;width:100%;height:auto;max-width:760px;margin:0 auto}
+.pestq{display:block;width:100%;box-sizing:border-box;margin:0 0 4px;padding:10px 14px;font:inherit;font-size:15px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--soil)}
 .wk2btns{display:flex;gap:6px;flex-wrap:wrap}.wk2btns .dbtn{padding:6px 12px;font-size:12.5px}
 .tipsfoot2{font-family:var(--serif);font-style:italic;font-size:13px;color:var(--ink3);margin:16px 4px 0}
 .flow{margin:0 4px;display:flex;flex-direction:column;align-items:stretch}
@@ -251,6 +254,58 @@ details.lec>summary .meta b{color:var(--moss-d)}
 .thr{font-size:14px;color:var(--ink2);line-height:1.5;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--moss);border-radius:12px;padding:10px 13px}.thr b{color:var(--soil);font-family:var(--serif)}
 @media(max-width:700px){.wkgrid{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:520px){details.lec>summary .meta{white-space:normal;text-align:right;font-size:11px}.prq{font-size:15px}}
+/* test tab (2026-12-01) */
+.tintro{margin:22px 4px 12px;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--sky-d);border-radius:14px;box-shadow:var(--shadow);padding:14px 16px}
+.tintro h2{font-family:var(--serif);font-size:21px;color:var(--soil);margin:0 0 6px;line-height:1.2}
+.tintro p{font-size:14px;color:var(--ink2);margin:0 0 8px;line-height:1.5}
+.tcounts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0}
+.tcounts div{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:12.5px;color:var(--ink2);line-height:1.35}
+.tcounts b{display:block;font-family:var(--serif);font-size:20px;color:var(--soil)}
+.tbtns{display:flex;flex-direction:column;gap:9px;margin-top:12px}
+.tbtns .dbtn{min-height:48px;font-size:15px;width:100%}
+.ttimer{display:flex;align-items:center;gap:9px;font-size:14px;color:var(--ink2);margin-top:10px;cursor:pointer;min-height:44px}
+.ttimer input{width:22px;height:22px;accent-color:var(--moss)}
+.tbar{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:var(--soil);color:#f4ecdd;border-radius:0 0 14px 14px;padding:9px 12px;margin:0 0 12px;box-shadow:var(--shadow)}
+.tclock{font-family:var(--serif);font-size:22px;font-weight:700;min-width:64px;font-variant-numeric:tabular-nums}
+.tclock.low{color:#f3c9a9}.tclock.up{color:#f3a983}
+.tbar .tprog{font-size:12.5px;opacity:.9;flex:1;min-width:90px}
+.tbar button{font:inherit;font-weight:700;font-size:13px;border-radius:99px;padding:9px 14px;min-height:42px;cursor:pointer;border:1px solid rgba(255,255,255,.35);background:transparent;color:#f4ecdd}
+.tbar button.fin{background:var(--moss);border-color:var(--moss)}
+.tlist{display:flex;flex-direction:column;gap:12px}
+.tq .opt{min-height:46px;font-size:15px}
+.opt.picked{border-color:var(--soil);background:#efe6d1;box-shadow:0 0 0 2px rgba(87,63,44,.18);font-weight:600}
+.opt.correct.picked{background:#e2e7cf}
+.qsrc.rc{background:#9a7426}.qsrc.unc{background:#b0623b}.qsrc.fx{background:#8c4a2b}
+.trec{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}
+.trec .dbtn{min-height:44px;flex:1;min-width:120px}
+.trec .dbtn.picked{border-color:var(--soil);background:#efe6d1;color:var(--soil)}
+.tans{display:none;font-size:14.5px;color:var(--soil);background:#efe6d1;border-radius:10px;padding:10px 12px;margin:8px 0;line-height:1.45}
+.tans.show{display:block}.tans b{color:var(--moss-d)}
+.tkey{font-size:12.5px;font-weight:700;margin-top:8px;padding:6px 10px;border-radius:8px;display:none}
+.tkey.show{display:block}.tkey.ok{background:#e2e7cf;color:var(--moss-d)}.tkey.unc{background:#f3e7c6;color:#8a6a1e}.tkey.fx{background:#f0dcd2;color:var(--clay-d)}
+.q.tright{border-left:4px solid var(--moss)}.q.twrong{border-left:4px solid var(--clay)}
+.tsec{font-family:var(--serif);font-size:20px;color:var(--soil);margin:26px 4px 6px}
+.tsecp{font-size:13.5px;color:var(--ink2);margin:0 4px 12px;line-height:1.5}
+.ess{background:var(--paper);border:1px solid var(--line);border-left:4px solid var(--wheat);border-radius:14px;padding:14px 15px}
+.ess .qh{font-family:var(--serif);font-size:16px;color:var(--ink);line-height:1.4;margin:6px 0 10px}
+.ess textarea{display:block;width:100%;min-height:150px;font:inherit;font-size:16px;line-height:1.45;border:1px solid var(--line2);border-radius:10px;padding:10px 12px;background:#fff;color:var(--ink);resize:vertical}
+.ewc{font-size:12px;color:var(--ink3);margin:5px 2px 8px}
+.ess .dbtn{min-height:44px;width:100%}
+.emodel{display:none;margin-top:10px}.emodel.show{display:block}
+.emodel p{font-size:14.5px;color:var(--soil);background:#efe6d1;border-radius:10px;padding:10px 12px;line-height:1.55;margin:0 0 8px}
+.ekeys{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.ekeys li{font-size:13.5px;color:var(--ink2);background:var(--card);border:1px solid var(--line);border-radius:9px;padding:7px 10px;line-height:1.4}
+.ekeys li span{display:inline-block;font-size:11px;font-weight:700;color:#fff;background:var(--clay);border-radius:6px;padding:1px 6px;margin-right:6px}
+.tscore{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--moss);border-radius:14px;box-shadow:var(--shadow);padding:14px 16px;margin:12px 4px}
+.tscore h2{font-family:var(--serif);font-size:24px;color:var(--soil);margin:0 0 4px}
+.tscore p{font-size:14px;color:var(--ink2);margin:0 0 6px;line-height:1.5}
+.tmiss{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-direction:column;gap:8px}
+.tmiss li{font-size:13.5px;line-height:1.45;color:var(--ink2);background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:9px 11px}
+.tmiss li .mq{font-family:var(--serif);font-size:14.5px;color:var(--ink);display:block;margin-bottom:3px}
+.tmiss li .ma{color:var(--moss-d);font-weight:700}
+.tmiss li .ms{display:block;font-size:11.5px;color:var(--ink3);margin-top:3px}
+.tdone{margin-top:12px}.tdone .dbtn{min-height:48px;width:100%;margin-top:8px}
+@media(max-width:520px){.tcounts{grid-template-columns:minmax(0,1fr)}.tbar{margin:0 -6px 12px}}
 </style>
 <noscript><style>.view{display:block !important}.tabs{display:none}.pra{display:block}</style></noscript>
 </head>
@@ -290,7 +345,12 @@ details.lec>summary .meta b{color:var(--moss-d)}
   <div class="tabs">
     <button class="tab on" data-v="listen">Listen along</button>
     <button class="tab" data-v="quiz">Quiz</button>
+    <button class="tab" data-v="test" data-need="renderTest">Test</button>
     <button class="tab" data-v="weak" data-need="renderWeak">Weak spots</button>
+    <button class="tab" data-v="div" data-need="renderDiv">Diversity</button>
+    <button class="tab" data-v="pests" data-need="renderPests">Pests</button>
+    <button class="tab" data-v="hpr" data-need="renderHpr">Host plant resistance</button>
+    <button class="tab" data-v="animals" data-need="renderAnimals">Animal systems</button>
     <button class="tab" data-v="big" data-need="renderBig">Big picture</button>
   </div>
 
@@ -307,7 +367,12 @@ details.lec>summary .meta b{color:var(--moss-d)}
     <div class="quiz" id="quiz"></div>
   </div>
 
+  <div class="view" id="v-test"><div id="test"></div></div>
   <div class="view" id="v-weak"><div id="weak"></div></div>
+  <div class="view" id="v-div"><div id="div"></div></div>
+  <div class="view" id="v-pests"><div id="pests"></div></div>
+  <div class="view" id="v-hpr"><div id="hpr"></div></div>
+  <div class="view" id="v-animals"><div id="animals"></div></div>
   <div class="view" id="v-big"><div id="big"></div></div>
 
   <div class="foot">Ecology Field Guide IV · built from your Module 4 lecture transcripts (4.1 to 4.12) and your Quiz 12 to 14 banks · your ticks stay on this device</div>
@@ -1436,6 +1501,1658 @@ function renderBig(){
  host.querySelectorAll('[data-go]').forEach(function(b){ b.addEventListener('click',function(){ goLec(b.getAttribute('data-go')); }); });
 }
 
+var ICSVG="<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 680 830\" font-family=\"-apple-system,Helvetica,Arial,sans-serif\" role=\"img\" aria-label=\"Four intercrop layouts: mixed, row, strip and relay, with alpha and beta diversity\"><g transform=\"translate(0,0)\"><rect x=\"4\" y=\"4\" width=\"332\" height=\"372\" rx=\"16\" fill=\"#fbf7ef\" stroke=\"#d9ccb4\"/><text x=\"20\" y=\"36\" font-family=\"Georgia,serif\" font-size=\"22\" font-weight=\"700\" fill=\"#3b2f25\">Mixed</text><text x=\"20\" y=\"58\" font-size=\"13\" fill=\"#6b5a4a\">No rows: a patchwork of crops</text><rect x=\"20\" y=\"74\" width=\"300\" height=\"210\" rx=\"10\" fill=\"#eadfc8\" stroke=\"#d9ccb4\"/><polygon points=\"30.0,77.0 37.0,90.0 23.0,90.0\" fill=\"#4f7a3a\"/><circle cx=\"30.0\" cy=\"104.0\" r=\"6\" fill=\"#e0ad35\"/><polygon points=\"30.0,117.0 37.0,130.0 23.0,130.0\" fill=\"#4f7a3a\"/><rect x=\"24.0\" y=\"138.0\" width=\"12\" height=\"12\" rx=\"2\" fill=\"#cf6f3a\"/><circle cx=\"30.0\" cy=\"164.0\" r=\"6\" fill=\"#e0ad35\"/><circle cx=\"30.0\" cy=\"184.0\" r=\"6\" fill=\"#e0ad35\"/><rect x=\"24.0\" y=\"198.0\" width=\"12\" height=\"12\" rx=\"2\" fill=\"#cf6f3a\"/><circle cx=\"30.0\" cy=\"224.0\" r=\"6\" fill=\"#e0ad35\"/><polygon points=\"30.0,237.0 37.0,250.0 23.0,250.0\" fill=\"#4f7a3a\"/><rect x=\"24.0\" y=\"258.0\" width=\"12\" height=\"12\" rx=\"2\" fill=\"#cf6f3a\"/><circle cx=\"50.0\" cy=\"84.0\" r=\"6\" fill=\"#e0ad35\"/><rect x=\"44.0\" y=\"98.0\" width=\"12\" height=\"12\" rx=\"2\" fill=\"#cf6f3a\"/><circle cx=\"50.0\" cy=\"124.0\" r=\"6\" fill=\"#e0ad35\"/><circle cx=\"50.0\" cy=\"144.0\" r=\"6\" fill=\"#e0ad35\"/><circle cx=\"50.0\" cy=\"164.0\" r=\"6\" fill=\"#e0ad35\"/><polygon points=\"50.0,177.0 57.0,190.0 43.0,190.0\" fill=\"#4f7a3a\"/><polygon points=\"50.0,197.0 57.0,210.0 43.0,210.0\" fill=\"#4f7a3a\"/><circle cx=\"50.0\" cy=\"224.0\" r=\"6\" fill=\"#e0ad35\"/><circle cx=\"50.0\" cy=\"244.0\" r=\"6\" fill=\"#e0ad35\"/><circle cx=\"50.0\" cy=\"264.0\" r=\"6\" fill=\"#e0ad35\"/><rect x=\"64.0\" y=\"78.0\" width=\"12\" height=\"12\" rx=\"2\" fill=\"#cf6f3a\"/><polygon points=\"70.0,97.0 77.0,110.0 63.0,110.0\" fill=\"#4f7a3a\"/><circle cx=\"70.0\" cy=\"124.0\" r=\"6\" fill=\"#e0ad35\"/><rect x=\"64.0\" y=\"138.0\" width=\"12\" height=\"12\" rx=\"2\" fill=\"#cf6f3a\"/><circle cx=\"70.0\" cy=\"164.0\" r=\"6\" fill=\"#e0ad35\"/><circle cx=\"70.0\" cy=\"184.0\" r=\"6\" fill=\"#e0ad35\"/><rect x=\"64.0\" y=\"198.0\" width=\"12\" height=\"12\" rx=\"2\" fill=\"#cf6f3a\"/><rect x=\"64.0\" y=\"218.0\" width=\"12\" height=\"12\" rx=\"2\" fill=\"#cf6f3a\"/><rect x=\"64.0\" y=\"238.0\" width=\"12\" height=\"12\" rx=\"2\" fill=\"#cf6f3a\"/><circle cx=\"70.0\" cy=\"264.0\" r=\"6\" fill=\"#e0ad35\"/><rect x=\"84.0\" y=\"78.0\" width=\"12\" height=\"12\" rx=\"2\" fill=\"#cf6f3a\"/><rect x=\"84.0\" y=\"98.0\" width=\"12\" height=\"12\" rx=\"2\" fill=\"#cf6f3a\"/><polygon points=\"90.0,117.0 97.0,130.0 83.0,130.0\" fill=\"#4f7a3a\"/><circle cx=\"90.0\" cy=\"144.0\" r=\"6\" fill=\"#e0ad35\"/><circle cx=\"90.0\" cy=\"164.0\" r=\"6\" fill=\"#e0ad35\"/><circle cx=\"90.0\" cy=\"184.0\" r=\"6\" fill=\"#e0ad35\"/><rect x=\"84.0\" y=\"198.0\" width=\"12\" height=\"12\" rx=\"2\" fill=\"#cf6f3a\"/><circle cx=\"90.0\" cy=\"224.0\" r=\"6\" fill=\"#e0ad35\"/><polygon points=\"90.0,237.0 97.0,250.0 83.0,250.0\" fill=\"#4f7a3a\"/><polygon points=\"90.0,257.0 97.0,270.0 83.0,270.0\" fill=\"#4f7a3a\"/><circle cx=\"110.0\" cy=\"84.0\" r=\"6\" fill=\"#e0ad35\"/><rect x=\"104.0\" y=\"98.0\" width=\"12\" height=\"12\" rx=\"2\" fill=\"#cf6f3a\"/><circle cx=\"110.0\" cy=\"124.0\" r=\"6\" fill=\"#e0ad35\"/><rect x=\"104.0\" y=\"138.0\" width=\"12\" height=\"12\" rx=\"2\" fill=\"#cf6f3a\"/><polygon points=\"110.0,157.0 117.0,170.0 103.0,170.0\" fill=\"#4f7a3a\"/><rect x=\"104.0\" y=\"178.0\" width=\"12\" height=\"12\" rx=\"2\" fill=\"#cf6f3a\"/><rect x=\"104.0\" y=\"198.0\" width=\"12\" height=\"12\" rx=\"2\" fill=\"#cf6f3a\"/><circle cx=\"110.0\" cy=\"224.0\" r=\"6\" fill=\"#e0ad35\"/><circle cx=\"110.0\" cy=\"244.0\" r=\"6\" fill=\"#e0ad35\"/><rect x=\"104.0\" y=\"258.0\" width=\"12\" height=\"12\" rx=\"2\" fill=\"#cf6f3a\"/><rect x=\"124.0\" y=\"78.0\" width=\"12\" height=\"12\" rx=\"2\" fill=\"#cf6f3a\"/><rect x=\"124.0\" y=\"98.0\" width=\"12\" height=\"12\" rx=\"2\" fill=\"#cf6f3a\"/><circle cx=\"130.0\" cy=\"124.0\" r=\"6\" fill=\"#e0ad35\"/><polygon points=\"130.0,137.0 137.0,150.0 123.0,150.0\" fill=\"#4f7a3a\"/><circle cx=\"130.0\" cy=\"164.0\" r=\"6\" fill=\"#e0ad35\"/><rect x=\"124.0\" y=\"178.0\" width=\"12\" height=\"12\" rx=\"2\" fill=\"#cf6f3a\"/><rect x=\"124.0\" y=\"198.0\" width=\"12\" height=\"12\" rx=\"2\" fill=\"#cf6f3a\"/><circle cx=\"130.0\" cy=\"224.0\" r=\"6\" fill=\"#e0ad35\"/><rect x=\"124.0\" y=\"238.0\" width=\"12\" height=\"12\" rx=\"2\" fill=\"#cf6f3a\"/><circle cx=\"130.0\" cy=\"264.0\" r=\"6\" fill=\"#e0ad35\"/><rect x=\"144.0\" y=\"78.0\" width=\"12\" height=\"12\" rx=\"2\" fill=\"#cf6f3a\"/><circle cx=\"150.0\" cy=\"104.0\" r=\"6\" fill=\"#e0ad35\"/><polygon points=\"150.0,117.0 157.0,130.0 143.0,130.0\" fill=\"#4f7a3a\"/><rect x=\"144.0\" y=\"138.0\" width=\"12\" height=\"12\" rx=\"2\" fill=\"#cf6f3a\"/><rect x=\"144.0\" y=\"158.0\" width=\"12\" height=\"12\" rx=\"2\" fill=\"#cf6f3a\"/><polygon points=\"150.0,177.0 157.0,190.0 143.0,190.0\" fill=\"#4f7a3a\"/><polygon points=\"150.0,197.0 157.0,210.0 143.0,210.0\" fill=\"#4f7a3a\"/><polygon points=\"150.0,217.0 157.0,230.0 143.0,230.0\" fill=\"#4f7a3a\"/><rect x=\"144.0\" y=\"238.0\" width=\"12\" height=\"12\" rx=\"2\" fill=\"#cf6f3a\"/><polygon points=\"150.0,257.0 157.0,270.0 143.0,270.0\" fill=\"#4f7a3a\"/><polygon points=\"170.0,77.0 177.0,90.0 163.0,90.0\" fill=\"#4f7a3a\"/><polygon points=\"170.0,97.0 177.0,110.0 163.0,110.0\" fill=\"#4f7a3a\"/><circle cx=\"170.0\" cy=\"124.0\" r=\"6\" fill=\"#e0ad35\"/><circle cx=\"170.0\" cy=\"144.0\" r=\"6\" fill=\"#e0ad35\"/><rect x=\"164.0\" y=\"158.0\" width=\"12\" height=\"12\" rx=\"2\" fill=\"#cf6f3a\"/><circle cx=\"170.0\" cy=\"184.0\" r=\"6\" fill=\"#e0ad35\"/><circle cx=\"170.0\" cy=\"204.0\" r=\"6\" fill=\"#e0ad35\"/><rect x=\"164.0\" y=\"218.0\" width=\"12\" height=\"12\" rx=\"2\" fill=\"#cf6f3a\"/><polygon points=\"170.0,237.0 177.0,250.0 163.0,250.0\" fill=\"#4f7a3a\"/><rect x=\"164.0\" y=\"258.0\" width=\"12\" height=\"12\" rx=\"2\" fill=\"#cf6f3a\"/><polygon points=\"190.0,77.0 197.0,90.0 183.0,90.0\" fill=\"#4f7a3a\"/><polygon points=\"190.0,97.0 197.0,110.0 183.0,110.0\" fill=\"#4f7a3a\"/><rect x=\"184.0\" y=\"118.0\" width=\"12\" height=\"12\" rx=\"2\" fill=\"#cf6f3a\"/><polygon points=\"190.0,137.0 197.0,150.0 183.0,150.0\" fill=\"#4f7a3a\"/><polygon points=\"190.0,157.0 197.0,170.0 183.0,170.0\" fill=\"#4f7a3a\"/><rect x=\"184.0\" y=\"178.0\" width=\"12\" height=\"12\" rx=\"2\" fill=\"#cf6f3a\"/><circle cx=\"190.0\" cy=\"204.0\" r=\"6\" fill=\"#e0ad35\"/><circle cx=\"190.0\" cy=\"224.0\" r=\"6\" fill=\"#e0ad35\"/><rect x=\"184.0\" y=\"238.0\" width=\"12\" height=\"12\" rx=\"2\" fill=\"#cf6f3a\"/><polygon points=\"190.0,257.0 197.0,270.0 183.0,270.0\" fill=\"#4f7a3a\"/><circle cx=\"210.0\" cy=\"84.0\" r=\"6\" fill=\"#e0ad35\"/><polygon points=\"210.0,97.0 217.0,110.0 203.0,110.0\" fill=\"#4f7a3a\"/><circle cx=\"210.0\" cy=\"124.0\" r=\"6\" fill=\"#e0ad35\"/><polygon points=\"210.0,137.0 217.0,150.0 203.0,150.0\" fill=\"#4f7a3a\"/><polygon points=\"210.0,157.0 217.0,170.0 203.0,170.0\" fill=\"#4f7a3a\"/><circle cx=\"210.0\" cy=\"184.0\" r=\"6\" fill=\"#e0ad35\"/><rect x=\"204.0\" y=\"198.0\" width=\"12\" height=\"12\" rx=\"2\" fill=\"#cf6f3a\"/><circle cx=\"210.0\" cy=\"224.0\" r=\"6\" fill=\"#e0ad35\"/><rect x=\"204.0\" y=\"238.0\" width=\"12\" height=\"12\" rx=\"2\" fill=\"#cf6f3a\"/><rect x=\"204.0\" y=\"258.0\" width=\"12\" height=\"12\" rx=\"2\" fill=\"#cf6f3a\"/><polygon points=\"230.0,77.0 237.0,90.0 223.0,90.0\" fill=\"#4f7a3a\"/><polygon points=\"230.0,97.0 237.0,110.0 223.0,110.0\" fill=\"#4f7a3a\"/><rect x=\"224.0\" y=\"118.0\" width=\"12\" height=\"12\" rx=\"2\" fill=\"#cf6f3a\"/><polygon points=\"230.0,137.0 237.0,150.0 223.0,150.0\" fill=\"#4f7a3a\"/><rect x=\"224.0\" y=\"158.0\" width=\"12\" height=\"12\" rx=\"2\" fill=\"#cf6f3a\"/><polygon points=\"230.0,177.0 237.0,190.0 223.0,190.0\" fill=\"#4f7a3a\"/><rect x=\"224.0\" y=\"198.0\" width=\"12\" height=\"12\" rx=\"2\" fill=\"#cf6f3a\"/><polygon points=\"230.0,217.0 237.0,230.0 223.0,230.0\" fill=\"#4f7a3a\"/><circle cx=\"230.0\" cy=\"244.0\" r=\"6\" fill=\"#e0ad35\"/><circle cx=\"230.0\" cy=\"264.0\" r=\"6\" fill=\"#e0ad35\"/><polygon points=\"250.0,77.0 257.0,90.0 243.0,90.0\" fill=\"#4f7a3a\"/><polygon points=\"250.0,97.0 257.0,110.0 243.0,110.0\" fill=\"#4f7a3a\"/><rect x=\"244.0\" y=\"118.0\" width=\"12\" height=\"12\" rx=\"2\" fill=\"#cf6f3a\"/><rect x=\"244.0\" y=\"138.0\" width=\"12\" height=\"12\" rx=\"2\" fill=\"#cf6f3a\"/><circle cx=\"250.0\" cy=\"164.0\" r=\"6\" fill=\"#e0ad35\"/><circle cx=\"250.0\" cy=\"184.0\" r=\"6\" fill=\"#e0ad35\"/><rect x=\"244.0\" y=\"198.0\" width=\"12\" height=\"12\" rx=\"2\" fill=\"#cf6f3a\"/><rect x=\"244.0\" y=\"218.0\" width=\"12\" height=\"12\" rx=\"2\" fill=\"#cf6f3a\"/><polygon points=\"250.0,237.0 257.0,250.0 243.0,250.0\" fill=\"#4f7a3a\"/><rect x=\"244.0\" y=\"258.0\" width=\"12\" height=\"12\" rx=\"2\" fill=\"#cf6f3a\"/><rect x=\"264.0\" y=\"78.0\" width=\"12\" height=\"12\" rx=\"2\" fill=\"#cf6f3a\"/><rect x=\"264.0\" y=\"98.0\" width=\"12\" height=\"12\" rx=\"2\" fill=\"#cf6f3a\"/><polygon points=\"270.0,117.0 277.0,130.0 263.0,130.0\" fill=\"#4f7a3a\"/><polygon points=\"270.0,137.0 277.0,150.0 263.0,150.0\" fill=\"#4f7a3a\"/><rect x=\"264.0\" y=\"158.0\" width=\"12\" height=\"12\" rx=\"2\" fill=\"#cf6f3a\"/><polygon points=\"270.0,177.0 277.0,190.0 263.0,190.0\" fill=\"#4f7a3a\"/><rect x=\"264.0\" y=\"198.0\" width=\"12\" height=\"12\" rx=\"2\" fill=\"#cf6f3a\"/><polygon points=\"270.0,217.0 277.0,230.0 263.0,230.0\" fill=\"#4f7a3a\"/><circle cx=\"270.0\" cy=\"244.0\" r=\"6\" fill=\"#e0ad35\"/><polygon points=\"270.0,257.0 277.0,270.0 263.0,270.0\" fill=\"#4f7a3a\"/><polygon points=\"290.0,77.0 297.0,90.0 283.0,90.0\" fill=\"#4f7a3a\"/><circle cx=\"290.0\" cy=\"104.0\" r=\"6\" fill=\"#e0ad35\"/><rect x=\"284.0\" y=\"118.0\" width=\"12\" height=\"12\" rx=\"2\" fill=\"#cf6f3a\"/><circle cx=\"290.0\" cy=\"144.0\" r=\"6\" fill=\"#e0ad35\"/><polygon points=\"290.0,157.0 297.0,170.0 283.0,170.0\" fill=\"#4f7a3a\"/><circle cx=\"290.0\" cy=\"184.0\" r=\"6\" fill=\"#e0ad35\"/><circle cx=\"290.0\" cy=\"204.0\" r=\"6\" fill=\"#e0ad35\"/><polygon points=\"290.0,217.0 297.0,230.0 283.0,230.0\" fill=\"#4f7a3a\"/><circle cx=\"290.0\" cy=\"244.0\" r=\"6\" fill=\"#e0ad35\"/><rect x=\"284.0\" y=\"258.0\" width=\"12\" height=\"12\" rx=\"2\" fill=\"#cf6f3a\"/><circle cx=\"310.0\" cy=\"84.0\" r=\"6\" fill=\"#e0ad35\"/><polygon points=\"310.0,97.0 317.0,110.0 303.0,110.0\" fill=\"#4f7a3a\"/><polygon points=\"310.0,117.0 317.0,130.0 303.0,130.0\" fill=\"#4f7a3a\"/><polygon points=\"310.0,137.0 317.0,150.0 303.0,150.0\" fill=\"#4f7a3a\"/><circle cx=\"310.0\" cy=\"164.0\" r=\"6\" fill=\"#e0ad35\"/><circle cx=\"310.0\" cy=\"184.0\" r=\"6\" fill=\"#e0ad35\"/><polygon points=\"310.0,197.0 317.0,210.0 303.0,210.0\" fill=\"#4f7a3a\"/><polygon points=\"310.0,217.0 317.0,230.0 303.0,230.0\" fill=\"#4f7a3a\"/><rect x=\"304.0\" y=\"238.0\" width=\"12\" height=\"12\" rx=\"2\" fill=\"#cf6f3a\"/><polygon points=\"310.0,257.0 317.0,270.0 303.0,270.0\" fill=\"#4f7a3a\"/><circle cx=\"170\" cy=\"184\" r=\"29\" fill=\"none\" stroke=\"#3b2f25\" stroke-width=\"2.4\" stroke-dasharray=\"5 4\"/><rect x=\"132\" y=\"134\" width=\"76\" height=\"19\" rx=\"9\" fill=\"#fbf7ef\" stroke=\"#3b2f25\" stroke-width=\"1.2\"/><text x=\"170\" y=\"148\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#3b2f25\">one sample</text><text x=\"20\" y=\"314\" font-size=\"13.5\" fill=\"#3b2f25\"><tspan font-weight=\"700\">One sample:</tspan> all 3 crops = high alpha</text><text x=\"20\" y=\"336\" font-size=\"13.5\" fill=\"#3b2f25\"><tspan font-weight=\"700\">Sample to sample:</tspan> all alike = low beta</text><text x=\"20\" y=\"358\" font-size=\"13.5\" fill=\"#3b2f25\"><tspan font-weight=\"700\">Example:</tspan> three sisters, home gardens</text></g><g transform=\"translate(340,0)\"><rect x=\"4\" y=\"4\" width=\"332\" height=\"372\" rx=\"16\" fill=\"#fbf7ef\" stroke=\"#d9ccb4\"/><text x=\"20\" y=\"36\" font-family=\"Georgia,serif\" font-size=\"22\" font-weight=\"700\" fill=\"#3b2f25\">Row</text><text x=\"20\" y=\"58\" font-size=\"13\" fill=\"#6b5a4a\">Single rows that alternate</text><rect x=\"20\" y=\"74\" width=\"300\" height=\"210\" rx=\"10\" fill=\"#eadfc8\" stroke=\"#d9ccb4\"/><circle cx=\"30.0\" cy=\"84.0\" r=\"6\" fill=\"#e0ad35\"/><circle cx=\"30.0\" cy=\"104.0\" r=\"6\" fill=\"#e0ad35\"/><circle cx=\"30.0\" cy=\"124.0\" r=\"6\" fill=\"#e0ad35\"/><circle cx=\"30.0\" cy=\"144.0\" r=\"6\" fill=\"#e0ad35\"/><circle cx=\"30.0\" cy=\"164.0\" r=\"6\" fill=\"#e0ad35\"/><circle cx=\"30.0\" cy=\"184.0\" r=\"6\" fill=\"#e0ad35\"/><circle cx=\"30.0\" cy=\"204.0\" r=\"6\" fill=\"#e0ad35\"/><circle cx=\"30.0\" cy=\"224.0\" r=\"6\" fill=\"#e0ad35\"/><circle cx=\"30.0\" cy=\"244.0\" r=\"6\" fill=\"#e0ad35\"/><circle cx=\"30.0\" cy=\"264.0\" r=\"6\" fill=\"#e0ad35\"/><polygon points=\"50.0,77.0 57.0,90.0 43.0,90.0\" fill=\"#4f7a3a\"/><polygon points=\"50.0,97.0 57.0,110.0 43.0,110.0\" fill=\"#4f7a3a\"/><polygon points=\"50.0,117.0 57.0,130.0 43.0,130.0\" fill=\"#4f7a3a\"/><polygon points=\"50.0,137.0 57.0,150.0 43.0,150.0\" fill=\"#4f7a3a\"/><polygon points=\"50.0,157.0 57.0,170.0 43.0,170.0\" fill=\"#4f7a3a\"/><polygon points=\"50.0,177.0 57.0,190.0 43.0,190.0\" fill=\"#4f7a3a\"/><polygon points=\"50.0,197.0 57.0,210.0 43.0,210.0\" fill=\"#4f7a3a\"/><polygon points=\"50.0,217.0 57.0,230.0 43.0,230.0\" fill=\"#4f7a3a\"/><polygon points=\"50.0,237.0 57.0,250.0 43.0,250.0\" fill=\"#4f7a3a\"/><polygon points=\"50.0,257.0 57.0,270.0 43.0,270.0\" fill=\"#4f7a3a\"/><rect x=\"64.0\" y=\"78.0\" width=\"12\" height=\"12\" rx=\"2\" fill=\"#cf6f3a\"/><rect x=\"64.0\" y=\"98.0\" width=\"12\" height=\"12\" rx=\"2\" fill=\"#cf6f3a\"/><rect x=\"64.0\" y=\"118.0\" width=\"12\" height=\"12\" rx=\"2\" fill=\"#cf6f3a\"/><rect x=\"64.0\" y=\"138.0\" width=\"12\" height=\"12\" rx=\"2\" fill=\"#cf6f3a\"/><rect x=\"64.0\" y=\"158.0\" width=\"12\" height=\"12\" rx=\"2\" fill=\"#cf6f3a\"/><rect x=\"64.0\" y=\"178.0\" width=\"12\" height=\"12\" rx=\"2\" fill=\"#cf6f3a\"/><rect x=\"64.0\" y=\"198.0\" width=\"12\" height=\"12\" rx=\"2\" fill=\"#cf6f3a\"/><rect x=\"64.0\" y=\"218.0\" width=\"12\" height=\"12\" rx=\"2\" fill=\"#cf6f3a\"/><rect x=\"64.0\" y=\"238.0\" width=\"12\" height=\"12\" rx=\"2\" fill=\"#cf6f3a\"/><rect x=\"64.0\" y=\"258.0\" width=\"12\" height=\"12\" rx=\"2\" fill=\"#cf6f3a\"/><circle cx=\"90.0\" cy=\"84.0\" r=\"6\" fill=\"#e0ad35\"/><circle cx=\"90.0\" cy=\"104.0\" r=\"6\" fill=\"#e0ad35\"/><circle cx=\"90.0\" cy=\"124.0\" r=\"6\" fill=\"#e0ad35\"/><circle cx=\"90.0\" cy=\"144.0\" r=\"6\" fill=\"#e0ad35\"/><circle cx=\"90.0\" cy=\"164.0\" r=\"6\" fill=\"#e0ad35\"/><circle cx=\"90.0\" cy=\"184.0\" r=\"6\" fill=\"#e0ad35\"/><circle cx=\"90.0\" cy=\"204.0\" r=\"6\" fill=\"#e0ad35\"/><circle cx=\"90.0\" cy=\"224.0\" r=\"6\" fill=\"#e0ad35\"/><circle cx=\"90.0\" cy=\"244.0\" r=\"6\" fill=\"#e0ad35\"/><circle cx=\"90.0\" cy=\"264.0\" r=\"6\" fill=\"#e0ad35\"/><polygon points=\"110.0,77.0 117.0,90.0 103.0,90.0\" fill=\"#4f7a3a\"/><polygon points=\"110.0,97.0 117.0,110.0 103.0,110.0\" fill=\"#4f7a3a\"/><polygon points=\"110.0,117.0 117.0,130.0 103.0,130.0\" fill=\"#4f7a3a\"/><polygon points=\"110.0,137.0 117.0,150.0 103.0,150.0\" fill=\"#4f7a3a\"/><polygon points=\"110.0,157.0 117.0,170.0 103.0,170.0\" fill=\"#4f7a3a\"/><polygon points=\"110.0,177.0 117.0,190.0 103.0,190.0\" fill=\"#4f7a3a\"/><polygon points=\"110.0,197.0 117.0,210.0 103.0,210.0\" fill=\"#4f7a3a\"/><polygon points=\"110.0,217.0 117.0,230.0 103.0,230.0\" fill=\"#4f7a3a\"/><polygon points=\"110.0,237.0 117.0,250.0 103.0,250.0\" fill=\"#4f7a3a\"/><polygon points=\"110.0,257.0 117.0,270.0 103.0,270.0\" fill=\"#4f7a3a\"/><rect x=\"124.0\" y=\"78.0\" width=\"12\" height=\"12\" rx=\"2\" fill=\"#cf6f3a\"/><rect x=\"124.0\" y=\"98.0\" width=\"12\" height=\"12\" rx=\"2\" fill=\"#cf6f3a\"/><rect x=\"124.0\" y=\"118.0\" width=\"12\" height=\"12\" rx=\"2\" fill=\"#cf6f3a\"/><rect x=\"124.0\" y=\"138.0\" width=\"12\" height=\"12\" rx=\"2\" fill=\"#cf6f3a\"/><rect x=\"124.0\" y=\"158.0\" width=\"12\" height=\"12\" rx=\"2\" fill=\"#cf6f3a\"/><rect x=\"124.0\" y=\"178.0\" width=\"12\" height=\"12\" rx=\"2\" fill=\"#cf6f3a\"/><rect x=\"124.0\" y=\"198.0\" width=\"12\" height=\"12\" rx=\"2\" fill=\"#cf6f3a\"/><rect x=\"124.0\" y=\"218.0\" width=\"12\" height=\"12\" rx=\"2\" fill=\"#cf6f3a\"/><rect x=\"124.0\" y=\"238.0\" width=\"12\" height=\"12\" rx=\"2\" fill=\"#cf6f3a\"/><rect x=\"124.0\" y=\"258.0\" width=\"12\" height=\"12\" rx=\"2\" fill=\"#cf6f3a\"/><circle cx=\"150.0\" cy=\"84.0\" r=\"6\" fill=\"#e0ad35\"/><circle cx=\"150.0\" cy=\"104.0\" r=\"6\" fill=\"#e0ad35\"/><circle cx=\"150.0\" cy=\"124.0\" r=\"6\" fill=\"#e0ad35\"/><circle cx=\"150.0\" cy=\"144.0\" r=\"6\" fill=\"#e0ad35\"/><circle cx=\"150.0\" cy=\"164.0\" r=\"6\" fill=\"#e0ad35\"/><circle cx=\"150.0\" cy=\"184.0\" r=\"6\" fill=\"#e0ad35\"/><circle cx=\"150.0\" cy=\"204.0\" r=\"6\" fill=\"#e0ad35\"/><circle cx=\"150.0\" cy=\"224.0\" r=\"6\" fill=\"#e0ad35\"/><circle cx=\"150.0\" cy=\"244.0\" r=\"6\" fill=\"#e0ad35\"/><circle cx=\"150.0\" cy=\"264.0\" r=\"6\" fill=\"#e0ad35\"/><polygon points=\"170.0,77.0 177.0,90.0 163.0,90.0\" fill=\"#4f7a3a\"/><polygon points=\"170.0,97.0 177.0,110.0 163.0,110.0\" fill=\"#4f7a3a\"/><polygon points=\"170.0,117.0 177.0,130.0 163.0,130.0\" fill=\"#4f7a3a\"/><polygon points=\"170.0,137.0 177.0,150.0 163.0,150.0\" fill=\"#4f7a3a\"/><polygon points=\"170.0,157.0 177.0,170.0 163.0,170.0\" fill=\"#4f7a3a\"/><polygon points=\"170.0,177.0 177.0,190.0 163.0,190.0\" fill=\"#4f7a3a\"/><polygon points=\"170.0,197.0 177.0,210.0 163.0,210.0\" fill=\"#4f7a3a\"/><polygon points=\"170.0,217.0 177.0,230.0 163.0,230.0\" fill=\"#4f7a3a\"/><polygon points=\"170.0,237.0 177.0,250.0 163.0,250.0\" fill=\"#4f7a3a\"/><polygon points=\"170.0,257.0 177.0,270.0 163.0,270.0\" fill=\"#4f7a3a\"/><rect x=\"184.0\" y=\"78.0\" width=\"12\" height=\"12\" rx=\"2\" fill=\"#cf6f3a\"/><rect x=\"184.0\" y=\"98.0\" width=\"12\" height=\"12\" rx=\"2\" fill=\"#cf6f3a\"/><rect x=\"184.0\" y=\"118.0\" width=\"12\" height=\"12\" rx=\"2\" fill=\"#cf6f3a\"/><rect x=\"184.0\" y=\"138.0\" width=\"12\" height=\"12\" rx=\"2\" fill=\"#cf6f3a\"/><rect x=\"184.0\" y=\"158.0\" width=\"12\" height=\"12\" rx=\"2\" fill=\"#cf6f3a\"/><rect x=\"184.0\" y=\"178.0\" width=\"12\" height=\"12\" rx=\"2\" fill=\"#cf6f3a\"/><rect x=\"184.0\" y=\"198.0\" width=\"12\" height=\"12\" rx=\"2\" fill=\"#cf6f3a\"/><rect x=\"184.0\" y=\"218.0\" width=\"12\" height=\"12\" rx=\"2\" fill=\"#cf6f3a\"/><rect x=\"184.0\" y=\"238.0\" width=\"12\" height=\"12\" rx=\"2\" fill=\"#cf6f3a\"/><rect x=\"184.0\" y=\"258.0\" width=\"12\" height=\"12\" rx=\"2\" fill=\"#cf6f3a\"/><circle cx=\"210.0\" cy=\"84.0\" r=\"6\" fill=\"#e0ad35\"/><circle cx=\"210.0\" cy=\"104.0\" r=\"6\" fill=\"#e0ad35\"/><circle cx=\"210.0\" cy=\"124.0\" r=\"6\" fill=\"#e0ad35\"/><circle cx=\"210.0\" cy=\"144.0\" r=\"6\" fill=\"#e0ad35\"/><circle cx=\"210.0\" cy=\"164.0\" r=\"6\" fill=\"#e0ad35\"/><circle cx=\"210.0\" cy=\"184.0\" r=\"6\" fill=\"#e0ad35\"/><circle cx=\"210.0\" cy=\"204.0\" r=\"6\" fill=\"#e0ad35\"/><circle cx=\"210.0\" cy=\"224.0\" r=\"6\" fill=\"#e0ad35\"/><circle cx=\"210.0\" cy=\"244.0\" r=\"6\" fill=\"#e0ad35\"/><circle cx=\"210.0\" cy=\"264.0\" r=\"6\" fill=\"#e0ad35\"/><polygon points=\"230.0,77.0 237.0,90.0 223.0,90.0\" fill=\"#4f7a3a\"/><polygon points=\"230.0,97.0 237.0,110.0 223.0,110.0\" fill=\"#4f7a3a\"/><polygon points=\"230.0,117.0 237.0,130.0 223.0,130.0\" fill=\"#4f7a3a\"/><polygon points=\"230.0,137.0 237.0,150.0 223.0,150.0\" fill=\"#4f7a3a\"/><polygon points=\"230.0,157.0 237.0,170.0 223.0,170.0\" fill=\"#4f7a3a\"/><polygon points=\"230.0,177.0 237.0,190.0 223.0,190.0\" fill=\"#4f7a3a\"/><polygon points=\"230.0,197.0 237.0,210.0 223.0,210.0\" fill=\"#4f7a3a\"/><polygon points=\"230.0,217.0 237.0,230.0 223.0,230.0\" fill=\"#4f7a3a\"/><polygon points=\"230.0,237.0 237.0,250.0 223.0,250.0\" fill=\"#4f7a3a\"/><polygon points=\"230.0,257.0 237.0,270.0 223.0,270.0\" fill=\"#4f7a3a\"/><rect x=\"244.0\" y=\"78.0\" width=\"12\" height=\"12\" rx=\"2\" fill=\"#cf6f3a\"/><rect x=\"244.0\" y=\"98.0\" width=\"12\" height=\"12\" rx=\"2\" fill=\"#cf6f3a\"/><rect x=\"244.0\" y=\"118.0\" width=\"12\" height=\"12\" rx=\"2\" fill=\"#cf6f3a\"/><rect x=\"244.0\" y=\"138.0\" width=\"12\" height=\"12\" rx=\"2\" fill=\"#cf6f3a\"/><rect x=\"244.0\" y=\"158.0\" width=\"12\" height=\"12\" rx=\"2\" fill=\"#cf6f3a\"/><rect x=\"244.0\" y=\"178.0\" width=\"12\" height=\"12\" rx=\"2\" fill=\"#cf6f3a\"/><rect x=\"244.0\" y=\"198.0\" width=\"12\" height=\"12\" rx=\"2\" fill=\"#cf6f3a\"/><rect x=\"244.0\" y=\"218.0\" width=\"12\" height=\"12\" rx=\"2\" fill=\"#cf6f3a\"/><rect x=\"244.0\" y=\"238.0\" width=\"12\" height=\"12\" rx=\"2\" fill=\"#cf6f3a\"/><rect x=\"244.0\" y=\"258.0\" width=\"12\" height=\"12\" rx=\"2\" fill=\"#cf6f3a\"/><circle cx=\"270.0\" cy=\"84.0\" r=\"6\" fill=\"#e0ad35\"/><circle cx=\"270.0\" cy=\"104.0\" r=\"6\" fill=\"#e0ad35\"/><circle cx=\"270.0\" cy=\"124.0\" r=\"6\" fill=\"#e0ad35\"/><circle cx=\"270.0\" cy=\"144.0\" r=\"6\" fill=\"#e0ad35\"/><circle cx=\"270.0\" cy=\"164.0\" r=\"6\" fill=\"#e0ad35\"/><circle cx=\"270.0\" cy=\"184.0\" r=\"6\" fill=\"#e0ad35\"/><circle cx=\"270.0\" cy=\"204.0\" r=\"6\" fill=\"#e0ad35\"/><circle cx=\"270.0\" cy=\"224.0\" r=\"6\" fill=\"#e0ad35\"/><circle cx=\"270.0\" cy=\"244.0\" r=\"6\" fill=\"#e0ad35\"/><circle cx=\"270.0\" cy=\"264.0\" r=\"6\" fill=\"#e0ad35\"/><polygon points=\"290.0,77.0 297.0,90.0 283.0,90.0\" fill=\"#4f7a3a\"/><polygon points=\"290.0,97.0 297.0,110.0 283.0,110.0\" fill=\"#4f7a3a\"/><polygon points=\"290.0,117.0 297.0,130.0 283.0,130.0\" fill=\"#4f7a3a\"/><polygon points=\"290.0,137.0 297.0,150.0 283.0,150.0\" fill=\"#4f7a3a\"/><polygon points=\"290.0,157.0 297.0,170.0 283.0,170.0\" fill=\"#4f7a3a\"/><polygon points=\"290.0,177.0 297.0,190.0 283.0,190.0\" fill=\"#4f7a3a\"/><polygon points=\"290.0,197.0 297.0,210.0 283.0,210.0\" fill=\"#4f7a3a\"/><polygon points=\"290.0,217.0 297.0,230.0 283.0,230.0\" fill=\"#4f7a3a\"/><polygon points=\"290.0,237.0 297.0,250.0 283.0,250.0\" fill=\"#4f7a3a\"/><polygon points=\"290.0,257.0 297.0,270.0 283.0,270.0\" fill=\"#4f7a3a\"/><rect x=\"304.0\" y=\"78.0\" width=\"12\" height=\"12\" rx=\"2\" fill=\"#cf6f3a\"/><rect x=\"304.0\" y=\"98.0\" width=\"12\" height=\"12\" rx=\"2\" fill=\"#cf6f3a\"/><rect x=\"304.0\" y=\"118.0\" width=\"12\" height=\"12\" rx=\"2\" fill=\"#cf6f3a\"/><rect x=\"304.0\" y=\"138.0\" width=\"12\" height=\"12\" rx=\"2\" fill=\"#cf6f3a\"/><rect x=\"304.0\" y=\"158.0\" width=\"12\" height=\"12\" rx=\"2\" fill=\"#cf6f3a\"/><rect x=\"304.0\" y=\"178.0\" width=\"12\" height=\"12\" rx=\"2\" fill=\"#cf6f3a\"/><rect x=\"304.0\" y=\"198.0\" width=\"12\" height=\"12\" rx=\"2\" fill=\"#cf6f3a\"/><rect x=\"304.0\" y=\"218.0\" width=\"12\" height=\"12\" rx=\"2\" fill=\"#cf6f3a\"/><rect x=\"304.0\" y=\"238.0\" width=\"12\" height=\"12\" rx=\"2\" fill=\"#cf6f3a\"/><rect x=\"304.0\" y=\"258.0\" width=\"12\" height=\"12\" rx=\"2\" fill=\"#cf6f3a\"/><circle cx=\"170\" cy=\"184\" r=\"29\" fill=\"none\" stroke=\"#3b2f25\" stroke-width=\"2.4\" stroke-dasharray=\"5 4\"/><rect x=\"132\" y=\"134\" width=\"76\" height=\"19\" rx=\"9\" fill=\"#fbf7ef\" stroke=\"#3b2f25\" stroke-width=\"1.2\"/><text x=\"170\" y=\"148\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#3b2f25\">one sample</text><text x=\"20\" y=\"314\" font-size=\"13.5\" fill=\"#3b2f25\"><tspan font-weight=\"700\">One sample:</tspan> spans rows, 2-3 crops = high alpha</text><text x=\"20\" y=\"336\" font-size=\"13.5\" fill=\"#3b2f25\"><tspan font-weight=\"700\">Sample to sample:</tspan> alike = low beta</text><text x=\"20\" y=\"358\" font-size=\"13.5\" fill=\"#3b2f25\"><tspan font-weight=\"700\">Example:</tspan> corn, bean, corn, bean</text></g><g transform=\"translate(0,380)\"><rect x=\"4\" y=\"4\" width=\"332\" height=\"372\" rx=\"16\" fill=\"#fbf7ef\" stroke=\"#d9ccb4\"/><text x=\"20\" y=\"36\" font-family=\"Georgia,serif\" font-size=\"22\" font-weight=\"700\" fill=\"#3b2f25\">Strip</text><text x=\"20\" y=\"58\" font-size=\"13\" fill=\"#6b5a4a\">Strips of several rows (4-6) each</text><rect x=\"20\" y=\"74\" width=\"300\" height=\"210\" rx=\"10\" fill=\"#eadfc8\" stroke=\"#d9ccb4\"/><circle cx=\"30.0\" cy=\"84.0\" r=\"6\" fill=\"#e0ad35\"/><circle cx=\"30.0\" cy=\"104.0\" r=\"6\" fill=\"#e0ad35\"/><circle cx=\"30.0\" cy=\"124.0\" r=\"6\" fill=\"#e0ad35\"/><circle cx=\"30.0\" cy=\"144.0\" r=\"6\" fill=\"#e0ad35\"/><circle cx=\"30.0\" cy=\"164.0\" r=\"6\" fill=\"#e0ad35\"/><circle cx=\"30.0\" cy=\"184.0\" r=\"6\" fill=\"#e0ad35\"/><circle cx=\"30.0\" cy=\"204.0\" r=\"6\" fill=\"#e0ad35\"/><circle cx=\"30.0\" cy=\"224.0\" r=\"6\" fill=\"#e0ad35\"/><circle cx=\"30.0\" cy=\"244.0\" r=\"6\" fill=\"#e0ad35\"/><circle cx=\"30.0\" cy=\"264.0\" r=\"6\" fill=\"#e0ad35\"/><circle cx=\"50.0\" cy=\"84.0\" r=\"6\" fill=\"#e0ad35\"/><circle cx=\"50.0\" cy=\"104.0\" r=\"6\" fill=\"#e0ad35\"/><circle cx=\"50.0\" cy=\"124.0\" r=\"6\" fill=\"#e0ad35\"/><circle cx=\"50.0\" cy=\"144.0\" r=\"6\" fill=\"#e0ad35\"/><circle cx=\"50.0\" cy=\"164.0\" r=\"6\" fill=\"#e0ad35\"/><circle cx=\"50.0\" cy=\"184.0\" r=\"6\" fill=\"#e0ad35\"/><circle cx=\"50.0\" cy=\"204.0\" r=\"6\" fill=\"#e0ad35\"/><circle cx=\"50.0\" cy=\"224.0\" r=\"6\" fill=\"#e0ad35\"/><circle cx=\"50.0\" cy=\"244.0\" r=\"6\" fill=\"#e0ad35\"/><circle cx=\"50.0\" cy=\"264.0\" r=\"6\" fill=\"#e0ad35\"/><circle cx=\"70.0\" cy=\"84.0\" r=\"6\" fill=\"#e0ad35\"/><circle cx=\"70.0\" cy=\"104.0\" r=\"6\" fill=\"#e0ad35\"/><circle cx=\"70.0\" cy=\"124.0\" r=\"6\" fill=\"#e0ad35\"/><circle cx=\"70.0\" cy=\"144.0\" r=\"6\" fill=\"#e0ad35\"/><circle cx=\"70.0\" cy=\"164.0\" r=\"6\" fill=\"#e0ad35\"/><circle cx=\"70.0\" cy=\"184.0\" r=\"6\" fill=\"#e0ad35\"/><circle cx=\"70.0\" cy=\"204.0\" r=\"6\" fill=\"#e0ad35\"/><circle cx=\"70.0\" cy=\"224.0\" r=\"6\" fill=\"#e0ad35\"/><circle cx=\"70.0\" cy=\"244.0\" r=\"6\" fill=\"#e0ad35\"/><circle cx=\"70.0\" cy=\"264.0\" r=\"6\" fill=\"#e0ad35\"/><circle cx=\"90.0\" cy=\"84.0\" r=\"6\" fill=\"#e0ad35\"/><circle cx=\"90.0\" cy=\"104.0\" r=\"6\" fill=\"#e0ad35\"/><circle cx=\"90.0\" cy=\"124.0\" r=\"6\" fill=\"#e0ad35\"/><circle cx=\"90.0\" cy=\"144.0\" r=\"6\" fill=\"#e0ad35\"/><circle cx=\"90.0\" cy=\"164.0\" r=\"6\" fill=\"#e0ad35\"/><circle cx=\"90.0\" cy=\"184.0\" r=\"6\" fill=\"#e0ad35\"/><circle cx=\"90.0\" cy=\"204.0\" r=\"6\" fill=\"#e0ad35\"/><circle cx=\"90.0\" cy=\"224.0\" r=\"6\" fill=\"#e0ad35\"/><circle cx=\"90.0\" cy=\"244.0\" r=\"6\" fill=\"#e0ad35\"/><circle cx=\"90.0\" cy=\"264.0\" r=\"6\" fill=\"#e0ad35\"/><circle cx=\"110.0\" cy=\"84.0\" r=\"6\" fill=\"#e0ad35\"/><circle cx=\"110.0\" cy=\"104.0\" r=\"6\" fill=\"#e0ad35\"/><circle cx=\"110.0\" cy=\"124.0\" r=\"6\" fill=\"#e0ad35\"/><circle cx=\"110.0\" cy=\"144.0\" r=\"6\" fill=\"#e0ad35\"/><circle cx=\"110.0\" cy=\"164.0\" r=\"6\" fill=\"#e0ad35\"/><circle cx=\"110.0\" cy=\"184.0\" r=\"6\" fill=\"#e0ad35\"/><circle cx=\"110.0\" cy=\"204.0\" r=\"6\" fill=\"#e0ad35\"/><circle cx=\"110.0\" cy=\"224.0\" r=\"6\" fill=\"#e0ad35\"/><circle cx=\"110.0\" cy=\"244.0\" r=\"6\" fill=\"#e0ad35\"/><circle cx=\"110.0\" cy=\"264.0\" r=\"6\" fill=\"#e0ad35\"/><polygon points=\"130.0,77.0 137.0,90.0 123.0,90.0\" fill=\"#4f7a3a\"/><polygon points=\"130.0,97.0 137.0,110.0 123.0,110.0\" fill=\"#4f7a3a\"/><polygon points=\"130.0,117.0 137.0,130.0 123.0,130.0\" fill=\"#4f7a3a\"/><polygon points=\"130.0,137.0 137.0,150.0 123.0,150.0\" fill=\"#4f7a3a\"/><polygon points=\"130.0,157.0 137.0,170.0 123.0,170.0\" fill=\"#4f7a3a\"/><polygon points=\"130.0,177.0 137.0,190.0 123.0,190.0\" fill=\"#4f7a3a\"/><polygon points=\"130.0,197.0 137.0,210.0 123.0,210.0\" fill=\"#4f7a3a\"/><polygon points=\"130.0,217.0 137.0,230.0 123.0,230.0\" fill=\"#4f7a3a\"/><polygon points=\"130.0,237.0 137.0,250.0 123.0,250.0\" fill=\"#4f7a3a\"/><polygon points=\"130.0,257.0 137.0,270.0 123.0,270.0\" fill=\"#4f7a3a\"/><polygon points=\"150.0,77.0 157.0,90.0 143.0,90.0\" fill=\"#4f7a3a\"/><polygon points=\"150.0,97.0 157.0,110.0 143.0,110.0\" fill=\"#4f7a3a\"/><polygon points=\"150.0,117.0 157.0,130.0 143.0,130.0\" fill=\"#4f7a3a\"/><polygon points=\"150.0,137.0 157.0,150.0 143.0,150.0\" fill=\"#4f7a3a\"/><polygon points=\"150.0,157.0 157.0,170.0 143.0,170.0\" fill=\"#4f7a3a\"/><polygon points=\"150.0,177.0 157.0,190.0 143.0,190.0\" fill=\"#4f7a3a\"/><polygon points=\"150.0,197.0 157.0,210.0 143.0,210.0\" fill=\"#4f7a3a\"/><polygon points=\"150.0,217.0 157.0,230.0 143.0,230.0\" fill=\"#4f7a3a\"/><polygon points=\"150.0,237.0 157.0,250.0 143.0,250.0\" fill=\"#4f7a3a\"/><polygon points=\"150.0,257.0 157.0,270.0 143.0,270.0\" fill=\"#4f7a3a\"/><polygon points=\"170.0,77.0 177.0,90.0 163.0,90.0\" fill=\"#4f7a3a\"/><polygon points=\"170.0,97.0 177.0,110.0 163.0,110.0\" fill=\"#4f7a3a\"/><polygon points=\"170.0,117.0 177.0,130.0 163.0,130.0\" fill=\"#4f7a3a\"/><polygon points=\"170.0,137.0 177.0,150.0 163.0,150.0\" fill=\"#4f7a3a\"/><polygon points=\"170.0,157.0 177.0,170.0 163.0,170.0\" fill=\"#4f7a3a\"/><polygon points=\"170.0,177.0 177.0,190.0 163.0,190.0\" fill=\"#4f7a3a\"/><polygon points=\"170.0,197.0 177.0,210.0 163.0,210.0\" fill=\"#4f7a3a\"/><polygon points=\"170.0,217.0 177.0,230.0 163.0,230.0\" fill=\"#4f7a3a\"/><polygon points=\"170.0,237.0 177.0,250.0 163.0,250.0\" fill=\"#4f7a3a\"/><polygon points=\"170.0,257.0 177.0,270.0 163.0,270.0\" fill=\"#4f7a3a\"/><polygon points=\"190.0,77.0 197.0,90.0 183.0,90.0\" fill=\"#4f7a3a\"/><polygon points=\"190.0,97.0 197.0,110.0 183.0,110.0\" fill=\"#4f7a3a\"/><polygon points=\"190.0,117.0 197.0,130.0 183.0,130.0\" fill=\"#4f7a3a\"/><polygon points=\"190.0,137.0 197.0,150.0 183.0,150.0\" fill=\"#4f7a3a\"/><polygon points=\"190.0,157.0 197.0,170.0 183.0,170.0\" fill=\"#4f7a3a\"/><polygon points=\"190.0,177.0 197.0,190.0 183.0,190.0\" fill=\"#4f7a3a\"/><polygon points=\"190.0,197.0 197.0,210.0 183.0,210.0\" fill=\"#4f7a3a\"/><polygon points=\"190.0,217.0 197.0,230.0 183.0,230.0\" fill=\"#4f7a3a\"/><polygon points=\"190.0,237.0 197.0,250.0 183.0,250.0\" fill=\"#4f7a3a\"/><polygon points=\"190.0,257.0 197.0,270.0 183.0,270.0\" fill=\"#4f7a3a\"/><polygon points=\"210.0,77.0 217.0,90.0 203.0,90.0\" fill=\"#4f7a3a\"/><polygon points=\"210.0,97.0 217.0,110.0 203.0,110.0\" fill=\"#4f7a3a\"/><polygon points=\"210.0,117.0 217.0,130.0 203.0,130.0\" fill=\"#4f7a3a\"/><polygon points=\"210.0,137.0 217.0,150.0 203.0,150.0\" fill=\"#4f7a3a\"/><polygon points=\"210.0,157.0 217.0,170.0 203.0,170.0\" fill=\"#4f7a3a\"/><polygon points=\"210.0,177.0 217.0,190.0 203.0,190.0\" fill=\"#4f7a3a\"/><polygon points=\"210.0,197.0 217.0,210.0 203.0,210.0\" fill=\"#4f7a3a\"/><polygon points=\"210.0,217.0 217.0,230.0 203.0,230.0\" fill=\"#4f7a3a\"/><polygon points=\"210.0,237.0 217.0,250.0 203.0,250.0\" fill=\"#4f7a3a\"/><polygon points=\"210.0,257.0 217.0,270.0 203.0,270.0\" fill=\"#4f7a3a\"/><rect x=\"224.0\" y=\"78.0\" width=\"12\" height=\"12\" rx=\"2\" fill=\"#cf6f3a\"/><rect x=\"224.0\" y=\"98.0\" width=\"12\" height=\"12\" rx=\"2\" fill=\"#cf6f3a\"/><rect x=\"224.0\" y=\"118.0\" width=\"12\" height=\"12\" rx=\"2\" fill=\"#cf6f3a\"/><rect x=\"224.0\" y=\"138.0\" width=\"12\" height=\"12\" rx=\"2\" fill=\"#cf6f3a\"/><rect x=\"224.0\" y=\"158.0\" width=\"12\" height=\"12\" rx=\"2\" fill=\"#cf6f3a\"/><rect x=\"224.0\" y=\"178.0\" width=\"12\" height=\"12\" rx=\"2\" fill=\"#cf6f3a\"/><rect x=\"224.0\" y=\"198.0\" width=\"12\" height=\"12\" rx=\"2\" fill=\"#cf6f3a\"/><rect x=\"224.0\" y=\"218.0\" width=\"12\" height=\"12\" rx=\"2\" fill=\"#cf6f3a\"/><rect x=\"224.0\" y=\"238.0\" width=\"12\" height=\"12\" rx=\"2\" fill=\"#cf6f3a\"/><rect x=\"224.0\" y=\"258.0\" width=\"12\" height=\"12\" rx=\"2\" fill=\"#cf6f3a\"/><rect x=\"244.0\" y=\"78.0\" width=\"12\" height=\"12\" rx=\"2\" fill=\"#cf6f3a\"/><rect x=\"244.0\" y=\"98.0\" width=\"12\" height=\"12\" rx=\"2\" fill=\"#cf6f3a\"/><rect x=\"244.0\" y=\"118.0\" width=\"12\" height=\"12\" rx=\"2\" fill=\"#cf6f3a\"/><rect x=\"244.0\" y=\"138.0\" width=\"12\" height=\"12\" rx=\"2\" fill=\"#cf6f3a\"/><rect x=\"244.0\" y=\"158.0\" width=\"12\" height=\"12\" rx=\"2\" fill=\"#cf6f3a\"/><rect x=\"244.0\" y=\"178.0\" width=\"12\" height=\"12\" rx=\"2\" fill=\"#cf6f3a\"/><rect x=\"244.0\" y=\"198.0\" width=\"12\" height=\"12\" rx=\"2\" fill=\"#cf6f3a\"/><rect x=\"244.0\" y=\"218.0\" width=\"12\" height=\"12\" rx=\"2\" fill=\"#cf6f3a\"/><rect x=\"244.0\" y=\"238.0\" width=\"12\" height=\"12\" rx=\"2\" fill=\"#cf6f3a\"/><rect x=\"244.0\" y=\"258.0\" width=\"12\" height=\"12\" rx=\"2\" fill=\"#cf6f3a\"/><rect x=\"264.0\" y=\"78.0\" width=\"12\" height=\"12\" rx=\"2\" fill=\"#cf6f3a\"/><rect x=\"264.0\" y=\"98.0\" width=\"12\" height=\"12\" rx=\"2\" fill=\"#cf6f3a\"/><rect x=\"264.0\" y=\"118.0\" width=\"12\" height=\"12\" rx=\"2\" fill=\"#cf6f3a\"/><rect x=\"264.0\" y=\"138.0\" width=\"12\" height=\"12\" rx=\"2\" fill=\"#cf6f3a\"/><rect x=\"264.0\" y=\"158.0\" width=\"12\" height=\"12\" rx=\"2\" fill=\"#cf6f3a\"/><rect x=\"264.0\" y=\"178.0\" width=\"12\" height=\"12\" rx=\"2\" fill=\"#cf6f3a\"/><rect x=\"264.0\" y=\"198.0\" width=\"12\" height=\"12\" rx=\"2\" fill=\"#cf6f3a\"/><rect x=\"264.0\" y=\"218.0\" width=\"12\" height=\"12\" rx=\"2\" fill=\"#cf6f3a\"/><rect x=\"264.0\" y=\"238.0\" width=\"12\" height=\"12\" rx=\"2\" fill=\"#cf6f3a\"/><rect x=\"264.0\" y=\"258.0\" width=\"12\" height=\"12\" rx=\"2\" fill=\"#cf6f3a\"/><rect x=\"284.0\" y=\"78.0\" width=\"12\" height=\"12\" rx=\"2\" fill=\"#cf6f3a\"/><rect x=\"284.0\" y=\"98.0\" width=\"12\" height=\"12\" rx=\"2\" fill=\"#cf6f3a\"/><rect x=\"284.0\" y=\"118.0\" width=\"12\" height=\"12\" rx=\"2\" fill=\"#cf6f3a\"/><rect x=\"284.0\" y=\"138.0\" width=\"12\" height=\"12\" rx=\"2\" fill=\"#cf6f3a\"/><rect x=\"284.0\" y=\"158.0\" width=\"12\" height=\"12\" rx=\"2\" fill=\"#cf6f3a\"/><rect x=\"284.0\" y=\"178.0\" width=\"12\" height=\"12\" rx=\"2\" fill=\"#cf6f3a\"/><rect x=\"284.0\" y=\"198.0\" width=\"12\" height=\"12\" rx=\"2\" fill=\"#cf6f3a\"/><rect x=\"284.0\" y=\"218.0\" width=\"12\" height=\"12\" rx=\"2\" fill=\"#cf6f3a\"/><rect x=\"284.0\" y=\"238.0\" width=\"12\" height=\"12\" rx=\"2\" fill=\"#cf6f3a\"/><rect x=\"284.0\" y=\"258.0\" width=\"12\" height=\"12\" rx=\"2\" fill=\"#cf6f3a\"/><rect x=\"304.0\" y=\"78.0\" width=\"12\" height=\"12\" rx=\"2\" fill=\"#cf6f3a\"/><rect x=\"304.0\" y=\"98.0\" width=\"12\" height=\"12\" rx=\"2\" fill=\"#cf6f3a\"/><rect x=\"304.0\" y=\"118.0\" width=\"12\" height=\"12\" rx=\"2\" fill=\"#cf6f3a\"/><rect x=\"304.0\" y=\"138.0\" width=\"12\" height=\"12\" rx=\"2\" fill=\"#cf6f3a\"/><rect x=\"304.0\" y=\"158.0\" width=\"12\" height=\"12\" rx=\"2\" fill=\"#cf6f3a\"/><rect x=\"304.0\" y=\"178.0\" width=\"12\" height=\"12\" rx=\"2\" fill=\"#cf6f3a\"/><rect x=\"304.0\" y=\"198.0\" width=\"12\" height=\"12\" rx=\"2\" fill=\"#cf6f3a\"/><rect x=\"304.0\" y=\"218.0\" width=\"12\" height=\"12\" rx=\"2\" fill=\"#cf6f3a\"/><rect x=\"304.0\" y=\"238.0\" width=\"12\" height=\"12\" rx=\"2\" fill=\"#cf6f3a\"/><rect x=\"304.0\" y=\"258.0\" width=\"12\" height=\"12\" rx=\"2\" fill=\"#cf6f3a\"/><circle cx=\"70\" cy=\"154\" r=\"29\" fill=\"none\" stroke=\"#3b2f25\" stroke-width=\"2.4\" stroke-dasharray=\"5 4\"/><rect x=\"32\" y=\"104\" width=\"76\" height=\"19\" rx=\"9\" fill=\"#fbf7ef\" stroke=\"#3b2f25\" stroke-width=\"1.2\"/><text x=\"70\" y=\"118\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#3b2f25\">sample 1</text><circle cx=\"170\" cy=\"224\" r=\"29\" fill=\"none\" stroke=\"#3b2f25\" stroke-width=\"2.4\" stroke-dasharray=\"5 4\"/><rect x=\"132\" y=\"174\" width=\"76\" height=\"19\" rx=\"9\" fill=\"#fbf7ef\" stroke=\"#3b2f25\" stroke-width=\"1.2\"/><text x=\"170\" y=\"188\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#3b2f25\">sample 2</text><text x=\"20\" y=\"314\" font-size=\"13.5\" fill=\"#3b2f25\"><tspan font-weight=\"700\">One sample:</tspan> 1 crop = low alpha</text><text x=\"20\" y=\"336\" font-size=\"13.5\" fill=\"#3b2f25\"><tspan font-weight=\"700\">Sample to sample:</tspan> different = high beta</text><text x=\"20\" y=\"358\" font-size=\"13.5\" fill=\"#3b2f25\"><tspan font-weight=\"700\">Example:</tspan> wheat strips with soybean or corn</text></g><g transform=\"translate(340,380)\"><rect x=\"4\" y=\"4\" width=\"332\" height=\"372\" rx=\"16\" fill=\"#fbf7ef\" stroke=\"#d9ccb4\"/><text x=\"20\" y=\"36\" font-family=\"Georgia,serif\" font-size=\"22\" font-weight=\"700\" fill=\"#3b2f25\">Relay</text><text x=\"20\" y=\"58\" font-size=\"13\" fill=\"#6b5a4a\">Second crop planted before the first is harvested</text><rect x=\"20\" y=\"74\" width=\"300\" height=\"210\" rx=\"10\" fill=\"#eadfc8\" stroke=\"#d9ccb4\"/><text x=\"95.0\" y=\"92\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#6b5a4a\">Early season</text><circle cx=\"34\" cy=\"112\" r=\"6\" fill=\"#c2a36a\"/><circle cx=\"34\" cy=\"133\" r=\"6\" fill=\"#c2a36a\"/><circle cx=\"34\" cy=\"154\" r=\"6\" fill=\"#c2a36a\"/><circle cx=\"34\" cy=\"175\" r=\"6\" fill=\"#c2a36a\"/><circle cx=\"34\" cy=\"196\" r=\"6\" fill=\"#c2a36a\"/><circle cx=\"34\" cy=\"217\" r=\"6\" fill=\"#c2a36a\"/><circle cx=\"34\" cy=\"238\" r=\"6\" fill=\"#c2a36a\"/><circle cx=\"34\" cy=\"259\" r=\"6\" fill=\"#c2a36a\"/><circle cx=\"53\" cy=\"112\" r=\"6\" fill=\"#c2a36a\"/><circle cx=\"53\" cy=\"133\" r=\"6\" fill=\"#c2a36a\"/><circle cx=\"53\" cy=\"154\" r=\"6\" fill=\"#c2a36a\"/><circle cx=\"53\" cy=\"175\" r=\"6\" fill=\"#c2a36a\"/><circle cx=\"53\" cy=\"196\" r=\"6\" fill=\"#c2a36a\"/><circle cx=\"53\" cy=\"217\" r=\"6\" fill=\"#c2a36a\"/><circle cx=\"53\" cy=\"238\" r=\"6\" fill=\"#c2a36a\"/><circle cx=\"53\" cy=\"259\" r=\"6\" fill=\"#c2a36a\"/><circle cx=\"72\" cy=\"112\" r=\"6\" fill=\"#c2a36a\"/><circle cx=\"72\" cy=\"133\" r=\"6\" fill=\"#c2a36a\"/><circle cx=\"72\" cy=\"154\" r=\"6\" fill=\"#c2a36a\"/><circle cx=\"72\" cy=\"175\" r=\"6\" fill=\"#c2a36a\"/><circle cx=\"72\" cy=\"196\" r=\"6\" fill=\"#c2a36a\"/><circle cx=\"72\" cy=\"217\" r=\"6\" fill=\"#c2a36a\"/><circle cx=\"72\" cy=\"238\" r=\"6\" fill=\"#c2a36a\"/><circle cx=\"72\" cy=\"259\" r=\"6\" fill=\"#c2a36a\"/><circle cx=\"91\" cy=\"112\" r=\"6\" fill=\"#c2a36a\"/><circle cx=\"91\" cy=\"133\" r=\"6\" fill=\"#c2a36a\"/><circle cx=\"91\" cy=\"154\" r=\"6\" fill=\"#c2a36a\"/><circle cx=\"91\" cy=\"175\" r=\"6\" fill=\"#c2a36a\"/><circle cx=\"91\" cy=\"196\" r=\"6\" fill=\"#c2a36a\"/><circle cx=\"91\" cy=\"217\" r=\"6\" fill=\"#c2a36a\"/><circle cx=\"91\" cy=\"238\" r=\"6\" fill=\"#c2a36a\"/><circle cx=\"91\" cy=\"259\" r=\"6\" fill=\"#c2a36a\"/><circle cx=\"110\" cy=\"112\" r=\"6\" fill=\"#c2a36a\"/><circle cx=\"110\" cy=\"133\" r=\"6\" fill=\"#c2a36a\"/><circle cx=\"110\" cy=\"154\" r=\"6\" fill=\"#c2a36a\"/><circle cx=\"110\" cy=\"175\" r=\"6\" fill=\"#c2a36a\"/><circle cx=\"110\" cy=\"196\" r=\"6\" fill=\"#c2a36a\"/><circle cx=\"110\" cy=\"217\" r=\"6\" fill=\"#c2a36a\"/><circle cx=\"110\" cy=\"238\" r=\"6\" fill=\"#c2a36a\"/><circle cx=\"110\" cy=\"259\" r=\"6\" fill=\"#c2a36a\"/><circle cx=\"129\" cy=\"112\" r=\"6\" fill=\"#c2a36a\"/><circle cx=\"129\" cy=\"133\" r=\"6\" fill=\"#c2a36a\"/><circle cx=\"129\" cy=\"154\" r=\"6\" fill=\"#c2a36a\"/><circle cx=\"129\" cy=\"175\" r=\"6\" fill=\"#c2a36a\"/><circle cx=\"129\" cy=\"196\" r=\"6\" fill=\"#c2a36a\"/><circle cx=\"129\" cy=\"217\" r=\"6\" fill=\"#c2a36a\"/><circle cx=\"129\" cy=\"238\" r=\"6\" fill=\"#c2a36a\"/><circle cx=\"129\" cy=\"259\" r=\"6\" fill=\"#c2a36a\"/><circle cx=\"148\" cy=\"112\" r=\"6\" fill=\"#c2a36a\"/><circle cx=\"148\" cy=\"133\" r=\"6\" fill=\"#c2a36a\"/><circle cx=\"148\" cy=\"154\" r=\"6\" fill=\"#c2a36a\"/><circle cx=\"148\" cy=\"175\" r=\"6\" fill=\"#c2a36a\"/><circle cx=\"148\" cy=\"196\" r=\"6\" fill=\"#c2a36a\"/><circle cx=\"148\" cy=\"217\" r=\"6\" fill=\"#c2a36a\"/><circle cx=\"148\" cy=\"238\" r=\"6\" fill=\"#c2a36a\"/><circle cx=\"148\" cy=\"259\" r=\"6\" fill=\"#c2a36a\"/><text x=\"245.0\" y=\"92\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#6b5a4a\">Near wheat harvest</text><circle cx=\"184.0\" cy=\"112\" r=\"7\" fill=\"#c2a36a\"/><path d=\"M193.5,118 L197.5,122 L193.5,126 L189.5,122 Z\" fill=\"#8f7bb3\"/><circle cx=\"184.0\" cy=\"133\" r=\"7\" fill=\"#c2a36a\"/><path d=\"M193.5,139 L197.5,143 L193.5,147 L189.5,143 Z\" fill=\"#8f7bb3\"/><circle cx=\"184.0\" cy=\"154\" r=\"7\" fill=\"#c2a36a\"/><path d=\"M193.5,160 L197.5,164 L193.5,168 L189.5,164 Z\" fill=\"#8f7bb3\"/><circle cx=\"184.0\" cy=\"175\" r=\"7\" fill=\"#c2a36a\"/><path d=\"M193.5,181 L197.5,185 L193.5,189 L189.5,185 Z\" fill=\"#8f7bb3\"/><circle cx=\"184.0\" cy=\"196\" r=\"7\" fill=\"#c2a36a\"/><path d=\"M193.5,202 L197.5,206 L193.5,210 L189.5,206 Z\" fill=\"#8f7bb3\"/><circle cx=\"184.0\" cy=\"217\" r=\"7\" fill=\"#c2a36a\"/><path d=\"M193.5,223 L197.5,227 L193.5,231 L189.5,227 Z\" fill=\"#8f7bb3\"/><circle cx=\"184.0\" cy=\"238\" r=\"7\" fill=\"#c2a36a\"/><path d=\"M193.5,244 L197.5,248 L193.5,252 L189.5,248 Z\" fill=\"#8f7bb3\"/><circle cx=\"184.0\" cy=\"259\" r=\"7\" fill=\"#c2a36a\"/><path d=\"M193.5,265 L197.5,269 L193.5,273 L189.5,269 Z\" fill=\"#8f7bb3\"/><circle cx=\"203.0\" cy=\"112\" r=\"7\" fill=\"#c2a36a\"/><path d=\"M212.5,118 L216.5,122 L212.5,126 L208.5,122 Z\" fill=\"#8f7bb3\"/><circle cx=\"203.0\" cy=\"133\" r=\"7\" fill=\"#c2a36a\"/><path d=\"M212.5,139 L216.5,143 L212.5,147 L208.5,143 Z\" fill=\"#8f7bb3\"/><circle cx=\"203.0\" cy=\"154\" r=\"7\" fill=\"#c2a36a\"/><path d=\"M212.5,160 L216.5,164 L212.5,168 L208.5,164 Z\" fill=\"#8f7bb3\"/><circle cx=\"203.0\" cy=\"175\" r=\"7\" fill=\"#c2a36a\"/><path d=\"M212.5,181 L216.5,185 L212.5,189 L208.5,185 Z\" fill=\"#8f7bb3\"/><circle cx=\"203.0\" cy=\"196\" r=\"7\" fill=\"#c2a36a\"/><path d=\"M212.5,202 L216.5,206 L212.5,210 L208.5,206 Z\" fill=\"#8f7bb3\"/><circle cx=\"203.0\" cy=\"217\" r=\"7\" fill=\"#c2a36a\"/><path d=\"M212.5,223 L216.5,227 L212.5,231 L208.5,227 Z\" fill=\"#8f7bb3\"/><circle cx=\"203.0\" cy=\"238\" r=\"7\" fill=\"#c2a36a\"/><path d=\"M212.5,244 L216.5,248 L212.5,252 L208.5,248 Z\" fill=\"#8f7bb3\"/><circle cx=\"203.0\" cy=\"259\" r=\"7\" fill=\"#c2a36a\"/><path d=\"M212.5,265 L216.5,269 L212.5,273 L208.5,269 Z\" fill=\"#8f7bb3\"/><circle cx=\"222.0\" cy=\"112\" r=\"7\" fill=\"#c2a36a\"/><path d=\"M231.5,118 L235.5,122 L231.5,126 L227.5,122 Z\" fill=\"#8f7bb3\"/><circle cx=\"222.0\" cy=\"133\" r=\"7\" fill=\"#c2a36a\"/><path d=\"M231.5,139 L235.5,143 L231.5,147 L227.5,143 Z\" fill=\"#8f7bb3\"/><circle cx=\"222.0\" cy=\"154\" r=\"7\" fill=\"#c2a36a\"/><path d=\"M231.5,160 L235.5,164 L231.5,168 L227.5,164 Z\" fill=\"#8f7bb3\"/><circle cx=\"222.0\" cy=\"175\" r=\"7\" fill=\"#c2a36a\"/><path d=\"M231.5,181 L235.5,185 L231.5,189 L227.5,185 Z\" fill=\"#8f7bb3\"/><circle cx=\"222.0\" cy=\"196\" r=\"7\" fill=\"#c2a36a\"/><path d=\"M231.5,202 L235.5,206 L231.5,210 L227.5,206 Z\" fill=\"#8f7bb3\"/><circle cx=\"222.0\" cy=\"217\" r=\"7\" fill=\"#c2a36a\"/><path d=\"M231.5,223 L235.5,227 L231.5,231 L227.5,227 Z\" fill=\"#8f7bb3\"/><circle cx=\"222.0\" cy=\"238\" r=\"7\" fill=\"#c2a36a\"/><path d=\"M231.5,244 L235.5,248 L231.5,252 L227.5,248 Z\" fill=\"#8f7bb3\"/><circle cx=\"222.0\" cy=\"259\" r=\"7\" fill=\"#c2a36a\"/><path d=\"M231.5,265 L235.5,269 L231.5,273 L227.5,269 Z\" fill=\"#8f7bb3\"/><circle cx=\"241.0\" cy=\"112\" r=\"7\" fill=\"#c2a36a\"/><path d=\"M250.5,118 L254.5,122 L250.5,126 L246.5,122 Z\" fill=\"#8f7bb3\"/><circle cx=\"241.0\" cy=\"133\" r=\"7\" fill=\"#c2a36a\"/><path d=\"M250.5,139 L254.5,143 L250.5,147 L246.5,143 Z\" fill=\"#8f7bb3\"/><circle cx=\"241.0\" cy=\"154\" r=\"7\" fill=\"#c2a36a\"/><path d=\"M250.5,160 L254.5,164 L250.5,168 L246.5,164 Z\" fill=\"#8f7bb3\"/><circle cx=\"241.0\" cy=\"175\" r=\"7\" fill=\"#c2a36a\"/><path d=\"M250.5,181 L254.5,185 L250.5,189 L246.5,185 Z\" fill=\"#8f7bb3\"/><circle cx=\"241.0\" cy=\"196\" r=\"7\" fill=\"#c2a36a\"/><path d=\"M250.5,202 L254.5,206 L250.5,210 L246.5,206 Z\" fill=\"#8f7bb3\"/><circle cx=\"241.0\" cy=\"217\" r=\"7\" fill=\"#c2a36a\"/><path d=\"M250.5,223 L254.5,227 L250.5,231 L246.5,227 Z\" fill=\"#8f7bb3\"/><circle cx=\"241.0\" cy=\"238\" r=\"7\" fill=\"#c2a36a\"/><path d=\"M250.5,244 L254.5,248 L250.5,252 L246.5,248 Z\" fill=\"#8f7bb3\"/><circle cx=\"241.0\" cy=\"259\" r=\"7\" fill=\"#c2a36a\"/><path d=\"M250.5,265 L254.5,269 L250.5,273 L246.5,269 Z\" fill=\"#8f7bb3\"/><circle cx=\"260.0\" cy=\"112\" r=\"7\" fill=\"#c2a36a\"/><path d=\"M269.5,118 L273.5,122 L269.5,126 L265.5,122 Z\" fill=\"#8f7bb3\"/><circle cx=\"260.0\" cy=\"133\" r=\"7\" fill=\"#c2a36a\"/><path d=\"M269.5,139 L273.5,143 L269.5,147 L265.5,143 Z\" fill=\"#8f7bb3\"/><circle cx=\"260.0\" cy=\"154\" r=\"7\" fill=\"#c2a36a\"/><path d=\"M269.5,160 L273.5,164 L269.5,168 L265.5,164 Z\" fill=\"#8f7bb3\"/><circle cx=\"260.0\" cy=\"175\" r=\"7\" fill=\"#c2a36a\"/><path d=\"M269.5,181 L273.5,185 L269.5,189 L265.5,185 Z\" fill=\"#8f7bb3\"/><circle cx=\"260.0\" cy=\"196\" r=\"7\" fill=\"#c2a36a\"/><path d=\"M269.5,202 L273.5,206 L269.5,210 L265.5,206 Z\" fill=\"#8f7bb3\"/><circle cx=\"260.0\" cy=\"217\" r=\"7\" fill=\"#c2a36a\"/><path d=\"M269.5,223 L273.5,227 L269.5,231 L265.5,227 Z\" fill=\"#8f7bb3\"/><circle cx=\"260.0\" cy=\"238\" r=\"7\" fill=\"#c2a36a\"/><path d=\"M269.5,244 L273.5,248 L269.5,252 L265.5,248 Z\" fill=\"#8f7bb3\"/><circle cx=\"260.0\" cy=\"259\" r=\"7\" fill=\"#c2a36a\"/><path d=\"M269.5,265 L273.5,269 L269.5,273 L265.5,269 Z\" fill=\"#8f7bb3\"/><circle cx=\"279.0\" cy=\"112\" r=\"7\" fill=\"#c2a36a\"/><path d=\"M288.5,118 L292.5,122 L288.5,126 L284.5,122 Z\" fill=\"#8f7bb3\"/><circle cx=\"279.0\" cy=\"133\" r=\"7\" fill=\"#c2a36a\"/><path d=\"M288.5,139 L292.5,143 L288.5,147 L284.5,143 Z\" fill=\"#8f7bb3\"/><circle cx=\"279.0\" cy=\"154\" r=\"7\" fill=\"#c2a36a\"/><path d=\"M288.5,160 L292.5,164 L288.5,168 L284.5,164 Z\" fill=\"#8f7bb3\"/><circle cx=\"279.0\" cy=\"175\" r=\"7\" fill=\"#c2a36a\"/><path d=\"M288.5,181 L292.5,185 L288.5,189 L284.5,185 Z\" fill=\"#8f7bb3\"/><circle cx=\"279.0\" cy=\"196\" r=\"7\" fill=\"#c2a36a\"/><path d=\"M288.5,202 L292.5,206 L288.5,210 L284.5,206 Z\" fill=\"#8f7bb3\"/><circle cx=\"279.0\" cy=\"217\" r=\"7\" fill=\"#c2a36a\"/><path d=\"M288.5,223 L292.5,227 L288.5,231 L284.5,227 Z\" fill=\"#8f7bb3\"/><circle cx=\"279.0\" cy=\"238\" r=\"7\" fill=\"#c2a36a\"/><path d=\"M288.5,244 L292.5,248 L288.5,252 L284.5,248 Z\" fill=\"#8f7bb3\"/><circle cx=\"279.0\" cy=\"259\" r=\"7\" fill=\"#c2a36a\"/><path d=\"M288.5,265 L292.5,269 L288.5,273 L284.5,269 Z\" fill=\"#8f7bb3\"/><circle cx=\"298.0\" cy=\"112\" r=\"7\" fill=\"#c2a36a\"/><circle cx=\"298.0\" cy=\"133\" r=\"7\" fill=\"#c2a36a\"/><circle cx=\"298.0\" cy=\"154\" r=\"7\" fill=\"#c2a36a\"/><circle cx=\"298.0\" cy=\"175\" r=\"7\" fill=\"#c2a36a\"/><circle cx=\"298.0\" cy=\"196\" r=\"7\" fill=\"#c2a36a\"/><circle cx=\"298.0\" cy=\"217\" r=\"7\" fill=\"#c2a36a\"/><circle cx=\"298.0\" cy=\"238\" r=\"7\" fill=\"#c2a36a\"/><circle cx=\"298.0\" cy=\"259\" r=\"7\" fill=\"#c2a36a\"/><line x1=\"170.0\" y1=\"102\" x2=\"170.0\" y2=\"274\" stroke=\"#d9ccb4\" stroke-width=\"2\"/><path d=\"M156.0,272 l28,0 m-8,-6 l8,6 l-8,6\" stroke=\"#3b2f25\" stroke-width=\"2\" fill=\"none\"/><text x=\"20\" y=\"314\" font-size=\"13.5\" fill=\"#3b2f25\"><tspan font-weight=\"700\">The extra:</tspan> a time component (temporal)</text><text x=\"20\" y=\"336\" font-size=\"13.5\" fill=\"#3b2f25\"><tspan font-weight=\"700\">Overlap:</tspan> both crops share the field for a while</text><text x=\"20\" y=\"358\" font-size=\"13.5\" fill=\"#3b2f25\"><tspan font-weight=\"700\">Example:</tspan> wheat, then cotton sown into it</text></g><circle cx=\"24\" cy=\"782\" r=\"6\" fill=\"#e0ad35\"/><text x=\"36\" y=\"787\" font-size=\"13\" fill=\"#3b2f25\">corn</text><polygon points=\"108,775 115,788 101,788\" fill=\"#4f7a3a\"/><text x=\"120\" y=\"787\" font-size=\"13\" fill=\"#3b2f25\">beans</text><rect x=\"186\" y=\"776\" width=\"12\" height=\"12\" rx=\"2\" fill=\"#cf6f3a\"/><text x=\"204\" y=\"787\" font-size=\"13\" fill=\"#3b2f25\">squash</text><circle cx=\"276\" cy=\"782\" r=\"6\" fill=\"#c2a36a\"/><text x=\"288\" y=\"787\" font-size=\"13\" fill=\"#3b2f25\">wheat</text><path d=\"M360,776 L366,782 L360,788 L354,782 Z\" fill=\"#8f7bb3\"/><text x=\"372\" y=\"787\" font-size=\"13\" fill=\"#3b2f25\">cotton</text><circle cx=\"32\" cy=\"812\" r=\"9\" fill=\"none\" stroke=\"#3b2f25\" stroke-width=\"2\" stroke-dasharray=\"4 3\"/><text x=\"48\" y=\"817\" font-size=\"13\" fill=\"#3b2f25\">sampling unit: one spot you count. Alpha = species inside it; beta = how much spots differ.</text></svg>";
+var DIMS=[
+ {t:"Species diversity",tag:"how many kinds",s:"Richness plus evenness: the part the indexes above measure.",e:"Corn monoculture vs a three sisters field."},
+ {t:"Genetic diversity",tag:"within and between species",s:"Variety in genes, both across species and inside one species (many cultivars vs one clone).",e:"One clonal banana with no sigatoka resistance; two susceptible potato varieties in the famine. Wild relatives hold more."},
+ {t:"Vertical diversity",tag:"layers",s:"The number of distinct layers stacked from the ground up. (She words it as \"horizontal layers\": layers that lie flat, stacked vertically.)",e:"Agroforestry: canopy trees, banana, cacao or coffee below, ground cover at the bottom."},
+ {t:"Horizontal diversity",tag:"spatial pattern",s:"How organisms are spread across the ground: spatial distribution and patchiness (heterogeneity).",e:"Strip vs mixed intercrop, hedgerows, weedy borders, a patchwork of fields."},
+ {t:"Structural diversity",tag:"number of niches",s:"How many niches (places and roles) the habitat offers. More structure = more niches to fill.",e:"Agroforestry splits the habitat so plants with different light and nutrient needs grow together (niche partitioning, WYM Quiz 13)."},
+ {t:"Functional diversity",tag:"complexity",s:"The complexity of the habitat: how many different jobs and interactions there are (who eats whom, who fixes nitrogen, who pollinates).",e:"Legumes fixing N, predators and parasitoids, pollinators, animals cycling residues. Indexes sort soil life into functional groups."},
+ {t:"Temporal diversity",tag:"over time",s:"Change over time, including cycles: what grows when, and how the system shifts through seasons and years.",e:"Rotations, relay cropping, cover crops, fallows."}
+];
+var DIVC=[
+ {t:"Species richness",tag:"counts",s:"The number of species in a place. A corn monoculture has a richness of one crop.",k:"Richness alone says nothing about how many of each."},
+ {t:"Species evenness",tag:"shares",s:"How equal the species are in relative abundance. Low evenness means one or a few species dominate, which is what conventional agriculture builds by design.",k:"Higher evenness = higher diversity, even with the same richness."},
+ {t:"Diversity = richness + evenness",tag:"the rule",s:"Diversity rises when you add species and when the species become more evenly distributed. Every index below is a way of putting a number on that.",k:"Two levers: more kinds, fairer shares."},
+ {t:"Alpha diversity",tag:"within",s:"Diversity in a single location or unit. A mixed intercrop (corn, beans, squash mixed together) has high alpha diversity: one sample already holds all three.",k:"Isolated patches show decreased alpha diversity (WYM Quiz 12)."},
+ {t:"Beta diversity",tag:"between",s:"How much diversity changes between locations or habitats. A strip intercrop (two rows of one crop, then the next) has low alpha but high beta: each strip holds one crop, but the strips differ.",k:"Mixed intercrop: high alpha, low beta. Strip intercrop: low alpha, high beta."},
+ {t:"Gamma diversity",tag:"landscape",s:"Diversity at the regional or landscape scale: fields, hedgerows, woods and wetlands together.",k:"Adding diversity on a farm promotes it at all three levels (4.3)."},
+ {t:"Margalef index",tag:"richness only",s:"Uses only the number of species and the number of individuals. It ignores relative abundance, so it does not account for evenness, and it is rarely used. (The captions spell it \"Margulis\".)",k:"The one index of the three that ignores evenness."},
+ {t:"Shannon index",tag:"richness + evenness",s:"Accounts for the number of species and their relative abundance. It increases as you add species or as the species become more equal.",k:"She names Shannon and Simpson as the two you will see used often."},
+ {t:"Simpson index",tag:"inverse dominance",s:"At heart a dominance index; the course uses its inverse. So diversity is greater when no one species dominates. Quiz 12: Simpson expresses diversity \"in terms of inverse dominance\".",k:"Dominance up = inverse Simpson down."},
+ {t:"Limits of any index",tag:"the catch",s:"You have to identify the species. Easy for birds, plants or pests; hard in soil, where a single mite may have no species name and no known role. The fix: sort organisms into functional groups.",k:"Calculations are not on the test: \"we're not going to worry about calculating\" (4.2)."}
+];
+var DIVQ=[
+ ["A coffee farm under banana and tall shade trees, with ground cover below. Which lens describes the layers?","Vertical diversity: the number of layers from ground to canopy."],
+ ["Which lens is \"the number of niches in a habitat\"?","Structural diversity."],
+ ["Corn this year, soybean next year, a cover crop in winter. Which lens?","Temporal diversity: change over time."],
+ ["A field with hedgerows, weedy borders and strips of different crops. Which lens describes the pattern on the ground?","Horizontal diversity: spatial distribution and heterogeneity."],
+ ["A farm has N-fixers, predators, pollinators and animals that recycle residues. Which lens?","Functional diversity: the complexity of roles and interactions."],
+ ["Ten potato cultivars vs one clone. Which lens, and why does it matter?","Genetic diversity (within one species). One clone can be wiped out by a single disease (late blight, the famine)."],
+ ["Field A has four crops at 25% each. Field B has the same four at 85%, 5%, 5%, 5%. Same richness? Which has the higher Shannon and inverse Simpson?","Same richness (4). Field A is higher on both, because its evenness is higher; field B is dominated by one crop."],
+ ["Corn, beans and squash planted in alternating strips. Alpha diversity: high or low? Beta?","Low alpha (each strip holds one crop), high beta (the strips differ). Mix them in the same rows and it flips: high alpha, low beta."],
+ ["Which index ignores evenness?","Margalef. It counts species and individuals only. Shannon and Simpson both account for evenness."],
+ ["The Simpson index expresses diversity in terms of what?","Inverse dominance. Diversity is high when no one species dominates."],
+ ["A landscape with a forest, a pasture and a crop field: which diversity scale describes all three together?","Gamma (landscape). Each one alone = alpha; the change from one to the next = beta."],
+ ["You add a fourth crop that covers only 1% of the field. What happens to richness and to diversity?","Richness goes up by one. Diversity rises only a little, because the new crop is rare, so evenness stays low."],
+ ["Why are diversity indexes hard to use on soil organisms?","You must identify the species, and much soil life (for example mites) has no species name or known role. Researchers group organisms by function instead."],
+ ["True or false: isolated habitat patches are likely to show decreased alpha diversity.","True (WYM Quiz 12). Fewer colonists reach them and small populations blink out."],
+ ["Monoculture corn, conventional design: low richness, low evenness, or both?","Both by design: one crop (richness) dominating the field (evenness). Weeds are kept out to hold it that way."]
+];
+function renderDiv(){
+ var host=byId('div'); if(!host) return;
+ var h='<div class="oneliner" style="margin:22px 4px 14px">Lecture 4.2 in one card set: what diversity is made of, the three scales, the three indexes she names (the same three as your book). She says you will not calculate them on the test, so know what each one counts and what it ignores. Below them: the seven lenses (dimensions) of diversity, then quick checks.</div>';
+ h+='<div class="wkgrid">';
+ DIVC.forEach(function(c){
+   h+='<div class="wk2"><div class="wk2top"><span class="wk2lec">4.2</span><span class="wk2tag">'+esc(c.tag)+'</span></div>';
+   h+='<h3>'+esc(c.t)+'</h3><p class="wk2ask">'+esc(c.s)+'</p><p class="wk2v"><b>Hold on to.</b> '+esc(c.k)+'</p></div>';
+ });
+
+ h+='</div><div class="sec" style="margin:24px 4px 8px">Intercrop layouts and alpha vs beta (4.5)</div><div class="icfig">'+ICSVG+'</div>';
+ h+='<div class="sec" style="margin:24px 4px 8px">Lenses on diversity: the dimensions of ecological diversity (4.2)</div><div class="oneliner" style="margin:0 4px 12px">Beyond counting species, she lists the book\'s umbrella of ecological diversity. Each lens looks at the same farm from a different angle.</div><div class="wkgrid">';
+ DIMS.forEach(function(c){
+   h+='<div class="wk2"><div class="wk2top"><span class="wk2lec">4.2</span><span class="wk2tag">'+esc(c.tag)+'</span></div>';
+   h+='<h3>'+esc(c.t)+'</h3><p class="wk2ask">'+esc(c.s)+'</p><p class="wk2v"><b>On a farm.</b> '+esc(c.e)+'</p></div>';
+ });
+ h+='</div><div class="sec" style="margin:24px 4px 8px">Quick checks (tap to see the answer)</div><div class="threads">';
+ DIVQ.forEach(function(q,i){
+   h+='<details class="thr divq"><summary><b>'+(i+1)+'.</b> '+esc(q[0])+'</summary><p style="margin:8px 0 2px">'+esc(q[1])+'</p></details>';
+ });
+ h+='</div><div class="wk2btns" style="margin:16px 4px"><button class="dbtn" data-go="4.2">Open 4.2 listen-along</button><button class="dbtn" data-drill="4.2">Drill 4.2 questions</button></div>';
+ host.innerHTML=h;
+ host.querySelectorAll('[data-drill]').forEach(function(b){ b.addEventListener('click',function(){ drillLec(b.getAttribute('data-drill')); }); });
+ host.querySelectorAll('[data-go]').forEach(function(b){ b.addEventListener('click',function(){ goLec(b.getAttribute('data-go')); }); });
+}
+
+var PESTG=[
+ {g:"In the soil (low mobility, so mostly static)",items:[
+  {n:"Wireworm",lec:"4.8",tag:"insect larva",w:"The larva of a click beetle (family Elateridae): a thin, hard, worm-like grub that lives in the soil and chews roots, seeds and tubers such as potatoes and corn. It can stay in the soil as a larva for several years.",k:"Doesn't move much, so crop rotation works on it. Static: plant susceptible corn into wireworms and nothing reaches them in the soil. Florida potatoes with wireworms: rotate with a legume (cowpea, black-eyed pea), because wireworms also feed on sorghum and other grasses."},
+  {n:"Root-knot nematode",lec:"4.8",tag:"nematode",w:"A microscopic roundworm in the soil that feeds inside roots and makes swellings (galls, the knots). It feeds on a very wide range of crops and non-crop plants, including many legumes.",k:"Florida potatoes with root-knot nematodes: rotate with sorghum (or sunn hemp), not a legume. Galls are how you tell susceptible, tolerant and resistant plants apart (4.10)."},
+  {n:"Soybean cyst nematode",lec:"4.10",tag:"nematode",w:"A microscopic roundworm that parasitizes soybean roots. The females swell into cysts full of eggs that sit in the soil for years, and yield drops sharply.",k:"Rotation: year 1 corn (non-host), year 2 resistant soybean, year 3 susceptible soybean, which lessens directional selection. Its resistance-breaking is the course's resistance-management example."}
+ ]},
+ {g:"On the plant (mobile, so mostly dynamic)",items:[
+  {n:"Aphids",lec:"4.9",tag:"sap-sucking insect",w:"Tiny soft-bodied insects (Hemiptera) that cluster on leaves and stems and suck sap. They multiply fast and move between plants.",k:"Aphids on peas = dynamic: mobile, can spread and come back, so you scout and can treat again. Soybean aphids found at high levels = responsive treatment. Hairy leaves keep them off (host plant resistance; the cantaloupe crossbreeding example in 4.12)."},
+  {n:"Whiteflies",lec:"4.9",tag:"sap-sucking insect",w:"Tiny white winged insects on the undersides of leaves that suck sap and spread plant viruses (the cassava viruses in the Perusall reading).",k:"Crops can carry some whiteflies before any yield loss, which is why thresholds exist. Found on sweet potato, then treated = responsive."},
+  {n:"Cotton bollworm",lec:"4.12",tag:"caterpillar",w:"A moth caterpillar (Lepidoptera) that bores into cotton bolls, the part that becomes the fiber. It had resistance to many pesticides.",k:"India's Bt cotton nearly eradicated it, so spraying fell and farmers' health improved. Then the mirid bug moved in."},
+  {n:"Mirid bug",lec:"4.12",tag:"sap-sucking insect",w:"A small hemipteran bug with piercing-sucking mouthparts; Bt does not affect it. (The captions write \"mirrored bug\".)",k:"Once a very minor pest in Indian cotton. When spraying for bollworm stopped, a niche opened and it became a larger pest: an unintended consequence."},
+  {n:"Corn earworm",lec:"3.9",tag:"caterpillar",w:"A moth whose caterpillars eat corn ears. Complete metamorphosis: egg, larval stages, pupa, adult. The larvae do the damage; the adults are short-lived and don't feed. (From Module 3, used in Module 4 scenarios.)",k:"Corn earworm problem: Bt corn, not Roundup Ready (that one only handles weeds)."},
+  {n:"Corn rootworm",lec:"4.12",tag:"beetle larva",w:"The larva of a beetle that feeds on corn roots.",k:"Now resistant to Bt where farmers skip refuges: the \"superbug\" counterpart to super weeds."},
+  {n:"Colorado potato beetle",lec:"4.10",tag:"beetle",w:"A striped beetle whose adults and larvae strip potato leaves.",k:"The course's insecticide-resistance example: resistant to a wide variety of insecticides, so the old chemicals no longer work."},
+  {n:"Boll weevil",lec:"4.9",tag:"beetle",w:"A beetle whose larva develops inside the cotton boll. Adults overwinter in crop residue and field-margin litter.",k:"Sanitation success story: remove cotton residue after harvest and stray (volunteer) cotton plants, which cut chemical use substantially. Also the edge-as-pest-source example (4.1)."},
+  {n:"Hessian fly",lec:"4.9",tag:"fly larva",w:"A small fly whose larva (a maggot) feeds on wheat stems. When the seed head fills, the stem breaks and falls over, so the wheat can't be harvested. Maggots overwinter in the stubble.",k:"Planting-date success story: sow winter wheat after the Hessian fly-free date and remove chaff and stubble. Chemicals don't help once the wheat is infested."},
+  {n:"Screwworm fly",lec:"4.9",tag:"fly",w:"A fly whose maggots feed in wounds of livestock and other animals (background; the lecture focuses on the control method).",k:"Sterile male technique: mass-reared males are sterilized with radiation and released, females mate with them and produce no young, and the population collapses. Eradicated from the US."},
+  {n:"Stem borer",lec:"4.6",tag:"caterpillar",w:"Moth caterpillars that tunnel inside maize and sorghum stems (Africa).",k:"Molasses grass intercrop: its scent repels the borer and attracts parasitoid wasps. Damage 39% to 4%, parasitism 5% to 20%. Supports the natural enemy hypothesis."},
+  {n:"Lygus bugs",lec:"4.6",tag:"sap-sucking insect",w:"Hemipteran plant bugs that feed on cotton.",k:"Trap crop that worked: they leave cotton for planted strips of alfalfa."},
+  {n:"Flea beetles",lec:"4.6",tag:"beetle",w:"Small jumping beetles that chew holes in leaves.",k:"Trap crop example: they leave collard greens (the cash crop) for related cruciferous weeds, which give off stronger chemical signals."},
+  {n:"Apple orchard mites",lec:"4.9",tag:"mite",w:"Tiny spider relatives (not insects) that feed on apple leaves and damage the apples. Predatory mites in the same orchard eat them.",k:"IPM success case (WYM Quiz 13): know both species' biology; spray only when pest mites are high and predators can't keep up, otherwise let the predators work."}
+ ]},
+ {g:"Weeds",items:[
+  {n:"Pigweed",lec:"4.10",tag:"weed",w:"A fast-growing broadleaf weed in corn, soybean and cotton fields.",k:"Super weed: repeated Roundup on Roundup Ready crops selected for Roundup-resistant pigweed. Pairs with the Colorado potato beetle and wheat stem rust as \"pests overcome resistance\"."}
+ ]},
+ {g:"Diseases (pathogens, not animals)",items:[
+  {n:"Wheat stem rust",lec:"4.10",tag:"fungus",w:"A fungal disease of wheat that has existed worldwide for centuries.",k:"Green Revolution wheat was bred resistant; the pathogen evolved and beats those cultivars now, a major problem in Africa and spreading to the Middle East; she names the new strain Ug99. Resistance breaks down."},
+  {n:"Late blight",lec:"4.10",tag:"water mold",w:"The disease behind the Irish potato famine. The lecturer calls it a fungus; it is actually a water mold (Phytophthora). Use her wording on the exam.",k:"Clonal seed potatoes and only a couple of varieties, both susceptible, so the whole crop died. The low genetic diversity lesson."},
+  {n:"Black sigatoka",lec:"4.10",tag:"fungus",w:"A fungal leaf disease of banana.",k:"Bananas are nearly one clonal cultivar worldwide, so there are no resistant varieties and heavy fungicide use. Breeders are going back to wild relatives."},
+  {n:"Papaya ringspot virus",lec:"4.12",tag:"virus",w:"A virus that devastated papaya in Hawaii.",k:"GE virus resistance: most store papaya now carries it. The GE disease-resistance example."}
+ ]},
+ {g:"Invasive species (4.1)",items:[
+  {n:"Emerald ash borer",lec:"4.1",tag:"beetle",w:"A beetle from Asia, probably brought in on wooden packing crates; its larvae kill ash trees in northeastern US forests.",k:"An invasive spread by global commerce, not agriculture. Quiz 12 (WYM): emerald ash borer and Melaleuca = invasive species."},
+  {n:"Cane toad",lec:"4.1",tag:"toad",w:"A large toad brought in to control an agricultural pest.",k:"It didn't control the pest and spread into natural areas in Florida, the Caribbean and Australia: biocontrol gone wrong."},
+  {n:"Melaleuca",lec:"4.1",tag:"tree",w:"An Australian tree that invades Florida's natural areas.",k:"Invasive species example alongside the emerald ash borer."}
+ ]}
+];
+function renderPests(){
+ var host=byId('pests'); if(!host) return;
+ var n=0; PESTG.forEach(function(g){ n+=g.items.length; });
+ var h='<div class="oneliner" style="margin:22px 4px 14px">'+n+' pests from the Module 4 lectures, so an exam example never stops you cold. Each card: what the pest is, then the lecture story it belongs to. Soil pests that barely move are usually static (one chance, before planting); mobile pests on the plant are usually dynamic (scout, treat again).</div>';
+ h+='<input id="pestq" class="pestq" type="search" placeholder="Find a pest (e.g. weevil, nematode)" aria-label="Find a pest">';
+ PESTG.forEach(function(g){
+   h+='<div class="sec pestsec" style="margin:22px 4px 8px">'+esc(g.g)+'</div><div class="wkgrid">';
+   g.items.forEach(function(p){
+     h+='<div class="wk2 pestc" data-s="'+esc((p.n+' '+p.tag+' '+p.w+' '+p.k).toLowerCase())+'"><div class="wk2top"><span class="wk2lec">'+esc(p.lec)+'</span><span class="wk2tag">'+esc(p.tag)+'</span></div>';
+     h+='<h3>'+esc(p.n)+'</h3><p class="wk2ask">'+esc(p.w)+'</p><p class="wk2v"><b>In the course.</b> '+esc(p.k)+'</p>';
+     if(p.lec!=='3.9') h+='<div class="wk2btns"><button class="dbtn" data-go="'+esc(p.lec)+'">Open '+esc(p.lec)+' listen-along</button></div>';
+     h+='</div>';
+   });
+   h+='</div>';
+ });
+ host.innerHTML=h;
+ host.querySelectorAll('[data-go]').forEach(function(b){ b.addEventListener('click',function(){ goLec(b.getAttribute('data-go')); }); });
+ var q=byId('pestq');
+ q.addEventListener('input',function(){
+   var v=q.value.trim().toLowerCase();
+   host.querySelectorAll('.pestc').forEach(function(c){ c.style.display=(!v||c.getAttribute('data-s').indexOf(v)>-1)?'':'none'; });
+   host.querySelectorAll('.wkgrid').forEach(function(gr){ var any=[].some.call(gr.querySelectorAll('.pestc'),function(c){return c.style.display!=='none';}); gr.style.display=any?'':'none'; gr.previousElementSibling.style.display=any?'':'none'; });
+ });
+}
+
+var HPRC=[
+ {t:"What HPR is",tag:"definition",s:"Using the plant itself to interfere with the pest: with how it finds the host, feeds, gets nutrition, or times its life cycle.",k:"Examples: sticky leaf hairs that keep aphids off the leaf, alkaloids (secondary chemistry) that taste bad or poison insects, and cultivars bred for resistance."},
+ {t:"Pests adapt",tag:"the problem",s:"Every population has genetic variation in susceptibility. Use one control again and again and you select the individuals that survive it, so they breed and take over.",k:"Pigweed vs Roundup (super weeds), Colorado potato beetle vs many insecticides, wheat stem rust (Ug99) vs Green Revolution wheat, soybean cyst nematode isolates vs resistant soybean."},
+ {t:"The soybean cyst nematode rotation",tag:"HPR done well",s:"Year 1: a non-host (corn). Year 2: a resistant soybean. Year 3: a susceptible soybean. The susceptible year sounds backwards, but it keeps ordinary nematodes breeding, which swamps directional selection.",k:"Never the same resistant cultivar 2-3 years in a row; that breeds nematodes that beat it. Rotate cultivars too."},
+ {t:"Resistance management",tag:"slow it down",s:"Goal: minimize selection pressure so resistance develops slowly. Lower pesticide doses (some susceptible pests survive and breed), refugia (a patch of susceptible plants), and alternating methods: different chemical classes, chemicals plus rotation, different cultivars each year.",k:"What speeds resistance: one method, year after year."},
+ {t:"Susceptible, tolerant, resistant",tag:"read the field",s:"Susceptible: good host, high infestation, yield drops. Tolerant: good host, high infestation, yield holds. Resistant: poor host, low infestation.",k:"Look at the galls first (host or not), then the yield (harmed or not). Her example: 4 soybean varieties, one susceptible, one tolerant, two resistant."},
+ {t:"Primary vs secondary defense",tag:"cost",s:"Primary: structural and always there (sticky hairs), energetically cheap, no yield cost. Secondary: produced when attacked (defense chemicals), energetically expensive, so it trades off against growth and fruit.",k:"Few galls + high yield = resistant with a cheap primary defense. Few galls + low yield = resistant but paying for a costly secondary defense."},
+ {t:"The cost: lost genetic diversity",tag:"trade-off",s:"Breeding from wild relatives to uniform cultivars narrows the germplasm, and GE speeds that up (a couple of years instead of a decade). Uniform cultivars yield more and resist one pathogen well in the short term, then become very susceptible as pests evolve.",k:"Very low diversity: banana (sterile clone, black sigatoka, heavy fungicide), potato, sugar cane, sweet potato, cassava. Potato famine: two clonal varieties, both susceptible to late blight."},
+ {t:"Diverse vs uniform crops",tag:"trade-off",s:"Diverse crops slow epidemics and handle many pathogens, but yield less and stop one specific pathogen less well. Keep diversity by growing several genotypes in one field, or different cultivars in different fields across a region.",k:"US Midwest: Roundup Ready and Bt corn shrank the number of varieties farmers grow."},
+ {t:"Gene banks",tag:"conserve",s:"Where future resistance comes from: wild relatives and heirloom varieties, kept in gene banks.",k:"US National Plant Germplasm System; the Svalbard seed vault (Arctic); Native Seeds/SEARCH in Tucson, a grassroots bank of Southwest and Mexican Indigenous varieties."}
+];
+var HPRQ=[
+ ["Which IPM program uses host plant resistance well: (a) a cover crop (non-host), then a resistant soybean; (b) the same resistant soybean every year; (c) a susceptible soybean every year; (d) insecticide only?","(a). A non-host breaks the cycle and the resistant cultivar does the HPR work. (b) breeds nematodes that beat the resistance, (c) uses no resistance, (d) is not HPR at all. (Quiz 13)"],
+ ["Why plant a susceptible soybean in year 3?","It lessens directional selection: ordinary nematodes keep breeding, so the resistance-breakers don't take over. (WYM Quiz 13)"],
+ ["Name three ways to slow resistance.","Lower doses, refugia (a patch of susceptible plants), and alternating methods (chemical classes, rotation, cultivars). Avoid one method every year."],
+ ["Many galls, yield as high as the resistant varieties.","Tolerant: a good host, but yield isn't harmed."],
+ ["Few galls, low yield.","Resistant, but likely paying for an expensive secondary defense that takes energy from yield."],
+ ["Sticky leaf hairs: primary or secondary defense?","Primary: structural, always there, cheap."],
+ ["True or false: pests cannot overcome resistance bred into cultivars.","False. Wheat stem rust (Ug99) and soybean cyst nematode both did."],
+ ["Why is black sigatoka so hard to fight in bananas?","Bananas are sterile clones with almost no genetic diversity, so there are no resistant varieties to plant. Growers rely on fungicides and are going back to wild relatives."],
+ ["Diverse heirloom potato field vs one uniform cultivar: one advantage of each.","Diverse: slows epidemics, copes with many pathogens. Uniform: higher yield and strong short-term resistance to one pathogen."]
+];
+function renderHpr(){
+ var host=byId('hpr'); if(!host) return;
+ var h='<div class="oneliner" style="margin:22px 4px 14px">Lecture 4.10 in one place: host plant resistance as an IPM tactic, how pests break it, how to make it last, and what it costs in genetic diversity.</div><div class="wkgrid">';
+ HPRC.forEach(function(c){
+   h+='<div class="wk2"><div class="wk2top"><span class="wk2lec">4.10</span><span class="wk2tag">'+esc(c.tag)+'</span></div>';
+   h+='<h3>'+esc(c.t)+'</h3><p class="wk2ask">'+esc(c.s)+'</p><p class="wk2v"><b>Hold on to.</b> '+esc(c.k)+'</p></div>';
+ });
+ h+='</div><div class="sec" style="margin:24px 4px 8px">Quick checks (tap to see the answer)</div><div class="threads">';
+ HPRQ.forEach(function(q,i){
+   h+='<details class="thr divq"><summary><b>'+(i+1)+'.</b> '+esc(q[0])+'</summary><p style="margin:8px 0 2px">'+esc(q[1])+'</p></details>';
+ });
+ h+='</div><div class="wk2btns" style="margin:16px 4px"><button class="dbtn" data-go="4.10">Open 4.10 listen-along</button><button class="dbtn" data-drill="4.10">Drill 4.10 questions</button></div>';
+ host.innerHTML=h;
+ host.querySelectorAll('[data-drill]').forEach(function(b){ b.addEventListener('click',function(){ drillLec(b.getAttribute('data-drill')); }); });
+ host.querySelectorAll('[data-go]').forEach(function(b){ b.addEventListener('click',function(){ goLec(b.getAttribute('data-go')); }); });
+}
+
+var ANDEC="Decode the name: agro = crops, silvo = trees, pastoral = animals on pasture. Add the parts and you have the system.";
+var ANHIST=[
+ {t:"Hunter-gatherers",s:"People followed large wild herds across the plains and hunted as needed."},
+ {t:"Pastoral nomadism",s:"People move through the landscape with domesticated herds (sheep, goats), turning inedible plants into animal food. Still lived today in harsh lands of the Middle East where no other farming works."},
+ {t:"Managed grazing",s:"With permanent settlements, animals are confined to specific natural areas instead of followed. Still common: grazing on Bureau of Land Management public lands in the US West. \"Domesticated animals feeding in natural areas\" = True."},
+ {t:"Planted pasture",s:"People plant grasses, grains or legumes specifically to feed the animals."},
+ {t:"Integrated animal-crop systems",s:"Animals and crops on one farm, feeding each other. Every civilization studied had these; no documented crops-only system (Mayans included)."}
+];
+var ANTYPES=[
+ {t:"Agropastoral",parts:"crops + animals",lec:"4.11",s:"A rotation that alternates a food crop with a grazed forage crop: field crop one season, forage the next.",e:"The forage doubles as a cover crop (fewer weeds and pests) and feeds the livestock."},
+ {t:"Agrosilviculture",parts:"crops + trees",lec:"4.7",s:"Annual crops grown with trees. No animals.",e:"Alley cropping: maize between rows of Leucaena."},
+ {t:"Silvopastoral",parts:"trees + animals",lec:"4.7",s:"Trees combined with pasture and animal production.",e:"Cattle browsing Leucaena or moringa (nitrogen-rich leaves, good forage) in a living fence."},
+ {t:"Agrosilvopastoral",parts:"crops + trees + animals",lec:"4.7",s:"All three together: an annual crop, trees and animals in one system. (In 4.7 she says \"silvopastoral\" twice; the second one, with all three, is agrosilvopastoral.)",e:"The Dehesa in Spain (Quiz 14; not in the lectures): oak woodland grazed by pigs, cattle or sheep, with cereal crops."},
+ {t:"Rice-fish (aquaculture)",parts:"crops + fish",lec:"4.11",s:"Fish raised in the rice paddies.",e:"The fish control algae, weedy plants and pests."},
+ {t:"Rice-duck or goose (waterfowl)",parts:"crops + birds",lec:"4.11",s:"Ducks or geese kept with crops, most often in rice paddies.",e:"They control weeds, pest insects and invertebrates."},
+ {t:"CAFO (the contrast)",parts:"animals only, confined",lec:"4.11",s:"Concentrated animal feeding operation: industrialized rearing of animals in confined areas. Not integrated.",e:"Feed grown on arable land, manure concentrated (nutrient pollution), greenhouse gas in the production phase."}
+];
+var ANQ=[
+ ["Corn this summer, then cattle grazing a forage crop on the same field next season. Which system?","Agropastoral: crops + animals in rotation."],
+ ["Maize grown in alleys between rows of Leucaena trees, no animals.","Agrosilviculture: crops + trees."],
+ ["Cattle grazing a pasture under scattered trees.","Silvopastoral: trees + animals."],
+ ["The Dehesa in Spain: trees, crops and grazing animals together.","Agrosilvopastoral: all three. (Quiz 14)"],
+ ["People moving through a harsh landscape with their sheep and goats.","Pastoral nomadism."],
+ ["Cattle confined to a specific natural area, like BLM public land. True or false: this is managed grazing.","True (your Quiz 14 Set 3 miss)."],
+ ["Put in order: planted pasture, pastoral nomadism, integrated systems, hunter-gatherers, managed grazing.","Hunter-gatherers, pastoral nomadism, managed grazing, planted pasture, integrated systems."],
+ ["Ducks in a rice paddy: what work do they do? Economic or ecological benefit?","They control weeds and pest insects: animals doing work and services = economic viability (Quiz 14)."],
+ ["Which of these is NOT an integrated system: rice-fish, agropastoral rotation, CAFO, silvopastoral?","CAFO."]
+];
+function renderAnimals(){
+ var host=byId('animals'); if(!host) return;
+ var h='<div class="oneliner" style="margin:22px 4px 14px">'+esc(ANDEC)+'</div>';
+ h+='<div class="sec" style="margin:22px 4px 8px">How animal agriculture developed (4.11)</div><div class="flow">';
+ ANHIST.forEach(function(b,i){
+   h+='<div class="fstep"><div class="fnum">'+(i+1)+'</div><div class="fbody"><h3>'+esc(b.t)+'</h3><p>'+esc(b.s)+'</p></div></div>';
+   if(i<ANHIST.length-1) h+='<div class="farrow" aria-hidden="true">&#8595;</div>';
+ });
+ h+='</div><div class="sec" style="margin:24px 4px 8px">Types of combined systems</div><div class="wkgrid">';
+ ANTYPES.forEach(function(c){
+   h+='<div class="wk2"><div class="wk2top"><span class="wk2lec">'+esc(c.lec)+'</span><span class="wk2tag">'+esc(c.parts)+'</span></div>';
+   h+='<h3>'+esc(c.t)+'</h3><p class="wk2ask">'+esc(c.s)+'</p><p class="wk2v"><b>Example.</b> '+esc(c.e)+'</p></div>';
+ });
+ h+='</div><div class="sec" style="margin:24px 4px 8px">Quick checks (tap to see the answer)</div><div class="threads">';
+ ANQ.forEach(function(q,i){
+   h+='<details class="thr divq"><summary><b>'+(i+1)+'.</b> '+esc(q[0])+'</summary><p style="margin:8px 0 2px">'+esc(q[1])+'</p></details>';
+ });
+ h+='</div><div class="wk2btns" style="margin:16px 4px"><button class="dbtn" data-go="4.11">Open 4.11 listen-along</button><button class="dbtn" data-go="4.7">Open 4.7 listen-along</button><button class="dbtn" data-drill="4.11">Drill 4.11 questions</button></div>';
+ host.innerHTML=h;
+ host.querySelectorAll('[data-drill]').forEach(function(b){ b.addEventListener('click',function(){ drillLec(b.getAttribute('data-drill')); }); });
+ host.querySelectorAll('[data-go]').forEach(function(b){ b.addEventListener('click',function(){ goLec(b.getAttribute('data-go')); }); });
+}
+
+/* ---------- Test tab data (generated 2026-12-01 by gen_test.py from bank.js = quiz12/13/14-module4-bank.md keys).
+   TESTQ: every bank question once, tagged quiz + set. mark ok = confirmed in bank, unc = unconfirmed (?), fix = bank corrected her answer.
+   mode mc = real options known (listed in the bank or True/False); recall = the bank kept only stem + key, answer revealed on tap.
+   ESSAYS: long-response practice grounded in the 4.x transcripts and exam4-sheet/SHEET.md. ---------- */
+var TESTQ=[
+{
+"id": "t00",
+"quiz": "Quiz 12",
+"sets": "Sets 1 to 3 (merged in the bank)",
+"lec": "4.3",
+"mark": "ok",
+"mode": "mc",
+"q": "Conventional agroecosystems require external inputs because of:",
+"a": "all options presented",
+"e": "4.3: simplified monocultures lose functional links and natural nutrient cycling and need more human input; 4.4 adds altered disturbance regimes. All three.",
+"o": [
+"altered disturbance regimes",
+"modified nutrient cycling",
+"loss of functional links",
+"all options presented"
+],
+"c": 3
+},
+{
+"id": "t01",
+"quiz": "Quiz 12",
+"sets": "Sets 1 to 3 (merged in the bank)",
+"lec": "4.2",
+"mark": "ok",
+"mode": "mc",
+"q": "Adding crop diversity decreases niche differentiation.",
+"a": "False",
+"e": "False: it increases it. 4.2: structural diversity is the number of niches; 4.6: different crops partition light, soil and nitrogen.",
+"o": [
+"False",
+"True"
+],
+"c": 0
+},
+{
+"id": "t02",
+"quiz": "Quiz 12",
+"sets": "Sets 1 to 3 (merged in the bank)",
+"lec": "4.3",
+"mark": "ok",
+"mode": "mc",
+"q": "Diversity promotes agroecosystem stability.",
+"a": "True",
+"e": "True. 4.3: \"diversity promotes stability\", where stability means the ability to recover from disturbance.",
+"o": [
+"False",
+"True"
+],
+"c": 1
+},
+{
+"id": "t03",
+"quiz": "Quiz 12",
+"sets": "Sets 1 to 3 (merged in the bank)",
+"lec": "4.3",
+"mark": "ok",
+"mode": "mc",
+"q": "Diversity of production:",
+"a": "all options presented",
+"e": "4.3: diversified production cuts the farmer's economic risk (maize plus red amaranth, an intercrop) and adds habitat. All options.",
+"o": [
+"provides an economic benefit to the farmer",
+"is linked to polyculture",
+"adds habitat heterogeneity",
+"all options presented"
+],
+"c": 3
+},
+{
+"id": "t04",
+"quiz": "Quiz 12",
+"sets": "Sets 1 to 3 (merged in the bank)",
+"lec": "4.2",
+"mark": "ok",
+"mode": "recall",
+"q": "The Simpson index expresses:",
+"a": "diversity in terms of inverse dominance",
+"e": "4.2: Simpson's is \"an inverse of the index of dominance\": higher when no species dominates. Species and individuals without evenness is Margalef's."
+},
+{
+"id": "t05",
+"quiz": "Quiz 12",
+"sets": "Sets 1 to 3 (merged in the bank)",
+"lec": "4.2",
+"mark": "ok",
+"mode": "mc",
+"q": "Beta diversity refers to:",
+"a": "between-patch diversity",
+"e": "4.2: alpha is within one location, beta across multiple locations or habitats, gamma the landscape.",
+"o": [
+"within-patch diversity",
+"between-patch diversity",
+"landscape diversity"
+],
+"c": 1
+},
+{
+"id": "t06",
+"quiz": "Quiz 12",
+"sets": "Sets 1 to 3 (merged in the bank)",
+"lec": "4.2",
+"mark": "ok",
+"mode": "mc",
+"q": "Gamma diversity refers to:",
+"a": "landscape diversity",
+"e": "4.2: gamma is diversity on the larger landscape scale.",
+"o": [
+"within-patch diversity",
+"between-patch diversity",
+"landscape diversity"
+],
+"c": 2
+},
+{
+"id": "t07",
+"quiz": "Quiz 12",
+"sets": "Sets 1 to 3 (merged in the bank)",
+"lec": "4.4",
+"mark": "ok",
+"mode": "mc",
+"q": "Niches within fragments are the same as in large contiguous habitat.",
+"a": "False",
+"e": "False. 4.4: niches on islands can sit unfilled and early colonists broaden their niche.",
+"o": [
+"False",
+"True"
+],
+"c": 0
+},
+{
+"id": "t08",
+"quiz": "Quiz 12",
+"sets": "Sets 1 to 3 (merged in the bank)",
+"lec": "4.4",
+"mark": "ok",
+"mode": "mc",
+"q": "Patches and islands are equivalent terms.",
+"a": "True",
+"e": "True. 4.4: \"I'm going to use the terms islands and patches interchangeably.\"",
+"o": [
+"False",
+"True"
+],
+"c": 1
+},
+{
+"id": "t09",
+"quiz": "Quiz 12",
+"sets": "Sets 1 to 3 (merged in the bank)",
+"lec": "4.4",
+"mark": "ok",
+"mode": "recall",
+"q": "Much of what we know about habitat fragments comes from:",
+"a": "island biogeography theory",
+"e": "4.4: island biogeography studies colonization of islands and patches, and it applies to fields and remnants."
+},
+{
+"id": "t10",
+"quiz": "Quiz 12",
+"sets": "Sets 1 to 3 (merged in the bank)",
+"lec": "4.4",
+"mark": "ok",
+"mode": "recall",
+"q": "Reduced genetic diversity in habitat patches may:",
+"a": "increase the chance of extirpation events",
+"e": "4.4: isolated populations inbreed, lose genetic diversity, become more susceptible to disease and events, and face local extinction (extirpation)."
+},
+{
+"id": "t11",
+"quiz": "Quiz 12",
+"sets": "Sets 1 to 3 (merged in the bank)",
+"lec": "4.4",
+"mark": "ok",
+"mode": "mc",
+"q": "Fragmentation diminishes edge area.",
+"a": "False",
+"e": "False. 4.4: fragmentation increases edge: 640 acres in one block has far less edge than the same area in small blocks.",
+"o": [
+"False",
+"True"
+],
+"c": 0
+},
+{
+"id": "t12",
+"quiz": "Quiz 12",
+"sets": "Sets 1 to 3 (merged in the bank)",
+"lec": "4.1",
+"mark": "ok",
+"mode": "recall",
+"q": "Transition zones between two ecosystems are called:",
+"a": "ecotones",
+"e": "4.1: an ecotone is the transition zone between two ecosystems, often more diverse than either (the edge effect)."
+},
+{
+"id": "t13",
+"quiz": "Quiz 12",
+"sets": "Sets 1 to 3 (merged in the bank)",
+"lec": "4.1",
+"mark": "ok",
+"mode": "recall",
+"q": "Weedy relatives of the crop growing in ecotones may:",
+"a": "harbor crop pests",
+"e": "4.1: weeds closely related to the crop harbor its insects and diseases between seasons and reinfect the next planting."
+},
+{
+"id": "t14",
+"quiz": "Quiz 12",
+"sets": "Sets 1 to 3 (merged in the bank)",
+"lec": "4.1",
+"mark": "ok",
+"mode": "recall",
+"q": "Long, thin rectangular fields serve to:",
+"a": "maximize edge effects",
+"e": "4.1: long borders give as much ecotone as possible, where predators are densest."
+},
+{
+"id": "t15",
+"quiz": "Quiz 12",
+"sets": "Sets 1 to 3 (merged in the bank)",
+"lec": "4.1",
+"mark": "ok",
+"mode": "mc",
+"q": "Natural areas can hold genetic resources in crop wild relatives.",
+"a": "True",
+"e": "True. 4.1: wild relatives in natural areas are a source of genes for new cultivars, by breeding or genetic engineering.",
+"o": [
+"False",
+"True"
+],
+"c": 1
+},
+{
+"id": "t16",
+"quiz": "Quiz 12",
+"sets": "Sets 1 to 3 (merged in the bank)",
+"lec": "4.6",
+"mark": "ok",
+"mode": "recall",
+"q": "A land equivalent ratio (LER) greater than 1 means:",
+"a": "the polyculture is more efficient than monoculture",
+"e": "4.6: above 1 the intercrop uses land more efficiently; below 1 the crops do better apart."
+},
+{
+"id": "t17",
+"quiz": "Quiz 12",
+"sets": "Sets 1 to 3 (merged in the bank)",
+"lec": "4.6",
+"mark": "ok",
+"mode": "recall",
+"q": "A corn and soybean intercrop has LER = 1.5. This means:",
+"a": "50% more land is needed to get the same yield with monoculture",
+"e": "4.6: 3,000/4,000 + 750/1,000 = 1.5: \"you would need 50% more land\" in monoculture to produce the same."
+},
+{
+"id": "t18",
+"quiz": "Quiz 12",
+"sets": "Sets 1 to 3 (merged in the bank)",
+"lec": "4.6",
+"mark": "ok",
+"mode": "mc",
+"q": "Intercropping is advantageous if interspecific competition is less than intraspecific competition.",
+"a": "True",
+"e": "True. 4.6: \"the interspecific competition in an intercrop has to be less than the intraspecific competition.\"",
+"o": [
+"False",
+"True"
+],
+"c": 1
+},
+{
+"id": "t19",
+"quiz": "Quiz 12",
+"sets": "Sets 1 to 3 (merged in the bank)",
+"lec": "4.6",
+"mark": "ok",
+"mode": "recall",
+"q": "An example of facilitation from lecture:",
+"a": "peanut as a living mulch with pepper",
+"e": "4.6: perennial peanut, a legume, fixes nitrogen and suppresses weeds under pepper. Wheat depressed maize in the book's example."
+},
+{
+"id": "t20",
+"quiz": "Quiz 12",
+"sets": "Sets 1 to 3 (merged in the bank)",
+"lec": "4.5",
+"mark": "ok",
+"mode": "recall",
+"q": "A polyculture with a temporal component:",
+"a": "relay",
+"e": "4.5: relay cropping staggers planting and harvest while the crops still share the field for part of the season."
+},
+{
+"id": "t21",
+"quiz": "Quiz 12",
+"sets": "Sets 1 to 3 (merged in the bank)",
+"lec": "4.5",
+"mark": "ok",
+"mode": "recall",
+"q": "Vanilla, cardamom, coffee and pepper under palms, with no rows, is an example of:",
+"a": "mixed polyculture",
+"e": "4.5: her mixed intercrop example, \"very much a patchwork\", not organized in rows."
+},
+{
+"id": "t22",
+"quiz": "Quiz 12",
+"sets": "Sets 1 to 3 (merged in the bank)",
+"lec": "4.6",
+"mark": "ok",
+"mode": "mc",
+"q": "If trap crop density is too high, pests can surpass carrying capacity on the trap crop and cause yield loss in the cash crop.",
+"a": "True",
+"e": "True. 4.6: they \"reach carrying capacity on that trap crop\" and the first place they go is back into the cash crop.",
+"o": [
+"False",
+"True"
+],
+"c": 1
+},
+{
+"id": "t23",
+"quiz": "Quiz 12",
+"sets": "Sets 1 to 3 (merged in the bank)",
+"lec": "4.5",
+"mark": "ok",
+"mode": "mc",
+"q": "Polyculture is common in US conventional agriculture.",
+"a": "False",
+"e": "False. 4.5: common before World War II, very uncommon since mechanization and synthetic inputs.",
+"o": [
+"False",
+"True"
+],
+"c": 0
+},
+{
+"id": "t24",
+"quiz": "Quiz 12",
+"sets": "Sets 1 to 3 (merged in the bank)",
+"lec": "4.5",
+"mark": "ok",
+"mode": "mc",
+"q": "Fewer agronomic recommendations exist for polyculture than for monoculture.",
+"a": "True",
+"e": "True. 4.5: the lack of agronomic recommendations is a major issue impeding polyculture in the US.",
+"o": [
+"False",
+"True"
+],
+"c": 1
+},
+{
+"id": "t25",
+"quiz": "Quiz 13",
+"sets": "Set 3",
+"lec": "4.7",
+"mark": "ok",
+"mode": "mc",
+"q": "Which is NOT a spatial arrangement variation in agroforestry?",
+"a": "relay cropping",
+"e": "Relay cropping is a time arrangement (4.5); rotational fallow, shelterbelts and alley cropping are spatial.",
+"o": [
+"relay cropping",
+"rotational fallow",
+"shelterbreaks",
+"alley cropping"
+],
+"c": 0
+},
+{
+"id": "t26",
+"quiz": "Quiz 13",
+"sets": "Sets 1 + 3",
+"lec": "4.7",
+"mark": "ok",
+"mode": "mc",
+"q": "Why are legumes used in agroforestry?",
+"a": "all options presented",
+"e": "Confirmed in your 25/25 set. 4.7: legume trees such as Senna serve as living fences, legumes add nitrogen.",
+"o": [
+"nitrogen enrichment",
+"living fences",
+"allelopathic properties",
+"all options presented"
+],
+"c": 3
+},
+{
+"id": "t27",
+"quiz": "Quiz 13",
+"sets": "Set 3",
+"lec": "4.8",
+"mark": "ok",
+"mode": "recall",
+"q": "Crop rotation is synonymous with:",
+"a": "sequential cropping",
+"e": "4.8: rotation is sequential cropping: one crop at a time, planted in succession."
+},
+{
+"id": "t28",
+"quiz": "Quiz 13",
+"sets": "Set 3",
+"lec": "4.8",
+"mark": "ok",
+"mode": "recall",
+"q": "Which rotation crop releases an allelochemical that suppresses weeds in the next crop?",
+"a": "wheat",
+"e": "4.8: \"wheat or rye\" in rotation have allelopathic effects, reducing weeds in the next crop.",
+"note": "the lecture names wheat and rye together, so both fit. Your confirmed answer here was wheat."
+},
+{
+"id": "t29",
+"quiz": "Quiz 13",
+"sets": "Set 3",
+"lec": "4.9",
+"mark": "ok",
+"mode": "recall",
+"q": "A limitation to broader use of integrated pest management (IPM):",
+"a": "limited knowledge of pest biology",
+"e": "4.9: IPM needs biological information on each pest, plus sampling and scouting costs."
+},
+{
+"id": "t30",
+"quiz": "Quiz 13",
+"sets": "Set 3",
+"lec": "4.10",
+"mark": "ok",
+"mode": "mc",
+"q": "Wild relatives typically have higher genetic diversity than conventionally grown crops.",
+"a": "True",
+"e": "True. 4.10: selecting from wild relatives down to today's cultivars sacrificed genetic diversity.",
+"o": [
+"False",
+"True"
+],
+"c": 1
+},
+{
+"id": "t31",
+"quiz": "Quiz 13",
+"sets": "Set 3",
+"lec": "4.10",
+"mark": "ok",
+"mode": "recall",
+"q": "Which IPM program uses a host plant resistance (HPR) strategy well?",
+"a": "a cover crop (non-host), then a resistant soybean cultivar",
+"e": "4.10: plant a non-host first, then the resistant cultivar, then a susceptible host, so selection never pushes nematodes to overcome the resistance."
+},
+{
+"id": "t32",
+"quiz": "Quiz 13",
+"sets": "Set 3",
+"lec": "4.9",
+"mark": "ok",
+"mode": "recall",
+"q": "Monitoring pest populations in field crops is called:",
+"a": "scouting",
+"e": "4.9: you \"scout your fields repeatedly\" to see which pests are there and at what levels."
+},
+{
+"id": "t33",
+"quiz": "Quiz 13",
+"sets": "Sets 1 + 3",
+"lec": "4.9",
+"mark": "ok",
+"mode": "recall",
+"q": "Controlling weeds around a field is prudent when:",
+"a": "the crops are closely related to the weed plants",
+"e": "4.9 and 4.1: related weeds can harbor the crop's pests or viruses. Keep weedy borders when biocontrol is the priority."
+},
+{
+"id": "t34",
+"quiz": "Quiz 13",
+"sets": "Sets 1 + 3",
+"lec": "4.9",
+"mark": "ok",
+"mode": "recall",
+"q": "The most-used pesticide category in US agriculture:",
+"a": "herbicides",
+"e": "4.9: \"most of what we're using is herbicides\", most of it in agriculture."
+},
+{
+"id": "t35",
+"quiz": "Quiz 13",
+"sets": "Sets 1 + 2",
+"lec": "4.7",
+"mark": "unc",
+"mode": "mc",
+"q": "Leucaena is a legume used as a living fence and as forage.",
+"a": "True",
+"e": "Your Set 2 answer, True; Set 2 had one miss that was never identified.",
+"o": [
+"False",
+"True"
+],
+"c": 1,
+"note": "Leucaena is a fast-growing legume tree used as forage (nitrogen-rich leaves and pods) and as shelterbelt hedges for erosion control. The lecture calls Senna and moringa living fences, not Leucaena. True is still the likely key, but this is a candidate for the Set 2 miss. Dr. Weeks' What You Missed (WYM) notes for Quiz 13 settle this one: True."
+},
+{
+"id": "t36",
+"quiz": "Quiz 13",
+"sets": "Set 2",
+"lec": "4.8",
+"mark": "unc",
+"mode": "mc",
+"q": "Which is NOT a cover crop used mainly to add nitrogen?",
+"a": "rye",
+"e": "Rye is a grass; clover, sunn hemp and alfalfa are legumes. 4.8 lists rye beside the legumes hairy vetch and crimson clover. Unconfirmed set, but the lecture supports it.",
+"o": [
+"rye",
+"clover",
+"sunn hemp",
+"alfalfa"
+],
+"c": 0,
+"note": "Dr. Weeks' WYM notes for Quiz 13 say rye is NOT a nitrogen cover crop."
+},
+{
+"id": "t37",
+"quiz": "Quiz 13",
+"sets": "Set 2",
+"lec": "4.8",
+"mark": "unc",
+"mode": "recall",
+"q": "Crop rotation for pest management is most effective against:",
+"a": "wireworms",
+"e": "4.8: rotations work best on pests that are not very mobile: nematodes, wireworms (click beetle larvae that live in the soil for years) and soil pathogens. Lecture-supported."
+},
+{
+"id": "t38",
+"quiz": "Quiz 13",
+"sets": "Set 2",
+"lec": "4.9",
+"mark": "unc",
+"mode": "recall",
+"q": "The sterile male technique was used successfully in the US against:",
+"a": "screwworm",
+"e": "4.9: mass-reared screwworm flies sterilized with low-level radiation; females mating with them fail to reproduce. Lecture-supported."
+},
+{
+"id": "t39",
+"quiz": "Quiz 13",
+"sets": "Set 2",
+"lec": "4.9",
+"mark": "unc",
+"mode": "recall",
+"q": "Promote weedy borders when:",
+"a": "use of biological control is a priority",
+"e": "4.9: weedy borders give natural enemies habitat if you use biological control; remove them when related weeds could harbor something like a virus. Lecture-supported."
+},
+{
+"id": "t40",
+"quiz": "Quiz 13",
+"sets": "Set 2",
+"lec": "4.9",
+"mark": "unc",
+"mode": "mc",
+"q": "The crop damage threshold is determined by the monetary value of crops lost.",
+"a": "False",
+"e": "False. 4.9: \"the crop damage threshold doesn't have anything to do with money. We're only talking about a loss of yield.\" Money enters with the economic injury level.",
+"o": [
+"False",
+"True"
+],
+"c": 0,
+"note": "the bank marked this unsure; the 4.9 transcript confirms False. Dr. Weeks' WYM notes for Quiz 13 agree: the crop damage threshold is where yield loss begins, no money involved."
+},
+{
+"id": "t41",
+"quiz": "Quiz 13",
+"sets": "Set 2",
+"lec": "4.9",
+"mark": "unc",
+"mode": "recall",
+"q": "Aphids on peas represent a:",
+"a": "dynamic situation",
+"e": "4.9: \"The dynamic situation would be... something like an aphid in the field\" that you can still control in season. Static = one chance, before planting, like wireworms in the soil.",
+"note": "the bank marked this unsure; the 4.9 transcript confirms dynamic. Dr. Weeks' WYM notes for Quiz 13 agree: aphids on peas are dynamic (mobile pests that spread)."
+},
+{
+"id": "t42",
+"quiz": "Quiz 13",
+"sets": "Set 2",
+"lec": "4.10",
+"mark": "unc",
+"mode": "mc",
+"q": "Loss of genetic diversity is a sustainability issue.",
+"a": "True",
+"e": "True. 4.10: genetic diversity is the raw material for new cultivars and slows epidemics; it must be conserved. Lecture-supported.",
+"o": [
+"False",
+"True"
+],
+"c": 1
+},
+{
+"id": "t43",
+"quiz": "Quiz 13",
+"sets": "Set 1",
+"lec": "4.8",
+"mark": "unc",
+"mode": "mc",
+"q": "Cover crops are not useful in systems with animal production.",
+"a": "False",
+"e": "False. 4.8: cover crops are used as forage; animals graze them in the field or they are cut as feed. Lecture-supported.",
+"o": [
+"False",
+"True"
+],
+"c": 0
+},
+{
+"id": "t44",
+"quiz": "Quiz 13",
+"sets": "Set 1",
+"lec": "4.8",
+"mark": "unc",
+"mode": "recall",
+"q": "A drawback of green manure:",
+"a": "depletion of soil moisture in dry climates",
+"e": "4.8: in a dry climate the plants tie up and transpire soil moisture. (4.8 also names high carbon to nitrogen ratio in non-legumes tying up nitrogen.) Lecture-supported."
+},
+{
+"id": "t45",
+"quiz": "Quiz 13",
+"sets": "Set 1",
+"lec": "4.9",
+"mark": "unc",
+"mode": "recall",
+"q": "Whiteflies are found on sweet potato and then treated. This treatment is:",
+"a": "responsive",
+"e": "4.9: responsive = you see a problem in the field and respond; preemptive = done ahead of time to exclude the pest. Lecture-supported."
+},
+{
+"id": "t46",
+"quiz": "Quiz 13",
+"sets": "Set 1",
+"lec": "4.10",
+"mark": "unc",
+"mode": "mc",
+"q": "Pests cannot overcome resistance bred into cultivars.",
+"a": "False",
+"e": "False. 4.10: soybean cyst nematodes are overcoming bred resistance in the Midwest, and Ug99 overcame wheat stem rust resistance. Lecture-supported.",
+"o": [
+"False",
+"True"
+],
+"c": 0
+},
+{
+"id": "t47",
+"quiz": "Quiz 13",
+"sets": "Set 1",
+"lec": "4.9",
+"mark": "unc",
+"mode": "recall",
+"q": "Which is NOT a pest management tactic?",
+"a": "intraspecific competition",
+"e": "4.9: IPM tactics include chemicals, biological control, host plant resistance and cultural practices. Intraspecific competition is competition within one species (4.6), not a tactic."
+},
+{
+"id": "t48",
+"quiz": "Quiz 13",
+"sets": "Set 1",
+"lec": "4.10",
+"mark": "unc",
+"mode": "recall",
+"q": "A crop with very low genetic diversity:",
+"a": "cassava",
+"e": "4.10: \"Other examples of plants that have very low genetic diversity... potatoes, sugar cane, sweet potato, and also cassava or manioc\", after bananas. Peanut is never mentioned.",
+"note": "the bank guessed your cassava pick was a miss and peanut the answer. The lecture names cassava, so your answer fits the course. Only these two options are known; on the exam, any of banana, potato, sugar cane, sweet potato or cassava fits."
+},
+{
+"id": "t49",
+"quiz": "Quiz 14",
+"sets": "Set 1",
+"lec": "4.11",
+"mark": "ok",
+"mode": "mc",
+"q": "Animals impact the ECONOMIC viability of an integrated system because:",
+"a": "animals perform work and other important services",
+"e": "Confirmed (Set 1, 25/25). 4.11: animals do work, give services (pest control by geese and ducks, pigs using waste) and diversify income.",
+"o": [
+"nutrients do not move off-farm",
+"animals perform work and other important services",
+"all options presented",
+"pesticides are not used"
+],
+"c": 1
+},
+{
+"id": "t50",
+"quiz": "Quiz 14",
+"sets": "Sets 1 + 3",
+"lec": "4.11",
+"mark": "ok",
+"mode": "mc",
+"q": "Most of the corn grown to feed cattle utilizes otherwise marginal land.",
+"a": "False",
+"e": "False (confirmed twice). Feed corn uses arable land, land that could grow food for people.",
+"o": [
+"False",
+"True"
+],
+"c": 0
+},
+{
+"id": "t51",
+"quiz": "Quiz 14",
+"sets": "Set 1",
+"lec": "4.11",
+"mark": "ok",
+"mode": "mc",
+"q": "A negative aspect of large-scale animal agriculture is the need to use arable land to produce feed.",
+"a": "True",
+"e": "True (confirmed). 4.11: with about 10% energy transfer per trophic level, more people are fed by growing food on that land than feed for cattle.",
+"o": [
+"False",
+"True"
+],
+"c": 1
+},
+{
+"id": "t52",
+"quiz": "Quiz 14",
+"sets": "Set 1",
+"lec": "4.11",
+"mark": "ok",
+"mode": "mc",
+"q": "The ancient Mayans had an agricultural system based solely on crops, without animals.",
+"a": "False",
+"e": "False (confirmed). 4.11: \"there really isn't any documentation of an agricultural system that was crops only in the absence of animals.\"",
+"o": [
+"False",
+"True"
+],
+"c": 0
+},
+{
+"id": "t53",
+"quiz": "Quiz 14",
+"sets": "Set 1",
+"lec": "4.11",
+"mark": "ok",
+"mode": "mc",
+"q": "An important environmental issue in the PRODUCTION phase of animal agriculture:",
+"a": "greenhouse gas emissions",
+"e": "Confirmed. 4.11: livestock produce carbon dioxide, nitrous oxide (manure storage) and methane. Transport belongs to the distribution phase.",
+"o": [
+"transport of animal products",
+"greenhouse gas emissions",
+"global decrease in meat-based diets",
+"all options presented"
+],
+"c": 1
+},
+{
+"id": "t54",
+"quiz": "Quiz 14",
+"sets": "Sets 1 + 3",
+"lec": "4.12",
+"mark": "ok",
+"mode": "mc",
+"q": "Pollen from Bt crops does not express the toxic CRY proteins.",
+"a": "False",
+"e": "False (confirmed twice). 4.12: a Bt plant \"expresses Bt in all of its tissues, including its pollen.\"",
+"o": [
+"False",
+"True"
+],
+"c": 0
+},
+{
+"id": "t55",
+"quiz": "Quiz 14",
+"sets": "Set 1",
+"lec": "4.12",
+"mark": "ok",
+"mode": "mc",
+"q": "Teosinte is the progenitor of modern:",
+"a": "corn",
+"e": "Confirmed. 4.12: teosinte, a grass from Mexico and Central America, is the original ancestor of corn, selected by the Indigenous peoples of that region.",
+"o": [
+"potato",
+"rice",
+"soybean",
+"corn"
+],
+"c": 3
+},
+{
+"id": "t56",
+"quiz": "Quiz 14",
+"sets": "Sets 1 + 2",
+"lec": "4.12",
+"mark": "ok",
+"mode": "mc",
+"q": "Traditional breeding is more precise than genetic engineering.",
+"a": "False",
+"e": "False (confirmed twice). 4.12: breeding drags along genes close on the chromosome (linkage drag) and needs many backcrosses.",
+"o": [
+"False",
+"True"
+],
+"c": 0
+},
+{
+"id": "t57",
+"quiz": "Quiz 14",
+"sets": "Set 1",
+"lec": "4.12",
+"mark": "ok",
+"mode": "mc",
+"q": "Using a chemical to create changes in a plant genome is:",
+"a": "mutation breeding",
+"e": "Confirmed. 4.12: mutation breeding uses radiation or chemical mutagens (Ruby Red grapefruit came from it).",
+"o": [
+"illegal",
+"mutation breeding",
+"pesticide reactivation",
+"genetic engineering"
+],
+"c": 1
+},
+{
+"id": "t58",
+"quiz": "Quiz 14",
+"sets": "Set 1",
+"lec": "4.12",
+"mark": "ok",
+"mode": "mc",
+"q": "An early genetic engineering method still used today:",
+"a": "gene gun",
+"e": "Confirmed. 4.12: genes go in through bacteria carrying a plasmid, or with a gene gun.",
+"o": [
+"gamma bacteria transfer",
+"gene gun",
+"modified chromosome method",
+"viral transfer method"
+],
+"c": 1
+},
+{
+"id": "t59",
+"quiz": "Quiz 14",
+"sets": "Set 2",
+"lec": "4.11",
+"mark": "unc",
+"mode": "mc",
+"q": "The most energy-efficient animal protein combination:",
+"a": "chicken, eggs",
+"e": "4.11: \"the most efficient protein sources are going to be chicken, flesh, eggs and dairy from cows.\" Lecture-supported (Set 2, not confirmed).",
+"o": [
+"beef, dairy",
+"chicken, eggs",
+"chicken, beef",
+"eggs, beef"
+],
+"c": 1
+},
+{
+"id": "t60",
+"quiz": "Quiz 14",
+"sets": "Set 2",
+"lec": "4.11",
+"mark": "unc",
+"mode": "mc",
+"q": "CAFOs refer to:",
+"a": "industrialized rearing of animals in confined areas",
+"e": "Concentrated animal feeding operations: large-scale confined rearing. (4.11 says \"concentrated animal feedlot\".) Set 2, not confirmed, but the lecture supports it.",
+"o": [
+"polyculture that includes animals",
+"industrialized rearing of animals in confined areas",
+"monocultures of crops used to feed animals",
+"best management practices in animal operations"
+],
+"c": 1
+},
+{
+"id": "t61",
+"quiz": "Quiz 14",
+"sets": "Set 2",
+"lec": "4.11",
+"mark": "unc",
+"mode": "mc",
+"q": "An environmental issue related to CAFOs:",
+"a": "nutrient pollution",
+"e": "Manure from confined animals concentrates nitrogen and phosphorus (4.11 also names emissions from manure storage). Drift and carryover are pesticide terms. Set 2, not confirmed.",
+"o": [
+"pesticide drift",
+"nutrient pollution",
+"artificial niche augmentations",
+"carryover"
+],
+"c": 1
+},
+{
+"id": "t62",
+"quiz": "Quiz 14",
+"sets": "Set 2",
+"lec": "4.11",
+"mark": "unc",
+"mode": "mc",
+"q": "Human settlements moving through the landscape following grazing animals:",
+"a": "pastoral nomadism",
+"e": "4.11: after hunter-gatherers came pastoral nomadism, still practiced in harsh parts of the Middle East: people follow free-ranging sheep. Lecture-supported.",
+"o": [
+"planned pastoralism",
+"pastoral nomadism",
+"rotational grazing",
+"hunter-grazer system"
+],
+"c": 1,
+"note": "Your paste showed \"Not saved\" on this one."
+},
+{
+"id": "t63",
+"quiz": "Quiz 14",
+"sets": "Set 2",
+"lec": "4.11",
+"mark": "unc",
+"mode": "mc",
+"q": "An integrated farm is one in which:",
+"a": "animals are included in farm operations",
+"e": "4.11: integrated animal-crop systems use the product of one to grow the other. Lecture-supported.",
+"o": [
+"diversity has resulted in higher stability",
+"both organic and conventional farming is used",
+"intercropping and crop rotations are used",
+"animals are included in farm operations"
+],
+"c": 3
+},
+{
+"id": "t64",
+"quiz": "Quiz 14",
+"sets": "Set 2",
+"lec": "4.12",
+"mark": "unc",
+"mode": "mc",
+"q": "Bt pollen has been found to negatively impact monarch butterflies in laboratory studies.",
+"a": "True",
+"e": "True. 4.12: in the lab, monarchs fed high concentrations of Bt on pollen had increased mortality; the field question was whether they meet that much pollen. 4.3: field research does not really support harm.",
+"o": [
+"False",
+"True"
+],
+"c": 1
+},
+{
+"id": "t65",
+"quiz": "Quiz 14",
+"sets": "Set 2",
+"lec": "4.12",
+"mark": "unc",
+"mode": "mc",
+"q": "Which crop has NO genetically engineered variety marketed in the US?",
+"a": "apple",
+"e": "4.12 covers GE papaya (ringspot virus), corn and soybean; it never mentions apple.",
+"o": [
+"apple",
+"papaya",
+"corn",
+"soybean"
+],
+"c": 0,
+"note": "a non-browning GE apple is in fact sold in the US, so a key written outside the lecture could differ. Apple is still the course answer by elimination, and the likeliest Set 2 miss."
+},
+{
+"id": "t66",
+"quiz": "Quiz 14",
+"sets": "Set 2",
+"lec": "4.12",
+"mark": "ok",
+"mode": "mc",
+"q": "Transgenesis is a form of:",
+"a": "genetic engineering involving unrelated species",
+"e": "Confirmed. 4.12: transgenics move a gene between unrelated organisms; cisgenesis between closely related ones (rice and wild rice).",
+"o": [
+"traditional breeding involving chemical mutation",
+"genetic engineering involving related species",
+"genetic engineering involving unrelated species",
+"traditional breeding, crosses between distant relatives"
+],
+"c": 2
+},
+{
+"id": "t67",
+"quiz": "Quiz 14",
+"sets": "Set 2",
+"lec": "4.12",
+"mark": "unc",
+"mode": "mc",
+"q": "Bt crops can be used against:",
+"a": "specific insect herbivores",
+"e": "Cry proteins are toxic to specific insect groups (3.13, 4.12). Weeds are the herbicide-tolerance trait; virus resistance is papaya. Set 2, not confirmed.",
+"o": [
+"pathogens",
+"weeds",
+"specific insect herbivores",
+"all options presented"
+],
+"c": 2
+},
+{
+"id": "t68",
+"quiz": "Quiz 14",
+"sets": "Set 3",
+"lec": "4.11",
+"mark": "unc",
+"mode": "mc",
+"q": "The Dehesa system is:",
+"a": "an agrosilvopastoral system in Spain",
+"e": "The dehesa is Spain's oak woodland pasture, with trees, crops and livestock together.",
+"o": [
+"Mayan agricultural practices",
+"agroforestry with bananas in Colombia",
+"an agrosilvopastoral system in Spain",
+"a dryland system of the Palouse"
+],
+"c": 2,
+"note": "no Module 4 transcript names the dehesa, so this comes from the book or a reading; Set 3's two misses were found elsewhere, which makes this key likely right."
+},
+{
+"id": "t69",
+"quiz": "Quiz 14",
+"sets": "Set 3",
+"lec": "4.11",
+"mark": "fix",
+"mode": "mc",
+"q": "Animal diversity is a primary determinant of the number of trophic levels.",
+"a": "True",
+"e": "4.11: the biomass of the herbivores \"is going to determine the number of higher order predators\"; the African savanna's wide diversity of ungulates supports many predators.",
+"o": [
+"False",
+"True"
+],
+"c": 1,
+"note": "you answered False. The bank keys True from this passage, and Set 3 lost exactly two questions (this one and managed grazing).",
+"fixnote": "Corrected key (bank): your quiz answer was False."
+},
+{
+"id": "t70",
+"quiz": "Quiz 14",
+"sets": "Set 3",
+"lec": "4.11",
+"mark": "ok",
+"mode": "mc",
+"q": "Animals impact the ECOLOGICAL sustainability of an integrated system because they:",
+"a": "all options presented",
+"e": "Confirmed. 4.11: they concentrate protein from low-protein plants, turn crop residues into a commodity and return nutrients in manure.",
+"o": [
+"utilize residues to reduce waste streams",
+"concentrate protein found in crops",
+"provide waste that fertilizes crops",
+"all options presented"
+],
+"c": 3
+},
+{
+"id": "t71",
+"quiz": "Quiz 14",
+"sets": "Set 3",
+"lec": "4.11",
+"mark": "fix",
+"mode": "mc",
+"q": "Managed grazing involves domesticated animals feeding on vegetation in natural areas.",
+"a": "True",
+"e": "True. 4.11: \"they would confine these animals to specific natural areas and in that way would manage their grazing\", for example on Bureau of Land Management public lands in the West.",
+"o": [
+"True",
+"False"
+],
+"c": 0,
+"note": "you answered False. Order to know: hunter-gatherers, pastoral nomadism, managed grazing (natural areas), planted pasture, integrated animal-crop systems.",
+"fixnote": "Corrected key (bank): your quiz answer was False."
+},
+{
+"id": "t72",
+"quiz": "Quiz 14",
+"sets": "Set 3",
+"lec": "4.12",
+"mark": "ok",
+"mode": "mc",
+"q": "Which is NOT a common genetic engineering application?",
+"a": "expression of vaccines",
+"e": "Confirmed. 4.12 covers Bt, herbicide resistance (Roundup Ready), papaya ringspot virus resistance and nutritional fortification.",
+"o": [
+"expression of vaccines",
+"expression of Bt proteins",
+"herbicide resistance",
+"virus resistance"
+],
+"c": 0
+},
+{
+"id": "t73",
+"quiz": "Quiz 14",
+"sets": "Set 3",
+"lec": "4.12",
+"mark": "ok",
+"mode": "mc",
+"q": "Cisgenesis is a form of:",
+"a": "genetic engineering involving related species",
+"e": "Confirmed. 4.12: a gene from a close relative (wild rice into rice) moved with genetic engineering tools such as a plasmid or gene gun.",
+"o": [
+"genetic engineering involving unrelated species",
+"traditional breeding involving chemical mutation",
+"traditional breeding, crosses between distant relatives",
+"genetic engineering involving related species"
+],
+"c": 3
+},
+{
+"id": "t74",
+"quiz": "Quiz 14",
+"sets": "Set 3",
+"lec": "4.12",
+"mark": "ok",
+"mode": "mc",
+"q": "Roundup Ready corn has resulted in increased herbicide use.",
+"a": "True",
+"e": "Confirmed. 4.12: glyphosate-sprayed acres rose; the goal is to reduce reliance on herbicides, not increase it.",
+"o": [
+"True",
+"False"
+],
+"c": 0
+},
+{
+"id": "t75",
+"quiz": "Quiz 14",
+"sets": "Set 3",
+"lec": "4.12",
+"mark": "ok",
+"mode": "mc",
+"q": "Bt crops were initially created using conventional breeding.",
+"a": "False",
+"e": "Confirmed. Bt crops carry a bacterial gene, which only genetic engineering can insert (transgenesis).",
+"o": [
+"False",
+"True"
+],
+"c": 0
+}
+];
+var ESSAYS=[
+{
+"id": "e1",
+"topic": "Measuring diversity",
+"lecs": "4.2",
+"q": "Define species diversity and its two components. Then explain alpha, beta and gamma diversity, and use a strip intercrop and a mixed intercrop to show how alpha and beta diversity can move in opposite directions. Name one diversity index and what it measures.",
+"m": "Species diversity combines richness, the number of species, and evenness, how equally individuals are spread among those species. Low evenness means dominance, which is how conventional farms are designed: one crop dominates the field. Alpha diversity is diversity within one habitat, beta diversity is diversity between habitats, and gamma diversity is diversity across the whole landscape. The two intercrops show the difference. In a strip intercrop, each block of four to six rows holds one crop, so a sample taken inside one strip finds one species (low alpha), while moving from strip to strip changes the species (high beta). A mixed intercrop is the reverse: every sample holds several crops (high alpha), but the samples look alike (low beta). Indices put numbers on this. The Shannon index rises with more species or more evenness. The Simpson index is the inverse of a dominance index, so it is high when no species dominates. Margalef's index uses only species and individuals and ignores evenness, which is why it is rarely used.",
+"k": [
+[
+"Diversity = richness (number of species) + evenness (how equal); low evenness = dominance",
+"4.2"
+],
+[
+"Alpha = within a habitat, beta = between habitats, gamma = landscape",
+"4.2"
+],
+[
+"Strip intercrop: low alpha, high beta. Mixed intercrop: high alpha, low beta",
+"4.2"
+],
+[
+"Simpson = inverse of dominance; Shannon rises with species or evenness; Margalef ignores evenness",
+"4.2"
+]
+]
+},
+{
+"id": "e2",
+"topic": "Why diversity gives stability",
+"lecs": "4.2, 4.3",
+"q": "Dr. Weeks says that diversity promotes stability. What does stability mean for an agroecosystem, and why are conventional monocultures called \"inherently unstable\"? Give the ways diversity raises sustainability, with at least one example from lecture.",
+"m": "In the classic sense, stability means an absence of fluctuations, but for a farm it means the ability to recover from a disturbance, keep its interactions going and regulate itself. Conventional monocultures are inherently unstable because simplifying the system removes the interactions that used to regulate it: functional links are lost and natural nutrient cycling is replaced, so the farmer has to add ever more inputs. Quiz 12 adds altered disturbance regimes to that list. Diversity raises sustainability in four ways: it promotes ecological processes (agroecosystem health), diversifies production so the farmer carries less economic risk, adds habitat for non-crop organisms such as natural enemies, and conserves natural biodiversity. In lecture, a legume cover crop fixes nitrogen and holds moisture; red amaranth grown in maize is harvested in under 40 days, so it adds a second income and a varied diet with no maize yield loss; pigeon pea with sorghum adds structure, a microclimate and natural enemies. Each example puts back an interaction the monoculture lost, which lets the system recover on its own.",
+"k": [
+[
+"Stability on a farm = ability to recover from disturbance and self-regulate",
+"4.3"
+],
+[
+"Monocultures lose functional links and natural nutrient cycling, so they need more inputs",
+"4.2, 4.3"
+],
+[
+"Four reasons: ecological processes, diversified production (less risk), habitat for non-crop organisms, conserving natural biodiversity",
+"4.3"
+],
+[
+"An example: legume cover crop, red amaranth in maize, or pigeon pea with sorghum",
+"4.3"
+]
+]
+},
+{
+"id": "e3",
+"topic": "Fragmentation, islands and ecotones",
+"lecs": "4.1, 4.4",
+"q": "Farms act as islands in a landscape and also fragment natural areas. Using island biogeography, explain why pests often build up in a new field before their natural enemies, what fragmentation does to edge and to populations in remnant patches, and how a farmer should manage the ecotone at the field border.",
+"m": "Most of what we know about fragments comes from island biogeography theory, and the lecture treats islands and patches as the same thing. Small, distant patches are recolonized most slowly. In a new field, pests with broad niches and minimal requirements arrive first and build up before their natural enemies find them, so niches in a fragment are not the same as in large contiguous habitat. Converting land breaks habitat into smaller, more isolated patches with more edge: 640 acres in one block has far less edge than the same area in small blocks. In isolated patches, alpha diversity drops, genetic diversity is lost, and extirpation (local extinction) becomes more likely. Edges help farms but hurt natural areas, where edge species such as the cowbird, a brood parasite, depress songbird reproduction. The ecotone, the transition zone at the border, often holds more species than either side. A farmer should keep a weedy border when biological control is a priority, ideally as a wide swath of refuge vegetation reaching into the field, and clear it when it shelters the pest or holds weeds closely related to the crop.",
+"k": [
+[
+"Island biogeography; islands = patches; small, distant patches recolonize slowest",
+"4.4"
+],
+[
+"Pests colonize first, natural enemies arrive later",
+"4.4"
+],
+[
+"Fragmentation increases edge; isolated patches lose diversity and risk extirpation",
+"4.4"
+],
+[
+"Ecotone = transition zone, more species (edge effect)",
+"4.1"
+],
+[
+"Keep the border for biocontrol; clear it if it shelters the pest or holds crop relatives",
+"4.1"
+]
+]
+},
+{
+"id": "e4",
+"topic": "Polyculture, LER and trap crops",
+"lecs": "4.5, 4.6",
+"q": "Corn alone yields 4,000 kg/ha and soybean alone 1,000 kg/ha. Intercropped on the same land they yield 3,000 and 750 kg/ha. Calculate the land equivalent ratio (LER) and explain what it means. Then explain the ecological reasons an intercrop can outperform a monoculture, including how a trap crop works and what goes wrong if it is planted too densely.",
+"m": "LER is the sum of each crop's intercrop yield divided by its monoculture yield: 3,000/4,000 + 750/1,000 = 0.75 + 0.75 = 1.5. An LER above 1 means the intercrop is more efficient; here monoculture would need 50% more land for the same harvest. Below 1, the crops should be grown apart or the cultivars changed. Intercropping works when interspecific competition is less than intraspecific competition. The mechanisms are niche partitioning (crops split light, root depth and nitrogen, as the three sisters do), facilitation (perennial peanut as a living mulch under pepper) and reduced pest pressure. Three hypotheses explain the pest effect: the disruptive crop confuses host finding, the natural enemy hypothesis says habitat heterogeneity supports more natural enemies (molasses grass cut stem borer damage from 39% to 4%), and the trap crop pulls pests away, as alfalfa strips do for lygus bugs in cotton. A trap crop that is too sparse does not pull pests; one that is too dense lets pests exceed carrying capacity on the trap crop and spill into the cash crop.",
+"k": [
+[
+"LER = sum of intercrop yield / monoculture yield; 0.75 + 0.75 = 1.5; monoculture needs 50% more land",
+"4.6"
+],
+[
+"Works when interspecific competition < intraspecific competition",
+"4.6"
+],
+[
+"Mechanisms: niche partitioning, facilitation (peanut living mulch with pepper), reduced pests",
+"4.5, 4.6"
+],
+[
+"Disruptive crop, natural enemy (molasses grass 39% to 4%), trap crop (alfalfa for lygus bugs in cotton)",
+"4.6"
+],
+[
+"Trap crop too dense: pests exceed K and spill into the cash crop",
+"4.6"
+]
+]
+},
+{
+"id": "e5",
+"topic": "Agroforestry",
+"lecs": "4.7",
+"q": "Define agroforestry and its three types. Describe the above-ground and below-ground benefits of trees in a field, the roles legumes play, and the main drawbacks a farmer faces.",
+"m": "Agroforestry is growing trees in fields used for crops or grazing: intercropping plus the later stages of succession, because trees are long-lived perennials. Agrosilviculture combines crops and trees, silvopastoral systems combine trees with pasture and animals, and agrosilvopastoral systems combine all three. Above ground, trees give shade, intercept rain and wind, create a cooler and steadier microclimate (so decomposition slows and organic matter lasts), support vines, house natural enemies and drop leaf and fruit litter. Below ground, deep roots recycle nutrients and hold the soil; under black cherry and alligator juniper in Mexico, soils had higher carbon, nitrogen, phosphorus, moisture and pH. Plants with different light and nutrient needs grow together, which promotes niche partitioning. Legumes add nitrogen, serve as living fences (Senna in Malawi; Leucaena per the Quiz 13 notes) and can have allelopathic properties. Layouts are spatial: boundary planting, shelterbelts, alley cropping and interspersed trees. The hardest drawbacks are economic: returns are slow (cacao takes 4 to 5 years to bear) and farmers without land title face a barrier. Competition, allelopathic litter, shade-related disease and falling limbs can be managed.",
+"k": [
+[
+"Trees + crops and/or animals; agrosilviculture, silvopastoral, agrosilvopastoral",
+"4.7"
+],
+[
+"Above ground: shade, microclimate, slower decomposition, natural enemies, litter",
+"4.7"
+],
+[
+"Below ground: deep roots recycle nutrients and hold soil; niche partitioning",
+"4.7"
+],
+[
+"Legumes: nitrogen, living fences, allelopathy",
+"4.7"
+],
+[
+"Drawbacks mostly economic: slow returns (cacao 4 to 5 years), land title",
+"4.7"
+]
+]
+},
+{
+"id": "e6",
+"topic": "Crop rotation and cover crops",
+"lecs": "4.8",
+"q": "A Florida potato grower has wireworms in one field and root-knot nematodes in another. Explain what crop rotation is, why it works best against these kinds of pests, and which rotation crop you would choose for each field and why. Then describe the uses and drawbacks of cover crops and green manure.",
+"m": "Crop rotation is sequential cropping: one crop at a time in a repeating sequence, such as corn, winter fallow, soybean, fallow, corn in the Midwest. It shares benefits with intercropping (diversified production, soil fertility, pest management) and works best against low-mobility soil pests such as nematodes, wireworms and soil pathogens, because they cannot move to the next host. For wireworms I would rotate to a legume, because they feed on grasses and potato, not legumes. For root-knot nematodes I would rotate to sorghum (or sunn hemp), because many legumes host them. A cover crop is a non-cash crop grown in the off-season. It can serve as forage, green manure, nitrogen management, erosion control, pest management and weed suppression, and it builds soil structure and organic matter. Green manure is tilled in at peak growth, before flowering, when it holds the most nitrogen and breaks down fastest. Its drawbacks: it uses soil moisture in dry climates, non-legumes with high C:N residue can tie up nitrogen, and the land carries no crop for sale.",
+"k": [
+[
+"Rotation = sequential cropping",
+"4.8"
+],
+[
+"Best against low-mobility soil pests (nematodes, wireworms, pathogens)",
+"4.8"
+],
+[
+"Wireworms: legume. Root-knot nematodes: sorghum or sunn hemp (legumes often host them)",
+"4.8"
+],
+[
+"Cover crop uses: forage, green manure, nitrogen, erosion, pests, weeds, soil",
+"4.8"
+],
+[
+"Green manure drawback: soil moisture in dry climates, N tie-up, no sale crop",
+"4.8"
+]
+]
+},
+{
+"id": "e7",
+"topic": "IPM thresholds and the graph",
+"lecs": "4.9",
+"q": "Define integrated pest management (IPM). Then explain the crop damage threshold, the economic injury level (EIL) and the action threshold, put them in order with carrying capacity (K), and describe the graph of pest density over time. What is the long-term goal?",
+"m": "IPM combines two or more tactics (judicious chemicals, biological control, host plant resistance and cultural practices) against all pests, keeping them below economic damage rather than eradicating them. The crop damage threshold is the pest density where yield loss begins; no money is involved, so reaching it is not a reason to spray. The economic injury level is the density where the value of the yield saved equals the cost of control. The action threshold is the density at which you treat to keep the population from reaching the EIL, so it sits below the EIL; treatment takes time, and the population could shoot past the EIL while you react. From low to high: crop damage threshold, action threshold, EIL, then K. On the graph, density rises until it hits the action threshold, the farmer treats, it drops, rebuilds and hits it again, a sawtooth kept under the EIL. If K sits above the EIL, the pest keeps coming back and spraying never ends. The long-term goal is to redesign the system, with resistant cultivars and diversity, so that K sits below the EIL. The main limit on IPM is limited knowledge of pest biology, which is why scouting matters.",
+"k": [
+[
+"IPM = two or more tactics, all pests, kept below economic damage, not eradicated",
+"4.9"
+],
+[
+"Crop damage threshold = yield loss begins, no money",
+"4.9"
+],
+[
+"EIL = value of yield saved equals cost of control; action threshold below it",
+"4.9"
+],
+[
+"Order: crop damage threshold, action threshold, EIL, K; sawtooth graph",
+"4.9"
+],
+[
+"Goal: redesign so K sits below the EIL",
+"4.9"
+]
+]
+},
+{
+"id": "e8",
+"topic": "Host plant resistance and resistance management",
+"lecs": "4.9, 4.10",
+"q": "Pests can overcome resistance. Give lecture examples, explain what speeds resistance up and what slows it down, and design a three-year soybean rotation for soybean cyst nematode. Then distinguish susceptible, tolerant and resistant plants.",
+"m": "Host plant resistance means the plant interferes with the pest: its host finding, feeding, nutrition or timing, through traits like sticky leaf hairs, alkaloids or bred resistance. Pests overcome it: pigweed became resistant to Roundup, the Colorado potato beetle to many insecticides, wheat stem rust (Ug99) to Green Revolution wheat, and soybean cyst nematode to resistant soybean. Using one method year after year speeds this up, because it selects for the few individuals that survive. It is slowed by lower doses, refugia (a patch of susceptible plants), and alternating methods, chemical classes and cultivars. For soybean cyst nematode: year 1 a non-host such as corn, year 2 a resistant soybean, year 3 a susceptible soybean, which lessens directional selection so nematodes that beat the resistance do not take over. Never plant the same resistant cultivar every year. A susceptible plant is a good host with high infestation and falling yield; a tolerant plant is a good host with high infestation but its yield holds; a resistant plant is a poor host with low infestation. Breeding narrows genetic diversity, and wild relatives keep more of it.",
+"k": [
+[
+"Examples: pigweed vs Roundup, Colorado potato beetle, Ug99 wheat stem rust, soybean cyst nematode",
+"4.10"
+],
+[
+"One method year after year speeds resistance; refugia, lower doses, alternation slow it",
+"4.10"
+],
+[
+"Rotation: non-host (corn), resistant soybean, susceptible soybean (less directional selection)",
+"4.10"
+],
+[
+"Susceptible vs tolerant vs resistant",
+"4.10"
+],
+[
+"Loss of genetic diversity is a sustainability issue; wild relatives hold more",
+"4.10"
+]
+]
+},
+{
+"id": "e9",
+"topic": "Animals in integrated systems vs CAFOs",
+"lecs": "4.11",
+"q": "Compare an integrated animal-crop farm with a concentrated animal feeding operation (CAFO). Explain how animals add to the ecological sustainability and the economic viability of an integrated farm, and describe the environmental costs of CAFOs. Suggest ways to reduce those costs.",
+"m": "An integrated farm includes animals in its operations, the last step after hunter-gatherers, pastoral nomadism, managed grazing in natural areas and planted pasture. Ecologically, animals concentrate protein found in crops, use residues that would otherwise be waste, and return manure that fertilizes the crops. Economically, they do work and other services, such as plowing, pest control by ducks, geese or fish, and pollination, and they diversify income and food security. A CAFO is the industrialized rearing of animals in confined areas. Its feed is grown on arable land, not marginal land, and only about 10% of energy passes to the next trophic level. Manure is concentrated, so CAFOs become point sources of nutrient pollution in water; other costs include fossil fuel inputs, disease, antibiotic resistance and hormones. Greenhouse gas emissions are the main issue in the production phase, while transport belongs to distribution. Solutions from lecture: integrate animals on smaller farms, eat less protein and more efficient proteins (chicken, eggs and dairy), produce locally, use biogas, improve feed to cut enteric methane, cut subsidies and reward best management practices.",
+"k": [
+[
+"Ecological: concentrate protein, use residues, manure fertilizes",
+"4.11"
+],
+[
+"Economic: work and services (plowing, pest control, pollination), diversified income",
+"4.11"
+],
+[
+"CAFO = industrialized confinement; feed on arable land; 10% energy transfer",
+"4.11"
+],
+[
+"Nutrient pollution (point source), GHG in the production phase, antibiotics, disease",
+"4.11"
+],
+[
+"Solutions: integrate, efficient proteins (chicken, eggs, dairy), local, biogas, better feed",
+"4.11"
+]
+]
+},
+{
+"id": "e10",
+"topic": "Genetic engineering: Bt, resistance and gene flow",
+"lecs": "4.12",
+"q": "Explain how genetic engineering differs from traditional breeding, including cisgenesis and transgenesis. Then evaluate Bt crops and Roundup Ready crops: what each does, what benefits they brought, and the ecological problems documented in lecture, including resistance and gene flow.",
+"m": "All crops are genetically modified; genetic engineering (GE) is modification with biotechnology. Traditional breeding uses selection, crosses and mutation breeding (radiation or chemicals, as in Ruby Red grapefruit). It takes 10 to 15 years and is imprecise because crosses drag unwanted genes along (linkage drag). GE inserts a known gene with a plasmid, usually Agrobacterium, or a gene gun. Cisgenesis moves a gene between related species (wild potato blight resistance into potato); transgenesis between unrelated species (the Bt gene from a bacterium into corn). Bt crops express Cry proteins against specific insect herbivores; Bt cotton in India cut insecticide use sharply. Roundup Ready crops tolerate glyphosate and have increased herbicide use. Documented problems: Roundup-resistant pigweed (superweeds), corn rootworm that can feed on Bt corn where growers skip refuges, and a once-minor mirid bug that became a larger pest in Bt cotton. Gene flow: GE pollen has contaminated organic corn, which then cannot be sold as organic, and in the lab herbicide tolerance moved from GE rice to weedy rice. Bt pollen killed monarchs in a lab study at high doses, but their decline is tied to milkweed loss.",
+"k": [
+[
+"Traditional breeding: 10 to 15 years, linkage drag; GE: plasmid (Agrobacterium) or gene gun",
+"4.12"
+],
+[
+"Cisgenesis = related species; transgenesis = unrelated (Bt into corn)",
+"4.12"
+],
+[
+"Bt: Cry proteins vs specific insects, less insecticide (India); Roundup Ready raised herbicide use",
+"4.12"
+],
+[
+"Resistance: superweeds (pigweed), Bt-resistant corn rootworm without refuges, mirid bug",
+"4.12"
+],
+[
+"Gene flow: GE pollen in organic corn; GE rice to weedy rice in the lab; monarch lab study vs milkweed loss",
+"4.3, 4.12"
+]
+]
+}
+];
+
 </script>
 <script>
 /* ---------- interactive prompt types: sort, match, order, choice, tf, estimate ---------- */
@@ -1738,10 +3455,194 @@ function renderQuiz(){
  updateQuizScore();
 }
 
+/* ---------- test tab: exam simulation (2026-12-01). Data: TESTQ + ESSAYS in test.js ---------- */
+var ESS_LS='ecoALS3153_m4_essays_v1';
+var essTxt={};
+try{essTxt=JSON.parse(_lsGet(ESS_LS)||'{}')||{};}catch(e){essTxt={};}
+function essSave(){ try{_lsSet(ESS_LS,JSON.stringify(essTxt));}catch(e){} }
+var T={timer:null,left:3600,paused:false,useTimer:true,items:[],essays:[],ans:{},rec:{},shown:{},done:false,start:0,used:0};
+function tFmt(s){ var neg=s<0; s=Math.abs(s); var m=Math.floor(s/60), x=s%60; return (neg?'+':'')+m+':'+(x<10?'0':'')+x; }
+function tSrc(it){ return it.quiz+' · '+it.sets; }
+function tKeyLine(it){
+ if(it.mark==='ok') return {c:'ok',t:'Key confirmed in your bank.'};
+ if(it.mark==='fix') return {c:'fx',t:it.fixnote||'Corrected key (bank).'};
+ return {c:'unc',t:'Key unconfirmed: this was your answer in a set that lost points, so the bank cannot be sure it is right.'};
+}
+function tStop(){ if(T.timer){ clearInterval(T.timer); T.timer=null; } }
+function tTick(){
+ if(T.paused||T.done) return;
+ T.left--; T.used++;
+ var c=byId('tclock'); if(!c) { tStop(); return; }
+ c.textContent=T.left>=0?tFmt(T.left):'Time up '+tFmt(T.left);
+ c.className='tclock'+(T.left<0?' up':(T.left<300?' low':''));
+}
+function tAnswered(){ var n=0; T.items.forEach(function(it){ if(it.mode==='mc'?(it.id in T.ans):(it.id in T.rec)) n++; }); return n; }
+function tProg(){ var p=byId('tprog'); if(p) p.textContent=tAnswered()+' of '+T.items.length+' answered'+(T.essays.length?' · '+T.essays.length+' essays':''); }
+
+function renderTest(){ tStop(); T.done=false; var host=byId('test'); if(!host) return;
+ var n={'Quiz 12':0,'Quiz 13':0,'Quiz 14':0}, mc=0, rc=0, unc=0, fx=0;
+ TESTQ.forEach(function(it){ n[it.quiz]++; if(it.mode==='mc') mc++; else rc++; if(it.mark==='unc') unc++; if(it.mark==='fix') fx++; });
+ var miss=(state.tmiss||[]).filter(function(id){ return TESTQ.some(function(it){return it.id===id;}); });
+ var h='<div class="tintro"><h2>Practice Exam 04</h2>';
+ h+='<p>Every question from your Quiz 12, 13 and 14 banks ('+TESTQ.length+'), shuffled, then '+ESSAYS.length+' long-response questions. Like Canvas, nothing is marked until you finish. The real exam is 43 questions in 60 minutes, so this longer run is pace practice; pause the clock any time.</p>';
+ h+='<div class="tcounts"><div><b>'+n['Quiz 12']+'</b>Quiz 12 (sets merged in the bank)</div><div><b>'+n['Quiz 13']+'</b>Quiz 13 (Sets 1 to 3)</div><div><b>'+n['Quiz 14']+'</b>Quiz 14 (Sets 1 to 3)</div></div>';
+ h+='<p>'+mc+' have their real options or are True/False. '+rc+' are <b>recall cards</b>: your bank kept the question and its key but not the Canvas options, so answer in your head, tap Show answer, then mark yourself. '+unc+' keys are unconfirmed and '+fx+' were corrected by the bank; the feedback says so on each one.</p>';
+ h+='<label class="ttimer"><input type="checkbox" id="tuse"'+(state.tnotimer?'':' checked')+'> 60-minute countdown</label>';
+ h+='<div class="tbtns"><button class="dbtn pri" id="tgo">Start test ('+TESTQ.length+' questions + '+ESSAYS.length+' essays)</button>';
+ h+='<button class="dbtn" id="tq">Questions only ('+TESTQ.length+')</button>';
+ h+='<button class="dbtn" id="tess">Long-response questions only ('+ESSAYS.length+')</button>';
+ if(miss.length) h+='<button class="dbtn" id="tmiss">Retake missed only ('+miss.length+')</button>';
+ h+='</div></div>';
+ host.innerHTML=h;
+ byId('tuse').addEventListener('change',function(e){ state.tnotimer=e.target.checked?0:1; save(); });
+ function go(items,essays){ T.useTimer=byId('tuse').checked; startTest(items,essays); }
+ byId('tgo').addEventListener('click',function(){ go(TESTQ.slice(),ESSAYS.slice()); });
+ byId('tq').addEventListener('click',function(){ go(TESTQ.slice(),[]); });
+ byId('tess').addEventListener('click',function(){ go([],ESSAYS.slice()); });
+ if(miss.length) byId('tmiss').addEventListener('click',function(){ go(TESTQ.filter(function(it){return miss.indexOf(it.id)>=0;}),[]); });
+}
+
+function startTest(items,essays){
+ tStop(); var host=byId('test'); host.innerHTML='';
+ T.items=shuffle(items); T.essays=essays; T.ans={}; T.rec={}; T.shown={}; T.done=false; T.left=3600; T.used=0; T.paused=false;
+ var bar=document.createElement('div'); bar.className='tbar';
+ bar.innerHTML=(T.useTimer?'<span class="tclock" id="tclock">60:00</span><button id="tpause">Pause</button>':'<span class="tclock" id="tclock" style="font-size:15px">No timer</span>')+'<span class="tprog" id="tprog"></span><button class="fin" id="tfin">Finish</button>';
+ host.appendChild(bar);
+ var sc=document.createElement('div'); sc.id='tscorebox'; host.appendChild(sc);
+ if(T.items.length){
+   var list=document.createElement('div'); list.className='tlist';
+   T.items.forEach(function(it,qi){ list.appendChild(testCard(it,qi+1)); });
+   host.appendChild(list);
+ }
+ if(T.essays.length){
+   var hd=document.createElement('div');
+   hd.innerHTML='<div class="tsec">Long response</div><div class="tsecp">Write your answer first, then open the model answer and check yours against the key points. Your text stays on this device, even offline.</div>';
+   host.appendChild(hd);
+   var el=document.createElement('div'); el.className='tlist';
+   T.essays.forEach(function(e,i){ el.appendChild(essayCard(e,i+1)); });
+   host.appendChild(el);
+ }
+ var foot=document.createElement('div'); foot.className='tdone';
+ foot.innerHTML='<button class="dbtn pri" id="tfin2">'+(T.items.length?'Finish and score':'Done')+'</button>';
+ host.appendChild(foot);
+ byId('tfin').addEventListener('click',finishTest); byId('tfin2').addEventListener('click',finishTest);
+ if(T.useTimer){
+   byId('tpause').addEventListener('click',function(){ T.paused=!T.paused; this.textContent=T.paused?'Resume':'Pause'; });
+   T.timer=setInterval(tTick,1000);
+ } else { T.timer=setInterval(function(){ if(!T.done) T.used++; },1000); }
+ tProg();
+ window.scrollTo(0,byId('v-test').offsetTop-4);
+}
+
+function testCard(it,n){
+ var q=document.createElement('div'); q.className='q tq'; q.setAttribute('data-id',it.id);
+ var meta='<span class="qlec">Lecture '+esc(it.lec)+'</span><span class="qsrc qz">'+esc(tSrc(it))+'</span>';
+ if(it.mode==='recall') meta+='<span class="qsrc rc">recall</span>';
+ var h='<div class="qmeta">'+meta+'</div><div class="qh">'+n+'. '+esc(it.q)+'</div>';
+ if(it.mode==='mc'){
+   var order=shuffle(it.o.map(function(_,i){return i;}));
+   order.forEach(function(oi){ h+='<button class="opt" data-oi="'+oi+'">'+esc(it.o[oi])+'</button>'; });
+ } else {
+   h+='<button class="dbtn tshow" style="min-height:44px;width:100%">Show answer</button>';
+   h+='<div class="tans"><b>Key:</b> '+esc(it.a)+'</div>';
+   h+='<div class="trec" hidden><button class="dbtn" data-r="1">I had it</button><button class="dbtn" data-r="0">I missed it</button></div>';
+ }
+ var k=tKeyLine(it);
+ h+='<div class="tkey '+k.c+'">'+esc(k.t)+'</div>';
+ h+='<div class="qexp">'+esc(it.e)+'</div>';
+ if(it.note) h+='<div class="qexp qnote"><b>Note.</b> '+esc(it.note)+'</div>';
+ q.innerHTML=h;
+ if(it.mode==='mc'){
+   q.querySelectorAll('.opt').forEach(function(b){ b.addEventListener('click',function(){
+     if(T.done) return;
+     q.querySelectorAll('.opt').forEach(function(x){ x.classList.remove('picked'); });
+     b.classList.add('picked'); T.ans[it.id]=+b.getAttribute('data-oi'); tProg();
+   }); });
+ } else {
+   var sb=q.querySelector('.tshow'), rec=q.querySelector('.trec');
+   sb.addEventListener('click',function(){ T.shown[it.id]=1; q.querySelector('.tans').classList.add('show'); rec.hidden=false; sb.hidden=true; q.querySelector('.tkey').classList.add('show'); });
+   rec.querySelectorAll('.dbtn').forEach(function(b){ b.addEventListener('click',function(){
+     if(T.done) return;
+     rec.querySelectorAll('.dbtn').forEach(function(x){ x.classList.remove('picked'); });
+     b.classList.add('picked'); T.rec[it.id]=+b.getAttribute('data-r'); tProg();
+   }); });
+ }
+ return q;
+}
+
+function essayCard(e,n){
+ var d=document.createElement('div'); d.className='ess';
+ var h='<div class="qmeta"><span class="qlec">Lecture '+esc(e.lecs)+'</span><span class="qsrc nw">'+esc(e.topic)+'</span></div>';
+ h+='<div class="qh">E'+n+'. '+esc(e.q)+'</div>';
+ h+='<textarea placeholder="Your answer..." aria-label="Your answer"></textarea><div class="ewc"></div>';
+ h+='<button class="dbtn">Show model answer</button>';
+ h+='<div class="emodel"><p>'+esc(e.m)+'</p><div class="sec" style="margin:4px 0 6px">Check yours against these points</div><ul class="ekeys">'+e.k.map(function(x){return '<li><span>'+esc(x[1])+'</span>'+esc(x[0])+'</li>';}).join('')+'</ul></div>';
+ d.innerHTML=h;
+ var ta=d.querySelector('textarea'), wc=d.querySelector('.ewc'), btn=d.querySelector('.dbtn'), md=d.querySelector('.emodel');
+ ta.value=essTxt[e.id]||'';
+ function count(){ var w=ta.value.trim()?ta.value.trim().split(/\s+/).length:0; wc.textContent=w+' words'+(w?' · saved on this device':''); }
+ ta.addEventListener('input',function(){ essTxt[e.id]=ta.value; essSave(); count(); });
+ count();
+ btn.addEventListener('click',function(){ var s=md.classList.toggle('show'); btn.textContent=s?'Hide model answer':'Show model answer'; });
+ return d;
+}
+
+function finishTest(){
+ if(T.done){ renderTest(); return; }
+ T.done=true; tStop();
+ var right=0, auto=0, recOk=0, recN=0, misses=[];
+ document.querySelectorAll('#test .tq').forEach(function(q){
+   var id=q.getAttribute('data-id'), it=null;
+   for(var i=0;i<T.items.length;i++){ if(T.items[i].id===id){ it=T.items[i]; break; } }
+   if(!it) return;
+   q.querySelector('.tkey').classList.add('show');
+   q.querySelectorAll('.qexp').forEach(function(x){ x.classList.add('show'); });
+   if(it.mode==='mc'){
+     auto++; var pick=T.ans[id];
+     q.querySelectorAll('.opt').forEach(function(b){ b.disabled=true; var oi=+b.getAttribute('data-oi'); if(oi===it.c) b.classList.add('correct'); else if(oi===pick) b.classList.add('wrong'); });
+     if(pick===it.c){ right++; q.classList.add('tright'); }
+     else { q.classList.add('twrong'); misses.push({it:it,your:(pick===undefined?'no answer':it.o[pick])}); }
+   } else {
+     recN++; q.querySelector('.tans').classList.add('show');
+     var sb=q.querySelector('.tshow'); if(sb) sb.hidden=true;
+     var r=T.rec[id];
+     if(r===1){ recOk++; q.classList.add('tright'); }
+     else { q.classList.add('twrong'); misses.push({it:it,your:(r===0?'marked missed':'not checked')}); }
+   }
+ });
+ state.tmiss=misses.map(function(m){return m.it.id;}); save();
+ var box=byId('tscorebox'); var mins=Math.floor(T.used/60);
+ var h='<div class="tscore">';
+ if(T.items.length){
+   var pct=auto?Math.round(100*right/auto):0;
+   h+='<h2>'+right+' of '+auto+' auto-graded'+(auto?' ('+pct+'%)':'')+'</h2>';
+   if(recN) h+='<p>Recall cards: '+recOk+' of '+recN+' marked "I had it".</p>';
+   h+='<p>Time used: '+mins+' min. Every card below now shows the key, whether it is confirmed, and the lecture reason.</p>';
+   if(misses.length){
+     h+='<div class="sec" style="margin:10px 0 0">To review ('+misses.length+')</div><ul class="tmiss">';
+     misses.forEach(function(m){ var k=tKeyLine(m.it);
+       h+='<li><span class="mq">'+esc(m.it.q)+'</span>Right answer: <span class="ma">'+esc(m.it.a)+'</span>'+(k.c!=='ok'?' ('+(k.c==='unc'?'key unconfirmed':'corrected key')+')':'')+' · yours: '+esc(m.your)+'<span class="ms">'+esc(tSrc(m.it))+' · Lecture '+esc(m.it.lec)+'</span></li>'; });
+     h+='</ul>';
+   } else h+='<p><b>No misses.</b></p>';
+ } else h+='<h2>Long response done</h2><p>Your answers stay on this device. Time used: '+mins+' min.</p>';
+ h+='<div class="tdone">'+(misses.length?'<button class="dbtn pri" id="tretake">Retake missed only ('+misses.length+')</button>':'')+'<button class="dbtn" id="tback">Back to the start</button></div></div>';
+ box.innerHTML=h;
+ var tb=byId('tfin'); if(tb) tb.textContent='Start';
+ var f2=byId('tfin2'); if(f2) f2.textContent='Back to the start';
+ if(byId('tretake')) byId('tretake').addEventListener('click',function(){ var ids=state.tmiss; T.useTimer=!state.tnotimer; startTest(TESTQ.filter(function(it){return ids.indexOf(it.id)>=0;}),[]); });
+ byId('tback').addEventListener('click',renderTest);
+ window.scrollTo(0,byId('v-test').offsetTop-4);
+}
+
 /* ---------- optional sections (weak spots, big picture) ---------- */
 function renderExtras(){
  if(typeof renderWeak==='function') renderWeak();
  if(typeof renderBig==='function') renderBig();
+ if(typeof renderDiv==='function') renderDiv();
+ if(typeof renderPests==='function') renderPests();
+ if(typeof renderHpr==='function') renderHpr();
+ if(typeof renderAnimals==='function') renderAnimals();
+ if(typeof renderTest==='function' && typeof TESTQ!=='undefined') renderTest();
  document.querySelectorAll('.tab[data-need]').forEach(function(t){ if(typeof window[t.getAttribute('data-need')]!=='function') t.style.display='none'; });
 }
 function restoreTab(){ if(state.tab && document.querySelector('.tab[data-v="'+state.tab+'"]') && document.querySelector('.tab[data-v="'+state.tab+'"]').style.display!=='none') showTab(state.tab); }
