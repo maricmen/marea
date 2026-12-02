@@ -1,0 +1,1093 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nutrient Final Study Guide (SWS 4116)</title>
+<link rel="icon" href="data:,">
+<style>
+:root{
+  --paper:#f2eadb; --paper2:#e9dfc9; --card:#fbf6ea; --card2:#f5eeddff;
+  --ink:#2c2417; --ink2:#6c5d45; --ink3:#93856a;
+  --soil:#573f2c; --clay:#b0623b; --clay-d:#8c4a2b;
+  --moss:#6d7b41; --moss-d:#4d5a2a; --wheat:#c69537; --sky:#7c95a3; --sky-d:#4a6b78;
+  --line:#d9ccb0; --line2:#c7b797;
+  --shadow:0 1px 2px rgba(60,44,24,.06), 0 6px 18px rgba(60,44,24,.07);
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{
+  background:
+    radial-gradient(1200px 500px at 80% -10%, #e4e9e6 0%, transparent 60%),
+    linear-gradient(180deg,#f4ecdd 0%, #efe5d0 100%);
+  color:var(--ink); font-family:var(--sans); font-size:15px; line-height:1.5;
+  -webkit-font-smoothing:antialiased; padding:0 16px 60px; min-height:100vh;
+}
+.wrap{max-width:940px;margin:0 auto}
+.top{padding:26px 4px 6px;display:flex;align-items:flex-end;gap:16px;flex-wrap:wrap}
+.crest{width:52px;height:52px;flex:none}
+.hgroup h1{font-family:var(--serif);font-size:30px;line-height:1.05;margin:0;letter-spacing:.2px;color:var(--soil)}
+.hgroup .sub{font-size:12.5px;color:var(--ink2);text-transform:uppercase;letter-spacing:.09em;margin-top:6px}
+.hnote{font-family:var(--serif);font-style:italic;color:var(--ink2);font-size:15px;margin:14px 4px 0;max-width:64ch}
+.prog{margin:18px 4px 4px;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:14px 16px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.progbar{flex:1;min-width:180px;height:12px;border-radius:99px;background:var(--paper2);overflow:hidden;border:1px solid var(--line)}
+.progfill{height:100%;width:0;background:linear-gradient(90deg,var(--sky),var(--moss));transition:width .5s cubic-bezier(.2,.8,.2,1)}
+.progtxt{font-size:13px;color:var(--ink2)}
+.progtxt b{color:var(--soil);font-size:15px}
+.tabs{display:flex;gap:8px;margin:20px 4px 6px;flex-wrap:wrap}
+.tab{font:inherit;font-weight:600;font-size:13.5px;background:var(--card);border:1px solid var(--line);color:var(--ink2);border-radius:99px;padding:9px 18px;cursor:pointer;transition:.15s}
+.tab:hover{border-color:var(--line2)}
+.tab.on{background:var(--soil);color:#f6efe0;border-color:var(--soil)}
+.view{display:none;animation:fade .25s ease}
+.view.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+/* big picture */
+.bigpic{margin-top:22px}
+.oneliner{font-family:var(--serif);font-size:18px;line-height:1.42;color:var(--soil);background:var(--card);border:1px solid var(--line);border-left:4px solid var(--sky-d);border-radius:14px;box-shadow:var(--shadow);padding:16px 18px;margin:0 4px 18px}
+.mapwrap{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:14px 12px 8px;margin:0 4px 8px;overflow-x:auto}
+.mapwrap svg{max-width:440px;margin:0 auto}
+.mapcap{font-family:var(--serif);font-style:italic;font-size:12.5px;color:var(--ink3);margin:0 10px 22px;text-align:center;line-height:1.4}
+.bigtext p{font-size:14.5px;color:var(--ink2);line-height:1.6;margin:0 4px 13px;max-width:66ch}
+.bigtext b{color:var(--soil);font-family:var(--serif)}
+/* week strip */
+.weeks{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:0 4px 20px}
+.wk{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:14px 12px 12px;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;cursor:pointer;transition:.15s}
+.wk:hover{border-color:var(--line2)}
+.wk.now{border-color:var(--sky-d);box-shadow:0 0 0 2px rgba(74,107,120,.18),var(--shadow)}
+.wk h3{font-family:var(--serif);font-size:17px;margin:0;color:var(--soil)}
+.wk .wlecs{font-size:11.5px;color:var(--ink3)}
+.wk .badge{font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:#fff;background:var(--sky-d);border-radius:99px;padding:3px 10px}
+.wk .due{font-size:12px;color:var(--ink2);line-height:1.3}
+.wk .due b{color:var(--clay-d)}
+.ring{width:64px;height:64px}
+.ring .bg{fill:none;stroke:var(--paper2);stroke-width:7}
+.ring .fg{fill:none;stroke:var(--moss);stroke-width:7;stroke-linecap:round;transform:rotate(-90deg);transform-origin:50% 50%;transition:stroke-dasharray .5s}
+.ring text{font-size:15px;font-family:var(--serif);fill:var(--soil);font-weight:700}
+@media(max-width:560px){.weeks{grid-template-columns:1fr 1fr 1fr;gap:8px}.wk{padding:10px 6px 10px}.wk h3{font-size:14px}.wk .due{font-size:11px}.ring{width:52px;height:52px}.wk .badge{font-size:10px;padding:2px 7px}}
+/* lectures */
+.wkhead{display:flex;align-items:baseline;gap:10px;margin:26px 4px 12px}
+.wkhead .n{font-family:var(--serif);font-size:13px;color:#fff;background:var(--sky-d);border-radius:99px;padding:3px 10px;flex:none;font-weight:700}
+.wkhead h2{font-family:var(--serif);font-size:20px;margin:0;color:var(--soil)}
+.wkhead .wdue{font-size:12.5px;color:var(--ink3);margin-left:auto}
+details.lec{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);margin:0 4px 12px;overflow:hidden}
+details.lec>summary{list-style:none;cursor:pointer;padding:14px 16px;display:flex;align-items:center;gap:12px}
+details.lec>summary::-webkit-details-marker{display:none}
+details.lec>summary .num{font-family:var(--serif);font-size:13px;color:#fff;background:var(--clay);border-radius:8px;padding:3px 8px;flex:none;font-weight:700}
+details.lec>summary .ttl{font-family:var(--serif);font-size:17px;color:var(--ink);line-height:1.2;flex:1}
+details.lec>summary .meta{font-size:11.5px;color:var(--ink3);white-space:nowrap}
+details.lec>summary .chev{width:18px;height:18px;flex:none;transition:transform .2s;color:var(--ink3)}
+details.lec[open]>summary .chev{transform:rotate(90deg)}
+details.lec>summary .done{width:22px;height:22px;flex:none;border-radius:6px;border:1.5px solid var(--line2);display:flex;align-items:center;justify-content:center;color:#fff;font-size:14px;background:var(--paper)}
+details.lec.studied>summary .done{background:var(--moss);border-color:var(--moss)}
+details.lec.studied>summary .ttl{color:var(--moss-d)}
+.lbody{padding:2px 16px 16px;border-top:1px dashed var(--line2)}
+.gist{font-family:var(--serif);font-size:16px;line-height:1.45;color:var(--soil);margin:14px 0 12px}
+.sec{font-size:11px;text-transform:uppercase;letter-spacing:.09em;color:var(--clay-d);font-weight:700;margin:16px 0 8px}
+.line{margin:0;padding-left:18px;color:var(--ink2);font-size:14px;line-height:1.5}
+.line li{margin-bottom:5px}
+.ask{margin:0;padding-left:18px;color:var(--ink2);font-size:13.5px;line-height:1.45}
+.ask li{margin-bottom:4px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;align-items:start}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:14px 14px 10px;position:relative;overflow:hidden}
+.card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--sky);opacity:.55}
+.card.m1::before{background:var(--ink3);opacity:.4}
+.card.m2::before{background:var(--wheat)}
+.card.m3::before{background:var(--moss)}
+.card h3{font-family:var(--serif);font-size:16px;margin:0 0 6px;color:var(--ink);line-height:1.2}
+.card p{margin:0 0 8px;font-size:13.5px;color:var(--ink2);line-height:1.5}
+.card .fact{font-size:12.5px;color:var(--soil);background:#efe6d1;border-radius:9px;padding:6px 9px;margin:0 0 10px;line-height:1.4}
+.card .fact b{color:var(--clay-d)}
+.mastery{display:flex;gap:6px;border-top:1px dashed var(--line2);padding-top:10px;margin-top:2px}
+.mbtn{flex:1;font:inherit;font-size:11px;font-weight:600;border:1px solid var(--line);background:var(--card);color:var(--ink3);border-radius:9px;padding:6px 4px;cursor:pointer;transition:.12s;display:flex;flex-direction:column;align-items:center;gap:2px;line-height:1.1}
+.mbtn .ic{font-size:14px}
+.mbtn:hover{border-color:var(--line2)}
+.mbtn.on1{background:#efe7d8;color:var(--ink2);border-color:var(--line2)}
+.mbtn.on2{background:#f3e7c6;color:#8a6a1e;border-color:#dcc487}
+.mbtn.on3{background:#e2e7cf;color:var(--moss-d);border-color:#b6c188}
+.studybtn{font:inherit;font-weight:600;font-size:13.5px;border:1px solid var(--moss);background:var(--moss);color:#f6f2e2;border-radius:99px;padding:10px 18px;cursor:pointer;margin-top:16px}
+.studybtn.off{background:var(--card);color:var(--moss-d)}
+/* mini quiz + quiz */
+.quiz{margin-top:8px;display:flex;flex-direction:column;gap:12px}
+.q{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.q .qh{font-family:var(--serif);font-size:15.5px;color:var(--ink);margin:0 0 10px;line-height:1.35}
+.q .qmeta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:7px}
+.q .qlec{font-size:10.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--clay-d);font-weight:700}
+.q .qsrc{font-size:10px;text-transform:uppercase;letter-spacing:.06em;font-weight:700;color:#fff;background:var(--clay-d);border-radius:99px;padding:3px 9px;white-space:nowrap}
+.opt{display:block;width:100%;text-align:left;font:inherit;font-size:14px;background:var(--card);border:1px solid var(--line);border-radius:11px;padding:10px 13px;margin-bottom:8px;cursor:pointer;color:var(--ink);transition:.12s}
+.opt:hover{border-color:var(--line2)}
+.opt.correct{background:#e2e7cf;border-color:#b6c188;color:var(--moss-d);font-weight:600}
+.opt.wrong{background:#f0dcd2;border-color:#d9a487;color:var(--clay-d)}
+.opt:disabled{cursor:default}
+.qexp{font-size:13px;color:var(--ink2);margin-top:8px;padding-top:8px;border-top:1px dashed var(--line2);display:none}
+.qexp.show{display:block}
+.quizscore{background:var(--soil);color:#f4ecdd;font-weight:600;font-size:14px;padding:9px 18px;border-radius:99px;box-shadow:var(--shadow)}
+.quizfoot{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:18px;flex-wrap:wrap}
+.filters{display:flex;gap:8px;margin:18px 4px 6px;flex-wrap:wrap;align-items:center}
+.filters .fl{font-size:12px;color:var(--ink3);margin-right:4px}
+.fbtn{font:inherit;font-weight:600;font-size:12.5px;background:var(--card);border:1px solid var(--line);color:var(--ink2);border-radius:99px;padding:6px 14px;cursor:pointer}
+.fbtn.on{background:var(--sky-d);color:#fff;border-color:var(--sky-d)}
+.placeholder{margin:26px 4px;background:var(--card);border:1px dashed var(--line2);border-radius:16px;padding:26px 20px;text-align:center;font-family:var(--serif);font-style:italic;color:var(--ink3);font-size:16px}
+.foot{text-align:center;color:var(--ink3);font-size:12px;margin-top:34px;font-family:var(--serif);font-style:italic}
+.qsrc.qz{background:var(--sky-d)}
+.qexp.qnote{color:var(--clay-d);background:#f6e9df;border-top:none;border-left:3px solid var(--clay);border-radius:8px;padding:8px 10px}
+svg{display:block}
+.soonpill{display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#8a6a1e;background:#f3e7c6;border:1px solid #dcc487;border-radius:99px;padding:3px 10px}
+.soonbox{margin:0 4px 12px;background:var(--card);border:1px dashed var(--line2);border-radius:14px;padding:12px 14px;font-size:13.5px;color:var(--ink3);line-height:1.5}
+.soonbox b{color:var(--soil);font-family:var(--serif)}
+.dbtn{font:inherit;font-weight:600;font-size:14px;border:1px solid var(--line);background:var(--card);color:var(--ink2);border-radius:99px;padding:10px 20px;cursor:pointer}
+.dbtn:hover{border-color:var(--line2)}
+.dbtn.pri{background:var(--moss);border-color:var(--moss);color:#f6f2e2}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 9px}
+.chip{font:inherit;font-size:12px;background:var(--paper);border:1px solid var(--line);color:var(--ink2);border-radius:99px;padding:4px 10px;cursor:pointer;text-align:left}
+.chip:hover{border-color:var(--line2)}
+.chip b{color:var(--clay-d);margin-right:3px}
+
+/* module 4 additions */
+.examcard{margin:18px 4px 4px;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--clay);border-radius:14px;box-shadow:var(--shadow);padding:14px 16px}
+.examcard .ek{font-size:11.5px;text-transform:uppercase;letter-spacing:.08em;color:var(--clay-d);font-weight:700}
+.examcard h2{font-family:var(--serif);font-size:22px;margin:4px 0 6px;color:var(--soil);line-height:1.2}
+.examcard .when{display:inline-block;font-size:12px;font-weight:700;color:#fff;background:var(--sky-d);border-radius:99px;padding:3px 11px;margin-bottom:8px}
+.examcard ul{margin:0;padding-left:18px;font-size:14px;color:var(--ink2);line-height:1.5}
+.examcard li{margin-bottom:3px}
+.examcard b{color:var(--soil)}
+.cv{display:block;font-family:var(--sans);font-size:11px;color:var(--ink3);margin-top:2px}
+details.lec>summary .meta b{color:var(--moss-d)}
+.play{display:inline-block;margin-top:14px;font-weight:700;font-size:14px;color:#f6efe0;background:var(--soil);border-radius:99px;padding:9px 16px;text-decoration:none}
+.play:hover{background:var(--clay-d)}
+.playnote{font-size:12px;color:var(--ink3);margin-left:6px}
+.heads{list-style:none;margin:0 0 6px;padding:0;display:flex;flex-direction:column;gap:6px}
+.heads li{font-size:13px;line-height:1.45;color:var(--clay-d);background:#f6e9df;border-left:3px solid var(--clay);border-radius:8px;padding:7px 10px}
+.plist{display:flex;flex-direction:column;gap:10px}
+.pr{background:var(--paper);border:1px solid var(--line);border-left:4px solid var(--sky);border-radius:12px;padding:11px 13px}
+.pr.k-explain{border-left-color:var(--moss)}
+.pr.k-connect{border-left-color:var(--wheat)}
+.pr.k-apply{border-left-color:var(--clay)}
+.pr.done{opacity:.62}
+.prtop{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:5px}
+.prpart{font-size:10.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink3);font-weight:700}
+.prk{font-size:10px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:#fff;background:var(--sky-d);border-radius:99px;padding:2px 8px;margin-left:auto}
+.k-explain .prk{background:var(--moss-d)}
+.k-connect .prk{background:#9a7426}
+.k-apply .prk{background:var(--clay-d)}
+.prq{font-family:var(--serif);font-size:15.5px;color:var(--ink);line-height:1.38;cursor:pointer}
+.prfoot{display:flex;align-items:center;gap:12px;margin-top:9px}
+.prfoot .dbtn{padding:6px 14px;font-size:12.5px}
+.tick{font-size:13px;color:var(--ink2);display:flex;align-items:center;gap:5px;cursor:pointer;margin-left:auto}
+.tick input{width:18px;height:18px;accent-color:var(--moss)}
+.pra{display:none;font-size:14px;color:var(--soil);background:#efe6d1;border-radius:9px;padding:9px 11px;margin-top:9px;line-height:1.5}
+.pra.show{display:block}
+.fbtn.sm{font-size:12px;padding:5px 11px}
+.fbtn.soon{opacity:.5;cursor:default;border-style:dashed}
+.qsrc.nw{background:var(--moss-d)}
+.qsrc.uns{background:#9a7426}
+.qexp.qreb{font-size:12px;color:var(--ink3);font-style:italic}
+.legend{display:flex;flex-wrap:wrap;gap:8px;margin:4px 4px 12px;font-size:12px;color:var(--ink2)}
+.legend span{display:inline-flex;align-items:center;gap:5px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px}
+.ix{margin-top:10px}
+.ixhint{font-size:12px;color:var(--ink3);margin:0 0 7px}
+.dz{min-height:44px;border:1.5px dashed var(--line2);border-radius:10px;padding:6px;display:flex;flex-wrap:wrap;gap:6px;align-content:flex-start;background:rgba(251,246,234,.6);transition:background .12s}
+.ixpool{border-style:solid;border-color:var(--line);background:var(--card);margin-bottom:8px}
+.ixcols{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:8px}
+.ixcols.m{grid-template-columns:minmax(0,1fr)}
+.ixcols.m .ixcol{display:grid;grid-template-columns:minmax(0,38%) minmax(0,1fr);gap:8px;align-items:stretch}
+.ixh{font-size:11.5px;font-weight:700;letter-spacing:.03em;color:var(--soil);margin:0 0 5px;line-height:1.3;cursor:pointer}
+.ixcols.m .ixh{font-family:var(--serif);font-size:14px;letter-spacing:0;margin:0;background:#efe6d1;border-radius:10px;padding:8px 10px;display:flex;align-items:center}
+.picking .dz:not(.ixpool){background:#e4ecef;border-color:var(--sky-d)}
+.chip2{display:inline-block;font-size:13px;line-height:1.3;background:#fff;border:1px solid var(--line2);border-radius:9px;padding:7px 10px;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;color:var(--ink);max-width:100%}
+.chip2.sel{border-color:var(--clay);background:#f3e4d8;box-shadow:0 0 0 2px rgba(176,98,59,.25)}
+.chip2.lift{opacity:.3}
+.chip2.ghost{position:fixed;z-index:99;pointer-events:none;box-shadow:0 8px 20px rgba(60,44,24,.25);max-width:240px}
+.chip2.ok{background:#e2e7cf;border-color:#9fb06a;color:var(--moss-d)}
+.chip2.bad{background:#f0dcd2;border-color:#d9a487;color:var(--clay-d)}
+.solved .chip2{cursor:default}
+.ixbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:9px}
+.ixbar .dbtn{padding:7px 15px;font-size:13px}
+.ixmsg{font-size:13px;color:var(--soil);font-weight:600}
+.ixord{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px;counter-reset:o}
+.ixrow{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line2);border-radius:10px;padding:6px 6px 6px 10px;font-size:13.5px;counter-increment:o}
+.ixrow::before{content:counter(o);font-family:var(--serif);font-weight:700;color:var(--clay-d);min-width:14px}
+.ixrow.ok{background:#e2e7cf;border-color:#9fb06a}
+.ixrow.bad{background:#f0dcd2;border-color:#d9a487}
+.ixtxt{flex:1;line-height:1.35}
+.ixarr{display:flex;gap:4px}
+.ixarr button{font:inherit;font-size:12px;width:34px;height:32px;border:1px solid var(--line);background:var(--card);border-radius:8px;color:var(--ink2);cursor:pointer}
+.ixarr button:disabled{opacity:.3;cursor:default}
+.ixfb{display:none;font-size:12.5px;line-height:1.4;margin:-4px 0 8px;padding:6px 10px;border-radius:8px}
+.ixfb.show{display:block}.ixfb.ok{background:#e2e7cf;color:var(--moss-d)}.ixfb.bad{background:#f0dcd2;color:var(--clay-d)}
+.tfrow{background:#fff;border:1px solid var(--line2);border-radius:10px;padding:8px 10px;margin-bottom:6px}
+.tfq{font-size:13.5px;line-height:1.4}
+.tfb{display:flex;gap:6px;margin-top:6px}.tfb .dbtn{padding:5px 14px;font-size:12.5px}
+.tfb .dbtn.picked{border-color:var(--soil);font-weight:700}
+.tfrow.ok{background:#e2e7cf;border-color:#9fb06a}.tfrow.bad{background:#f0dcd2;border-color:#d9a487}
+.tfw{font-size:12.5px;color:var(--ink2);margin-top:4px}.tfw:empty{display:none}
+.ixest input{width:100%;accent-color:var(--clay)}
+.ixval{text-align:center;font-size:14px;color:var(--ink2)}.ixval b{font-family:var(--serif);font-size:22px;color:var(--soil)}
+@media(max-width:520px){.ixcols:not(.m){grid-template-columns:repeat(min(var(--n),2),minmax(0,1fr))}.chip2{font-size:12.5px;padding:6px 9px}.ixcols.m .ixcol{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:380px){.ixcols:not(.m){grid-template-columns:minmax(0,1fr)}}
+.wkgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0 4px}
+.wk2{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:13px 15px;min-width:0}
+.wk2top{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.wk2lec{font-family:var(--serif);font-size:12.5px;font-weight:700;color:#fff;background:var(--clay);border-radius:8px;padding:2px 8px}
+.wk2src{font-size:11.5px;color:var(--ink3)}
+.wk2tag{margin-left:auto;font-size:10px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:#8a6a1e;background:#f3e7c6;border:1px solid #dcc487;border-radius:99px;padding:2px 8px}
+.wk2 h3{font-family:var(--serif);font-size:17px;color:var(--soil);margin:8px 0 5px;line-height:1.25}
+.wk2ask{font-size:13.5px;color:var(--ink2);margin:0 0 8px;line-height:1.45}
+.wk2q{font-family:var(--serif);font-size:14px;color:var(--soil);background:#efe6d1;border-left:3px solid var(--wheat);border-radius:8px;padding:8px 10px;line-height:1.45}
+.wk2q span{display:block;font-family:var(--sans);font-size:10.5px;text-transform:uppercase;letter-spacing:.06em;font-weight:700;color:var(--clay-d);margin-bottom:3px}
+.wk2v{font-size:13.5px;color:var(--ink2);margin:8px 0;line-height:1.5}.wk2v b{color:var(--moss-d)}
+.divq summary{cursor:pointer;list-style:none}.divq summary::-webkit-details-marker{display:none}.divq[open]{border-left-color:var(--clay)}.divq p{color:var(--soil)}
+.icfig{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:8px;margin:0 0 6px}.icfig svg{display:block;width:100%;height:auto;max-width:760px;margin:0 auto}
+.pestq{display:block;width:100%;box-sizing:border-box;margin:0 0 4px;padding:10px 14px;font:inherit;font-size:15px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--soil)}
+.wk2btns{display:flex;gap:6px;flex-wrap:wrap}.wk2btns .dbtn{padding:6px 12px;font-size:12.5px}
+.tipsfoot2{font-family:var(--serif);font-style:italic;font-size:13px;color:var(--ink3);margin:16px 4px 0}
+.flow{margin:0 4px;display:flex;flex-direction:column;align-items:stretch}
+.fstep{display:flex;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:13px 15px}
+.fnum{flex:none;width:30px;height:30px;border-radius:99px;background:var(--sky-d);color:#fff;font-family:var(--serif);font-weight:700;display:flex;align-items:center;justify-content:center}
+.fbody{min-width:0}.fbody h3{font-family:var(--serif);font-size:17px;color:var(--soil);margin:3px 0 5px}
+.fbody p{font-size:14px;color:var(--ink2);margin:0 0 6px;line-height:1.5}
+.fkeys{font-size:12.5px;color:var(--ink3);font-style:italic;margin:0 0 8px;line-height:1.4}
+.farrow{text-align:center;color:var(--line2);font-size:20px;line-height:1;margin:4px 0}
+.threads{display:flex;flex-direction:column;gap:8px;margin:0 4px}
+.thr{font-size:14px;color:var(--ink2);line-height:1.5;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--moss);border-radius:12px;padding:10px 13px}.thr b{color:var(--soil);font-family:var(--serif)}
+@media(max-width:700px){.wkgrid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){details.lec>summary .meta{white-space:normal;text-align:right;font-size:11px}.prq{font-size:15px}}
+/* test tab (2026-12-01) */
+.tintro{margin:22px 4px 12px;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--sky-d);border-radius:14px;box-shadow:var(--shadow);padding:14px 16px}
+.tintro h2{font-family:var(--serif);font-size:21px;color:var(--soil);margin:0 0 6px;line-height:1.2}
+.tintro p{font-size:14px;color:var(--ink2);margin:0 0 8px;line-height:1.5}
+.tcounts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0}
+.tcounts div{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:12.5px;color:var(--ink2);line-height:1.35}
+.tcounts b{display:block;font-family:var(--serif);font-size:20px;color:var(--soil)}
+.tbtns{display:flex;flex-direction:column;gap:9px;margin-top:12px}
+.tbtns .dbtn{min-height:48px;font-size:15px;width:100%}
+.ttimer{display:flex;align-items:center;gap:9px;font-size:14px;color:var(--ink2);margin-top:10px;cursor:pointer;min-height:44px}
+.ttimer input{width:22px;height:22px;accent-color:var(--moss)}
+.tbar{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:var(--soil);color:#f4ecdd;border-radius:0 0 14px 14px;padding:9px 12px;margin:0 0 12px;box-shadow:var(--shadow)}
+.tclock{font-family:var(--serif);font-size:22px;font-weight:700;min-width:64px;font-variant-numeric:tabular-nums}
+.tclock.low{color:#f3c9a9}.tclock.up{color:#f3a983}
+.tbar .tprog{font-size:12.5px;opacity:.9;flex:1;min-width:90px}
+.tbar button{font:inherit;font-weight:700;font-size:13px;border-radius:99px;padding:9px 14px;min-height:42px;cursor:pointer;border:1px solid rgba(255,255,255,.35);background:transparent;color:#f4ecdd}
+.tbar button.fin{background:var(--moss);border-color:var(--moss)}
+.tlist{display:flex;flex-direction:column;gap:12px}
+.tq .opt{min-height:46px;font-size:15px}
+.opt.picked{border-color:var(--soil);background:#efe6d1;box-shadow:0 0 0 2px rgba(87,63,44,.18);font-weight:600}
+.opt.correct.picked{background:#e2e7cf}
+.qsrc.rc{background:#9a7426}.qsrc.unc{background:#b0623b}.qsrc.fx{background:#8c4a2b}
+.trec{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}
+.trec .dbtn{min-height:44px;flex:1;min-width:120px}
+.trec .dbtn.picked{border-color:var(--soil);background:#efe6d1;color:var(--soil)}
+.tans{display:none;font-size:14.5px;color:var(--soil);background:#efe6d1;border-radius:10px;padding:10px 12px;margin:8px 0;line-height:1.45}
+.tans.show{display:block}.tans b{color:var(--moss-d)}
+.tkey{font-size:12.5px;font-weight:700;margin-top:8px;padding:6px 10px;border-radius:8px;display:none}
+.tkey.show{display:block}.tkey.ok{background:#e2e7cf;color:var(--moss-d)}.tkey.unc{background:#f3e7c6;color:#8a6a1e}.tkey.fx{background:#f0dcd2;color:var(--clay-d)}
+.q.tright{border-left:4px solid var(--moss)}.q.twrong{border-left:4px solid var(--clay)}
+.tsec{font-family:var(--serif);font-size:20px;color:var(--soil);margin:26px 4px 6px}
+.tsecp{font-size:13.5px;color:var(--ink2);margin:0 4px 12px;line-height:1.5}
+.ess{background:var(--paper);border:1px solid var(--line);border-left:4px solid var(--wheat);border-radius:14px;padding:14px 15px}
+.ess .qh{font-family:var(--serif);font-size:16px;color:var(--ink);line-height:1.4;margin:6px 0 10px}
+.ess textarea{display:block;width:100%;min-height:150px;font:inherit;font-size:16px;line-height:1.45;border:1px solid var(--line2);border-radius:10px;padding:10px 12px;background:#fff;color:var(--ink);resize:vertical}
+.ewc{font-size:12px;color:var(--ink3);margin:5px 2px 8px}
+.ess .dbtn{min-height:44px;width:100%}
+.emodel{display:none;margin-top:10px}.emodel.show{display:block}
+.emodel p{font-size:14.5px;color:var(--soil);background:#efe6d1;border-radius:10px;padding:10px 12px;line-height:1.55;margin:0 0 8px}
+.ekeys{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.ekeys li{font-size:13.5px;color:var(--ink2);background:var(--card);border:1px solid var(--line);border-radius:9px;padding:7px 10px;line-height:1.4}
+.ekeys li span{display:inline-block;font-size:11px;font-weight:700;color:#fff;background:var(--clay);border-radius:6px;padding:1px 6px;margin-right:6px}
+.tscore{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--moss);border-radius:14px;box-shadow:var(--shadow);padding:14px 16px;margin:12px 4px}
+.tscore h2{font-family:var(--serif);font-size:24px;color:var(--soil);margin:0 0 4px}
+.tscore p{font-size:14px;color:var(--ink2);margin:0 0 6px;line-height:1.5}
+.tmiss{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-direction:column;gap:8px}
+.tmiss li{font-size:13.5px;line-height:1.45;color:var(--ink2);background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:9px 11px}
+.tmiss li .mq{font-family:var(--serif);font-size:14.5px;color:var(--ink);display:block;margin-bottom:3px}
+.tmiss li .ma{color:var(--moss-d);font-weight:700}
+.tmiss li .ms{display:block;font-size:11.5px;color:var(--ink3);margin-top:3px}
+.tdone{margin-top:12px}.tdone .dbtn{min-height:48px;width:100%;margin-top:8px}
+@media(max-width:520px){.tcounts{grid-template-columns:minmax(0,1fr)}.tbar{margin:0 -6px 12px}}
+/* essay drills (2026-12-01) */
+.tmode{display:flex;gap:8px;flex-wrap:wrap;margin:18px 4px 0}.tmode .fbtn{min-height:42px;font-size:14px}
+.dintro .dtot{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--ink2);margin:6px 0 8px}.dtot b{font-family:var(--serif);font-size:18px;color:var(--soil)}.dtot .dof{color:var(--ink3)}
+.dbar{height:10px;border-radius:99px;background:var(--paper2);border:1px solid var(--line);overflow:hidden}.dbar div{height:100%;background:linear-gradient(90deg,var(--sky),var(--moss))}
+.drow{margin-top:10px}.dbtn:disabled{opacity:.45;cursor:default}
+.dretry{margin-top:10px;font-size:13.5px;color:var(--clay-d);font-weight:600;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.dess .lbody>.qh{font-family:var(--serif);font-size:16px;color:var(--ink);line-height:1.4;margin:12px 0 10px;background:#efe6d1;border-left:3px solid var(--wheat);border-radius:8px;padding:9px 11px}
+.dlist{display:flex;flex-direction:column;gap:10px}
+.drill{background:var(--paper);border:1px solid var(--line);border-left:4px solid var(--sky);border-radius:12px;padding:11px 13px}
+.drill.dbuild{border-left-color:var(--clay)}.drill.ddone{border-left-color:var(--moss)}
+.dtop{display:flex;align-items:center;gap:8px;margin-bottom:5px;flex-wrap:wrap}
+.dnum{font-size:10.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink3);font-weight:700}
+.dkind{font-size:10px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:#fff;background:var(--sky-d);border-radius:99px;padding:2px 8px}
+.dbuild .dkind{background:var(--clay-d)}
+.dst{margin-left:auto;font-size:12px;font-weight:700}.dst.ok{color:var(--moss-d)}.dst.bad{color:var(--clay-d)}
+.dkp{font-size:11.5px;color:var(--ink3);margin-top:8px}
+.drill .pra.show{display:block}
+.dfoot{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 4px}.dfoot .dbtn{min-height:44px;flex:1}
+.dess .emodel{margin-bottom:6px}.dess .ekeys{padding:0}
+.ixm{display:flex;align-items:flex-start;gap:9px}.ixbox{flex:none;width:18px;height:18px;margin-top:1px;border:1.5px solid var(--line2);border-radius:5px;background:#fff}
+.ixm.picked{border-color:var(--sky-d);background:#e4ecef}.ixm.picked .ixbox{background:var(--sky-d);border-color:var(--sky-d);box-shadow:inset 0 0 0 3px #fff}
+.ixm.correct .ixbox{background:var(--moss);border-color:var(--moss)}.ixm.wrong .ixbox{background:var(--clay);border-color:var(--clay)}
+.ixm.missed{border-style:dashed;border-color:var(--moss)}
+.ixgap{font-family:var(--serif);font-size:15px;line-height:2.1;color:var(--ink)}
+.gapb{font:inherit;font-family:var(--sans);font-size:13.5px;min-width:64px;min-height:32px;vertical-align:baseline;border:none;border-bottom:2px solid var(--line2);background:#fff;border-radius:6px 6px 0 0;padding:2px 8px;margin:0 2px;cursor:pointer;color:var(--soil);font-weight:600}
+.gapb.act{border-bottom-color:var(--clay);background:#f3e4d8;box-shadow:0 0 0 2px rgba(176,98,59,.25)}
+.gapb.ok{background:#e2e7cf;border-bottom-color:#9fb06a;color:var(--moss-d)}.gapb.bad{background:#f0dcd2;border-bottom-color:#d9a487;color:var(--clay-d)}
+.gapbank{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px;padding:8px;border:1px solid var(--line);border-radius:10px;background:var(--card);min-height:44px}
+.gapc{font:inherit;font-size:13.5px;min-height:38px;background:#fff;border:1px solid var(--line2);border-radius:9px;padding:6px 12px;cursor:pointer;color:var(--ink)}
+.solved .gapb,.solved .gapc{cursor:default}
+
+/* nutrient final additions (2026-12-02) */
+.prog .progtxt b{font-size:15px}
+.bserves{font-size:12.5px;color:var(--ink2);margin:12px 0 4px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.qchip,.bchip{font:inherit;font-weight:700;font-size:12.5px;border-radius:99px;padding:5px 11px;cursor:pointer;min-height:32px}
+.qchip{color:#fff;background:var(--clay);border:1px solid var(--clay)}
+.bchip{color:var(--soil);background:var(--paper);border:1px solid var(--line2);font-weight:600;text-align:left}
+.bplain{font-family:var(--serif);font-size:16px;line-height:1.5;color:var(--ink);margin:10px 0}
+.bplain b,.bmore b,.fmodel b,.fplain b,.fmem b{color:var(--soil)}
+.banal{font-size:14px;line-height:1.5;color:var(--soil);background:#efe6d1;border-left:3px solid var(--wheat);border-radius:8px;padding:9px 11px;margin:10px 0}
+.banal span{display:block;font-size:10.5px;text-transform:uppercase;letter-spacing:.06em;font-weight:700;color:#8a6a1e;margin-bottom:3px}
+.bmore{margin:8px 0;padding-left:18px;font-size:14px;line-height:1.5;color:var(--ink2)}
+.bmore li{margin-bottom:5px}
+.bfig{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:8px;margin:10px 0}
+.bfig svg{display:block;width:100%;max-width:520px;height:auto;margin:0 auto}
+.bflag{font-size:13px;line-height:1.45;color:var(--clay-d);background:#f6e9df;border-left:3px solid var(--clay);border-radius:8px;padding:7px 10px;margin:8px 0}
+.bcite{font-size:12px;color:var(--ink3);margin-top:10px}
+.bdone{color:var(--moss-d);font-weight:700}
+.bck{border-left-color:var(--moss)}
+details.f9>summary .ttl{font-size:15px;line-height:1.3}
+details.f9.crit{border-left:4px solid var(--clay)}
+.critpill{display:inline-block;margin-left:8px;font-family:var(--sans);font-size:10px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:#fff;background:var(--clay-d);border-radius:99px;padding:2px 8px;vertical-align:2px}
+.fsec{font-size:11px;text-transform:uppercase;letter-spacing:.09em;color:var(--clay-d);font-weight:700;margin:18px 0 7px}
+.fplain{font-family:var(--serif);font-size:16px;line-height:1.5;color:var(--ink);margin:0}
+.fneeds{display:flex;flex-wrap:wrap;gap:6px}
+.fhint{font-size:13px;color:var(--ink3);margin:0 0 8px}
+.fdraft{display:block;width:100%;min-height:130px;font:inherit;font-size:16px;line-height:1.45;border:1px solid var(--line2);border-radius:10px;padding:10px 12px;background:#fff;color:var(--ink);resize:vertical}
+.fpts{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-direction:column;gap:7px;counter-reset:fp}
+.fpt{background:var(--paper);border:1px solid var(--line);border-left:4px solid var(--sky);border-radius:11px;padding:8px 10px;counter-increment:fp}
+.fpt.had{border-left-color:var(--moss);background:#eef0e2}
+.fcue{font:inherit;font-family:var(--serif);font-size:15px;color:var(--ink);background:none;border:none;padding:4px 0;text-align:left;cursor:pointer;width:100%;min-height:34px}
+.fcue::before{content:counter(fp) ". ";color:var(--clay-d);font-weight:700}
+.fcue::after{content:" (tap to see)";font-family:var(--sans);font-size:11.5px;color:var(--ink3)}
+.fpt.open .fcue::after{content:""}
+.fans{display:none;font-size:14px;line-height:1.5;color:var(--soil);background:#efe6d1;border-radius:8px;padding:8px 10px;margin:4px 0 6px}
+.fpt.open .fans{display:block}
+.fpt .tick{margin-left:0;justify-content:flex-start;min-height:34px}
+.fscore{font-size:13.5px;font-weight:600;color:var(--moss-d);margin-top:8px}
+.fscore:empty{display:none}
+.fmodel p{font-size:14.5px;line-height:1.55;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:0 0 8px}
+.fmem{margin:0;padding-left:20px;font-family:var(--serif);font-size:15.5px;line-height:1.5;color:var(--soil);background:#efe6d1;border-radius:10px;padding:10px 12px 10px 30px}
+.fmem li{margin-bottom:4px}
+.ftip{font-size:13.5px;line-height:1.5;color:var(--ink2);background:var(--card);border:1px solid var(--line);border-left:3px solid var(--sky-d);border-radius:8px;padding:8px 11px;margin:12px 0 0}
+.tab.soon{opacity:.6;border-style:dashed}
+@media(max-width:520px){details.f9>summary{flex-wrap:wrap}details.f9>summary .ttl{flex-basis:calc(100% - 90px)}}
+</style>
+<noscript><style>.view{display:block !important}.tabs{display:none}.fans{display:block}</style></noscript>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <svg class="crest" viewBox="0 0 52 52" aria-hidden="true">
+      <rect x="2" y="34" width="48" height="14" rx="3" fill="#6b4a31"/>
+      <rect x="2" y="40" width="48" height="8" rx="3" fill="#573f2c"/>
+      <path d="M26 34 C26 26 26 20 26 12" stroke="#4d5a2a" stroke-width="2.4" fill="none"/>
+      <path d="M26 24 C20 22 15 17 14 10 C21 11 25 16 26 24 Z" fill="#6d7b41"/>
+      <path d="M26 18 C31 16 36 12 38 6 C31 7 27 11 26 18 Z" fill="#4a6b78"/>
+      <circle cx="16" cy="40" r="2.4" fill="#f6efe0"/><circle cx="36" cy="42" r="2.4" fill="#c69537"/><circle cx="27" cy="44" r="1.8" fill="#b0623b"/>
+    </svg>
+    <div class="hgroup">
+      <h1>Nutrient Final Field Guide</h1>
+      <div class="sub">SWS 4116 Environmental Nutrient Management · Exam #3 · cumulative</div>
+    </div>
+  </div>
+
+  <div class="examcard">
+    <div class="ek">Exam #3 · cumulative final · 250 points</div>
+    <h2>Opens Sat Dec 5, 12:00 AM ET · closes Tue Dec 8, 11:59 PM ET</h2>
+    <span class="when" id="examwhen">Opens Sat Dec 5</span>
+    <ul>
+      <li><b>One Honorlock session, 2 hours.</b> Start by <b>Tue Dec 8, 9:59 PM ET</b> at the latest so the full 2 hours fit before the close.</li>
+      <li><b>Short answers carry most of the points</b> (memo 11/11). He wants <b>integration</b>: how things connect, not every detail of a cycle. Only the <b>biophysical</b> side: no policy, law or which agency does what.</li>
+      <li>The 9 practice questions will not be copied onto the exam, but they show the topics and how to answer (review 12/1). Liming and the Ca-Mg-K interaction: <b>"very critical"</b>.</li>
+      <li>How he grades (0.4): when he asks how something works, give the <b>how</b>, not just the name. If he asks for 3, give 3.</li>
+    </ul>
+  </div>
+
+  <div class="prog">
+    <div class="progbar"><div class="progfill" id="pf"></div></div>
+    <div class="progtxt"><b id="pbd">0</b> of <span id="pbt">0</span> basics checked · <b id="pfd">0</b> of <span id="pft">9</span> practice questions tried</div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab on" data-v="basics">Start here</button>
+    <button class="tab" data-v="final">Final 9</button>
+    <button class="tab soon" data-v="quiz">Quiz</button>
+    <button class="tab soon" data-v="test">Test</button>
+    <button class="tab soon" data-v="listen">Listen along</button>
+    <button class="tab soon" data-v="big">Big picture</button>
+  </div>
+
+  <div class="view on" id="v-basics">
+    <div class="oneliner" style="margin:22px 4px 10px">Only the basics this exam actually rests on, in the order the answers need them. Each card says which practice question it serves. Read the plain sentence and the picture, then do the one-tap check. Ten minutes a card is plenty.</div>
+    <div id="basics"><div class="placeholder">If this line stays, scripts are off.</div></div>
+  </div>
+
+  <div class="view" id="v-final">
+    <div class="oneliner" style="margin:22px 4px 10px">The instructor's 9 practice questions, the closest preview of the short answers. Q5 first because he called it very critical. For each: read the plain version, try your own answer, check it point by point, then read the model and learn the 3-line memory version.</div>
+    <div id="final9"></div>
+  </div>
+
+  <div class="view" id="v-quiz"><div class="placeholder">Coming next: your Exam 1 and Exam 2 questions plus the quiz banks, sorted by topic.</div></div>
+  <div class="view" id="v-test"><div class="placeholder">Coming next: short-answer drills and a timed practice exam.</div></div>
+  <div class="view" id="v-listen"><div class="placeholder">Coming: prompts to work through while you replay each lecture, modules 1 to 15.</div></div>
+  <div class="view" id="v-big"><div class="placeholder">Coming: one calm map of how the whole course connects.</div></div>
+
+  <div class="foot">Nutrient Final Field Guide · built from your SWS 4116 lecture transcripts, the 12/1 final review, and your Exam 1 and 2 questions · your ticks and drafts stay on this device</div>
+</div>
+<script>
+/* Basics ("Start here"), lean per Mariel 14263: only the concepts the 9 practice questions and the Exam 1/2 question types rest on.
+   qs = the practice questions (Final 9 numbers) each card serves. Text uses **bold**; the app escapes everything else.
+   ck = a check-yourself item in the IXT format (ix-engine.js). */
+var BASICS=[
+{id:"b-ion",t:"Ions: cations (+) and anions (-)",qs:[5,6,7,9],cite:"1.1, 1.2, 2.1",
+ plain:"Roots take up nutrients almost only as **ions**: atoms or small groups of atoms that carry an electric charge, dissolved in the soil water. A **cation** has a plus charge (K+, Ca2+, Mg2+, ammonium NH4+, Fe3+). An **anion** has a minus charge (nitrate NO3-, phosphate, sulfate SO4 2-, chloride Cl-).",
+ analogy:"The element is the person; the ion is that person wearing a team jersey marked + or -. The root only lets in people wearing jerseys. Memory hook: the t in ca**t**ion looks like a plus sign.",
+ more:["Clay and organic matter are mostly **negatively** charged, so they hold **cations** and push most **anions** away. That is why nitrate (an anion) washes out so easily, while K+ and Ca2+ (cations) are held (1.2).",
+  "The **size of the charge** matters: 3+ holds tighter than 2+, which holds tighter than 1+. Order on the soil: Al3+ > Ca2+ > Mg2+ > K+ and NH4+ > Na+ (1.2). This one line explains most of Q5.",
+  "Phosphate is the odd anion out: it sticks hard to iron and aluminum oxides (see Sorption below)."],
+ ck:{t:"sort",q:"Cation or anion? Sort them.",cols:["Cation (+)","Anion (-)"],items:[["K+",0],["Ca2+",0],["Mg2+",0],["Ammonium NH4+",0],["Nitrate NO3-",1],["Phosphate",1],["Sulfate SO4 2-",1]]}},
+
+{id:"b-ph",t:"pH: the master switch",qs:[5,7],cite:"9.1, 1.2, 8.2",
+ plain:"pH measures how much acid, meaning hydrogen ions (**H+**), is in the soil water. Low pH = more H+ = more acidic. 7 is neutral; above 7 is alkaline.",
+ analogy:"It is a log scale, like the earthquake scale: each step of 1 is **10 times**. pH 5 has 10 times more H+ than pH 6, and 100 times more than pH 7 (9.1).",
+ more:["Where rain is greater than evaporation, as in most of Florida, base cations wash out and soils turn acidic (9.1).",
+  "**Low pH:** iron (Fe), manganese (Mn), copper (Cu), zinc (Zn) become more available, and toxic aluminum (Al3+) dissolves. Calcium (Ca), magnesium (Mg), potassium (K) and molybdenum (Mo) go down (9.1, 8.2).",
+  "**High pH:** the reverse: Fe and the other metal micronutrients go down; P and boron (B) also drop (4.2, 8.4).",
+  "Sweet spot for most crops: about **6 to 6.5** (1.2, 9.3)."],
+ flag:"In 9.2 the transcript says manganese becomes toxic \"at the highest pH\". His graph and the rest of the lecture say Mn toxicity is a LOW-pH problem. Go with low pH [check].",
+ fig:"ph",
+ ck:{t:"tf",q:"Quick round on pH.",items:[["pH 5 is twice as acidic as pH 6.",0,"Ten times: each pH unit is a factor of 10."],["Raising the pH makes iron more available.",0,"It does the opposite: Fe precipitates at high pH (8.2)."],["Most crops do best near pH 6 to 6.5.",1,"Yes, the common liming target is 6.5 (9.3)."]]}},
+
+{id:"b-cec",t:"CEC: the parking lot for cations",qs:[1,5,6],cite:"1.2, 6.2, 0.5",
+ plain:"**CEC (cation exchange capacity)** is how many cations a soil can hold on its surfaces. Clay and organic matter carry negative charges, and each charge is a parking spot for a cation (1.2).",
+ analogy:"The soil is a parking lot. Cations (K+, Ca2+, Mg2+, NH4+) park on the spots. A parked ion is safe from being washed away, and it can pull back out into the soil water when the roots need it; that swapping is the \"exchange\". The professor calls CEC the **pantry** (0.5).",
+ more:["More clay or more organic matter = more spots = higher CEC. Florida sands have very low CEC, so nutrients leach easily (1.1, 1.2).",
+  "All cations **compete** for the same spots. Bigger charge wins: Ca2+ usually beats Mg2+ and K+ (1.2, 6.2). That competition is the antagonism in Q1 and the core of Q5."],
+ fig:"cec",
+ ck:{t:"choice",q:"Which soil holds K+ best against leaching?",opts:[["A clay loam rich in organic matter",true,"Yes: many negative spots, so K+ stays parked."],["A Florida sand low in organic matter",false,"Few spots, so K+ stays in the water and washes down."],["All soils hold K+ the same",false,"No: CEC depends on clay and organic matter."]]}},
+
+{id:"b-var",t:"Some parking spots open when pH rises",qs:[5],cite:"1.2, 6.2, review 12/1",
+ plain:"Part of the CEC is **permanent**, built into clay crystals. Another part **changes with pH**: on organic matter, clay edges, and iron and aluminum oxides. When pH rises, H+ comes off these surfaces and leaves a negative charge, so a **new parking spot opens**. When pH falls, H+ sits back on and spots close; some surfaces even turn positive and hold anions instead (AEC, anion exchange capacity) (1.2).",
+ analogy:"A parking garage that opens extra floors in good weather (higher pH) and closes them in acid rain (lower pH).",
+ more:["This is why **liming raises CEC** (6.2; the review answer to Q5)."],
+ ck:{t:"tf",q:"True or false?",items:[["Raising soil pH can increase CEC.",1,"Yes, on organic matter, clay edges and oxides (1.2)."],["All of a soil's CEC changes with pH.",0,"The permanent part, from the clay crystal itself, does not (1.2)."],["At low pH some soil surfaces turn positive and hold anions.",1,"Yes, that is AEC (1.2)."]]}},
+
+{id:"b-bs",t:"Base saturation",qs:[5],cite:"9.1, 9.3, 6.2",
+ plain:"**Base saturation** is the share of the parking spots held by the **base cations** (Ca2+, Mg2+, K+, Na+) instead of the **acid cations** (H+ and Al3+).",
+ analogy:"Of the 100 spots, how many hold the cars you want (Ca, Mg, K), and how many are blocked by troublemakers (H+, Al3+)?",
+ more:["Higher pH goes with higher base saturation. Liming swaps Al3+ off the spots for Ca2+, so base saturation rises (9.3)."],
+ flag:"In 6.2 the lecturer says \"an inverse relationship between soil pH and base saturation\". The mechanism he gives right after, and 9.3, show they rise together. Treat it as a slip [check].",
+ ck:{t:"choice",q:"Lime replaces Al3+ on the CEC with Ca2+. Base saturation...",opts:[["Goes up",true,"Yes: more spots hold base cations (9.3)."],["Goes down",false,"Al3+ is an acid cation; replacing it with Ca2+ raises the base share."],["Stays the same",false,"The mix on the spots changed, so the share changed."]]}},
+
+{id:"b-lime",t:"Acidity on two shelves, and what lime does",qs:[5],cite:"9.1, 9.3, 7.2",
+ plain:"**Active acidity** is H+ (and Al3+) in the soil water; a pH meter reads it. **Reserve (potential) acidity** is H+ and Al3+ parked on the CEC; it refills the water as you neutralize it (9.1).",
+ analogy:"Active acidity is the water in the sink; reserve acidity is the full tank behind the wall. Pour a cup of base in the sink and the tank refills it. That is **buffering**: a clay loam (CEC 25) needs far more lime than a sand (CEC 5) to move pH (9.3).",
+ more:["**Lime works through its carbonate:** CaCO3 + 2 H+ gives Ca2+ + CO2 + water. The carbonate uses up H+, so pH rises; as pH rises, Al3+ drops out as solid aluminum hydroxide (9.3).",
+  "**Calcitic lime** = calcium carbonate (adds Ca). **Dolomitic lime (dolomite)** = calcium magnesium carbonate (adds Ca and Mg) (7.2, 9.3).",
+  "**Gypsum** (calcium sulfate) adds Ca but does **not** raise pH: no carbonate (9.3)."],
+ ck:{t:"multi",q:"Which of these raise soil pH?",opts:[["Calcitic limestone",true,"Carbonate neutralizes H+."],["Dolomitic limestone",true,"Carbonate neutralizes H+, and it adds Mg too."],["Gypsum (calcium sulfate)",false,"Sulfate is not a base. Ca only, no pH change (9.3)."],["Ammonium sulfate",false,"It acidifies: nitrification of the ammonium releases H+ (9.2)."]]}},
+
+{id:"b-move",t:"How nutrients reach roots: mobile vs immobile",qs:[4,6],cite:"1.1, 6.2, 10.2",
+ plain:"Three routes (1.1): **mass flow** = nutrients ride along in the water the plant drinks; **diffusion** = nutrients creep slowly from where there is more toward the root, which has used them up; **root interception** = the root grows into them (a small share).",
+ analogy:"Mass flow is a river carrying boats to the root. Diffusion is people shuffling through a crowded room toward the empty corner: slow, and only over short distances.",
+ more:["**N (nitrate) is mobile**: mass flow, and it leaches easily. **P is immobile**: diffusion only, very slow. **K is in between** (1.1). Diffusion moves nutrients under 1 cm a day (6.2).",
+  "On Florida's low-CEC sands, everything is more mobile than elsewhere (1.1).",
+  "Mobility **in the soil** is not mobility **in the plant**: P is mobile in the plant but not in the soil (1.1). In-plant mobility decides where deficiency shows: mobile N, K, Mg on old leaves; immobile Ca, Fe, Zn on new leaves (2.2, 6.1, 7.1, 8.1).",
+  "Rule for management (10.2): mobile nutrients get **split** applications; immobile P goes **at planting, close to the roots**."],
+ flag:"In 11.3 the transcript has N deficiency on \"younger leaves\". N is mobile in the plant, and 2.2 (and Exam 1 Q1) put N deficiency on the OLDER, lower leaves. Go with older leaves [check].",
+ fig:"move",
+ ck:{t:"sort",q:"Mostly mass flow, or mostly diffusion?",cols:["Mass flow (rides the water)","Diffusion (slow creep)"],items:[["Nitrate",0],["Calcium",0],["Magnesium",0],["Phosphate",1],["Potassium",1],["Iron and zinc",1]]}},
+
+{id:"b-sorb",t:"Sorption and precipitation: how nutrients get stuck",qs:[4,6,7],cite:"4.2, 5.2, 8.2",
+ plain:"**Sorption (adsorption):** an ion sticks onto a surface, such as clay or an iron or aluminum oxide. **Precipitation:** the ion reacts with another ion and becomes a new solid. Both pull nutrients out of the soil water (4.2).",
+ analogy:"Sorption is a magnet stuck on the fridge; you can still pull it off. Precipitation is the magnet melted into the door.",
+ more:["**P:** at low pH it precipitates with Fe and Al; at high pH with Ca; most available around pH 6 to 7 (4.2). Phosphate also sorbs strongly to Fe and Al oxides (4.2).",
+  "**Banding P** puts it in a concentrated strip, so less of it touches soil and less gets fixed (5.2).",
+  "**Iron** precipitates as oxides, more so at high pH (8.2).",
+  "When soil goes **waterlogged**, iron oxides are reduced and hold less phosphate, so P is released (4.2; see Oxidation and reduction)."],
+ ck:{t:"choice",q:"At pH 5, most inorganic P is likely to be... (Exam 1 Q10)",opts:[["Iron (and aluminum) phosphates",true,"Yes: at low pH, P precipitates with Fe and Al (4.2)."],["Calcium phosphates",false,"Those form at high pH."],["Phosphate ions in solution",false,"Solution P is always a tiny share."]]}},
+
+{id:"b-redox",t:"Oxidation and reduction (wet vs well-drained soil)",qs:[4,7],cite:"2.5, 2.6, 4.2, 8.2",
+ plain:"**Oxidation** = a chemical loses electrons; it happens where oxygen is plentiful (well-drained soil). **Reduction** = it gains electrons; it happens when oxygen runs out (waterlogged soil).",
+ analogy:"Well-drained soil is a room with the windows open. Flooded soil is a sealed room: the microbes run out of oxygen and start \"breathing\" other things, such as nitrate or iron.",
+ more:["**Nitrification is an oxidation:** ammonium becomes nitrate; it needs oxygen and releases H+ (2.5).",
+  "**Denitrification is a reduction:** with no oxygen, microbes use nitrate instead and turn it into N gases that escape (2.6).",
+  "**Iron:** Fe3+ when oxidized (locked in solid oxides, poorly available); Fe2+ when reduced (more soluble) (8.2).",
+  "**P:** reduced iron oxides hold less phosphate, so waterlogging releases P (4.2)."],
+ ck:{t:"tf",q:"True or false?",items:[["Nitrification needs oxygen.",1,"Yes, it is an oxidation (2.5)."],["Denitrification is fastest in well-aerated soil.",0,"It needs low oxygen: wet soils or wet pockets (2.6)."],["In waterlogged soil, iron oxides can release phosphate.",1,"Yes, reduced iron holds less P (4.2)."]]}},
+
+{id:"b-chelate",t:"Chelates: the claw",qs:[7],cite:"8.2, 8.3",
+ plain:"A **chelate** is an organic molecule that grabs a metal ion (Fe, Zn, Cu, Mn) and keeps it dissolved, so it cannot stick to surfaces or turn into a solid (8.2).",
+ analogy:"The word comes from the Greek for claw (8.2). Picture a claw machine: it picks up an iron ion in the soil, carries it to the root by diffusion, lets go, and goes back for more: the \"chelate pump\".",
+ more:["Roots and microbes make natural chelates (organic acids such as citric acid). Fertilizers use synthetic ones (EDTA, DTPA, EDDHA), which work better; they differ in how stable they stay as pH rises (8.2, 8.3)."],
+ ck:{t:"choice",q:"Why is iron sold as Fe-EDTA?",opts:[["The chelate keeps Fe dissolved and away from sorption and precipitation",true,"Yes (8.3)."],["EDTA adds nitrogen",false,"Its job is to hold the metal, not to feed N."],["EDTA lowers soil pH",false,"It does not change pH; it holds the Fe."]]}},
+
+{id:"b-cn",t:"Organic vs inorganic, and mineralization vs immobilization",qs:[2,9],cite:"2.1, 2.4, 6.1",
+ plain:"**Organic** forms are nutrients built into living or once-living matter: proteins in residue, manure, microbes, soil organic matter. **Inorganic** forms are simple ions: ammonium, nitrate, phosphate. Plants take up mostly the inorganic ions (2.1). **Mineralization:** microbes break down organic matter and release ammonium. **Immobilization:** the reverse; microbes take ammonium and nitrate from the soil water into their own bodies (2.4).",
+ analogy:"Microbes eat on a fixed diet of about **8 parts carbon to 1 part nitrogen** (2.4). Hand them a carbon-heavy plate and they grab N from the crop's plate to balance it (immobilization). Hand them an N-rich plate and they leave the extra N on the table (mineralization).",
+ more:["**C:N below about 20:1** (clearly below 15:1): net mineralization. **Above about 25:1** (clearly above 35:1): net immobilization. In between: a gray zone (2.4).",
+  "Immobilization is **not a loss**: the N comes back later as microbes die, but the crop may go short right after planting (2.4).",
+  "K is never part of organic compounds; it simply washes out of residue. Do not say K is \"mineralized\" (6.1)."],
+ fig:"cn",
+ ck:{t:"choice",q:"You work in a residue with C:N 60:1 right before planting corn. In the first weeks the corn...",opts:[["Gets less N: the microbes immobilize soil N",true,"Yes: too much carbon for the N it carries (2.4)."],["Gets extra N from fast mineralization",false,"That happens with C:N below about 20:1."],["Is not affected",false,"Above 35:1, immobilization is the expected outcome (2.4)."]]}},
+
+{id:"b-loss",t:"How nutrients leave a field",qs:[3,4,8,9],cite:"2.5, 2.6, 12.1, 14.2",
+ plain:"**Leaching:** dissolved nutrients wash below the roots with water (nitrate; K+ on sands). **Runoff:** water flowing over the surface carries dissolved nutrients. **Erosion:** the soil itself moves, carrying the P stuck to it. **Volatilization:** ammonia gas escapes from urea or manure left on the surface, worst on warm, alkaline soil. **Denitrification:** nitrate turns into gas in wet soil. **Harvest:** nutrients leave in the crop.",
+ analogy:"A leaky bucket with holes at the bottom (leaching), over the rim (runoff), in the walls (erosion) and in the lid (gases).",
+ more:["Typical patterns: N is lost mostly by leaching and gases; P mostly with eroded soil and runoff (12.1, 12.2, 14.2).",
+  "Most of the course's management answers (tillage, irrigation, BMPs, manure) are about plugging one of these holes."],
+ ck:{t:"match",q:"Match each loss to its typical case.",pairs:[["Leaching","Nitrate washed below the roots after heavy rain"],["Erosion","P carried on soil particles"],["Volatilization","Ammonia gas from urea on warm, alkaline soil"],["Denitrification","Nitrate turned to gas in waterlogged soil"]]}},
+
+{id:"b-4r",t:"The 4Rs",qs:[6,8],cite:"10.2, 10.4",
+ plain:"**Right source** (which fertilizer), **right rate** (how much), **right time** (when), **right place** (where). The goal: the nutrient is there when the crop needs it, without overshooting (10.2). Water management is sometimes called the fifth R (10.4).",
+ analogy:"Feeding a toddler: the right food, the right amount, at mealtime, in the mouth and not on the floor.",
+ more:["Examples: splitting N or K (time), banding P near the seed (place), choosing a low-salt fertilizer near the seed (source and place), using a soil test to set the amount (rate) (10.2)."],
+ ck:{t:"match",q:"Which R is it?",pairs:[["Banding P next to the seed","Right place"],["Splitting K into two applications","Right time"],["A fertilizer with a lower salt index","Right source"],["Amount set by a soil test","Right rate"]]}},
+
+{id:"b-bmp",t:"BMPs (best management practices)",qs:[8],cite:"13.1, 13.3, review 12/1",
+ plain:"A **BMP** is a practice that balances crop production with protecting water (and air), and that growers can afford and carry out (13.1). For this course there are three kinds: **nutrient management**, **irrigation management** and **water-resource protection**. You do not need which agency does what (memo 11/11).",
+ analogy:"Three lines of defense: feed the crop efficiently; keep the water, and what is dissolved in it, in the root zone; and if nutrients still escape, catch them before they reach the river.",
+ ck:{t:"sort",q:"Sort each BMP into its kind.",cols:["Nutrient management","Irrigation management","Water-resource protection"],items:[["Soil and tissue testing",0],["Splitting fertilizer",0],["Soil moisture sensors",1],["Switching sprinklers to drip",1],["Buffer strip along a creek",2],["Constructed wetland",2],["Fencing cattle out of streams",2]]}}
+];
+
+/* small figures, keyed by card.fig. Colors follow base.css. */
+var BFIG={
+ph:'<svg viewBox="0 0 360 120" role="img" aria-label="pH scale from 4 to 9"><defs><linearGradient id="phg" x1="0" x2="1"><stop offset="0" stop-color="#b0623b"/><stop offset=".55" stop-color="#c69537"/><stop offset=".62" stop-color="#6d7b41"/><stop offset="1" stop-color="#4a6b78"/></linearGradient></defs><rect x="20" y="40" width="320" height="16" rx="8" fill="url(#phg)"/><g font-size="11" fill="#2c2417" text-anchor="middle"><text x="20" y="72">4</text><text x="84" y="72">5</text><text x="148" y="72">6</text><text x="212" y="72">7</text><text x="276" y="72">8</text><text x="340" y="72">9</text></g><rect x="148" y="34" width="32" height="28" rx="6" fill="none" stroke="#2c2417" stroke-width="1.5"/><text x="164" y="28" font-size="10.5" text-anchor="middle" fill="#4d5a2a" font-weight="700">sweet spot 6 to 6.5</text><text x="20" y="92" font-size="10.5" fill="#8c4a2b">more H+, Al3+, Fe, Mn, Zn, Cu</text><text x="340" y="92" font-size="10.5" fill="#4a6b78" text-anchor="end">less Fe, P; more Ca, Mg, Mo</text><text x="180" y="112" font-size="10.5" fill="#6c5d45" text-anchor="middle">each step = 10 times the H+</text></svg>',
+cec:'<svg viewBox="0 0 360 150" role="img" aria-label="Clay surface with negative charges holding cations"><rect x="20" y="96" width="320" height="30" rx="8" fill="#6b4a31"/><text x="180" y="116" font-size="11" fill="#f6efe0" text-anchor="middle">clay or organic matter</text><g fill="#573f2c" font-size="15" font-weight="700" text-anchor="middle"><text x="50" y="95">-</text><text x="95" y="95">-</text><text x="140" y="95">-</text><text x="185" y="95">-</text><text x="230" y="95">-</text><text x="275" y="95">-</text><text x="320" y="95">-</text></g><g font-size="10" font-weight="700" text-anchor="middle"><circle cx="50" cy="70" r="17" fill="#6d7b41"/><text x="50" y="74" fill="#fff">Ca2+</text><circle cx="95" cy="70" r="17" fill="#4a6b78"/><text x="95" y="74" fill="#fff">Mg2+</text><circle cx="140" cy="70" r="17" fill="#c69537"/><text x="140" y="74" fill="#fff">K+</text><circle cx="185" cy="70" r="17" fill="#b0623b"/><text x="185" y="74" fill="#fff">Al3+</text><circle cx="230" cy="70" r="17" fill="#6d7b41"/><text x="230" y="74" fill="#fff">Ca2+</text><circle cx="275" cy="70" r="17" fill="#93856a"/><text x="275" y="74" fill="#fff">H+</text><circle cx="320" cy="70" r="17" fill="#c69537"/><text x="320" y="74" fill="#fff">K+</text></g><text x="20" y="26" font-size="11" fill="#2c2417">soil water: nitrate (NO3-) is not held and drifts down</text><path d="M300 34 v24" stroke="#4a6b78" stroke-width="2" marker-end="url(#ar)"/><defs><marker id="ar" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#4a6b78"/></marker></defs><text x="180" y="144" font-size="10.5" fill="#6c5d45" text-anchor="middle">each minus = one parking spot; bigger charge parks tighter</text></svg>',
+move:'<svg viewBox="0 0 360 150" role="img" aria-label="Root taking up nitrate by mass flow and phosphate by diffusion"><rect x="0" y="0" width="360" height="150" rx="10" fill="#efe6d1"/><path d="M180 0 C178 40 182 80 176 150" stroke="#6b4a31" stroke-width="10" fill="none" stroke-linecap="round"/><g stroke="#4a6b78" stroke-width="2" fill="none"><path d="M40 40 C90 45 130 55 170 60"/><path d="M40 80 C90 82 130 84 170 86"/></g><text x="30" y="30" font-size="11" fill="#4a6b78" font-weight="700">mass flow: nitrate rides the water</text><g fill="#b0623b"><circle cx="205" cy="96" r="4"/><circle cx="214" cy="104" r="4"/><circle cx="240" cy="98" r="4"/><circle cx="262" cy="110" r="4"/><circle cx="290" cy="100" r="4"/><circle cx="300" cy="118" r="4"/><circle cx="320" cy="104" r="4"/><circle cx="276" cy="124" r="4"/></g><path d="M260 132 C230 134 210 128 190 120" stroke="#b0623b" stroke-width="2" fill="none" stroke-dasharray="4 3"/><text x="196" y="146" font-size="11" fill="#8c4a2b" font-weight="700">diffusion: P creeps under 1 cm a day</text></svg>',
+cn:'<svg viewBox="0 0 360 110" role="img" aria-label="C to N ratio scale: below 20 mineralization, above 25 immobilization"><rect x="20" y="40" width="120" height="16" rx="8" fill="#6d7b41"/><rect x="140" y="40" width="40" height="16" fill="#c69537"/><rect x="180" y="40" width="160" height="16" rx="8" fill="#b0623b"/><g font-size="11" fill="#2c2417" text-anchor="middle"><text x="20" y="72">0</text><text x="140" y="72">20</text><text x="180" y="72">25</text><text x="340" y="72">60+</text></g><text x="80" y="32" font-size="11" fill="#4d5a2a" text-anchor="middle" font-weight="700">N released</text><text x="160" y="32" font-size="10" fill="#8a6a1e" text-anchor="middle">gray</text><text x="260" y="32" font-size="11" fill="#8c4a2b" text-anchor="middle" font-weight="700">soil N tied up</text><text x="180" y="96" font-size="10.5" fill="#6c5d45" text-anchor="middle">residue C:N (microbes themselves are about 8:1)</text></svg>'
+};
+
+/* Final 9: the instructor's practice questions (memo 11/11, verbatim), reviewed in the 12/1 chat.
+   Order: Q5 first (called "very critical" in the review), then the review's order (1, 2, 3, 4, 6, 7, 8, 9).
+   needs = Basics card ids. model = paragraphs of the full-points short answer. mem = 3-line memory version.
+   pts = the points a full answer must hit (cue = what to ask yourself, a = what the point says). **bold** allowed. */
+var FINAL9=[
+{n:5,crit:true,
+ q:"Describe how liming with dolomitic limestone will affect Ca, Mg and K cycling. Discuss both changes to CEC in itself and the interactions among the three nutrients on CEC sites.",
+ plain:"You spread dolomite on an acid soil. Explain two things: (1) what happens to the number of parking spots for cations (CEC), and (2) who wins those spots among calcium (Ca), magnesium (Mg) and potassium (K).",
+ needs:["b-lime","b-ph","b-var","b-cec","b-bs","b-ion"],
+ model:["**Dolomitic limestone is calcium magnesium carbonate.** Its carbonate neutralizes acidity by reacting with H+, so **soil pH rises** (9.3, review).",
+  "**CEC itself increases.** On pH-dependent surfaces (organic matter, clay edges, iron and aluminum oxides), H+ comes off as pH rises and leaves negative charges, so there are **more exchange sites for cations** (1.2, 6.2, review). Liming also **removes the acid cations that compete for those sites**: H+ is neutralized and Al3+ drops out as solid aluminum hydroxide, so Ca2+ takes the place of Al3+ and **base saturation rises** (9.3, 6.2).",
+  "**Ca and Mg benefit twice:** dolomite supplies both directly, and the extra sites hold them, so their **availability rises and leaching falls** (7.1, 7.2, review).",
+  "**K is more complicated.** It gains from the extra CEC and from less H+ and Al3+ competition. But the Ca2+ and Mg2+ just added are now abundant in solution and **divalent (2+), so they out-compete monovalent K+ (1+)** for exchange sites; Ca is held most strongly (1.2, 6.2, review). K+ pushed off the sites stays in solution and can **leach**, especially on low-CEC sandy soils (6.2). The **net effect of liming on K uptake is usually still positive, but it plateaus** and is smaller than for Ca and Mg (6.2, review)."],
+ mem:["Carbonate eats H+, pH goes up, so more parking spots open (CEC up) and H+ and Al3+ leave the spots.",
+  "Ca and Mg win twice: added directly, and more spots to hold them.",
+  "K gains spots but loses the fight to 2+ Ca and Mg; net usually still positive, with a plateau."],
+ pts:[{c:"What is dolomite, and what does it do to pH?",a:"Calcium magnesium carbonate; the carbonate neutralizes H+, so pH rises."},
+  {c:"What happens to CEC itself?",a:"It rises: pH-dependent charge on organic matter, clay edges and oxides adds negative sites."},
+  {c:"What happens to the acid cations on the sites?",a:"H+ is neutralized and Al3+ precipitates, so they stop competing; base saturation rises."},
+  {c:"Ca and Mg?",a:"Double benefit: added directly plus held on more sites, so more available and less leaching."},
+  {c:"K?",a:"More sites and less H+/Al3+ help, but abundant divalent Ca2+ and Mg2+ out-compete K+ (Ca strongest); displaced K+ can leach. Net usually positive, with a plateau."}],
+ cites:"9.3, 6.2, 7.1, 7.2, 1.2; review 12/1",
+ tip:"The instructor said this is \"similar to a question I asked in the second exam\" and \"still very critical\" (review 12/1). Bonus line if time allows: at low pH, Al3+ also stunts roots, and Ca is taken up at the root tip, so liming helps Ca uptake through healthier roots (7.1, 9.2)."},
+
+{n:1,
+ q:"Describe the difference between a synergistic, an antagonistic, and an additive interaction between two nutrients.",
+ plain:"Add nutrient A alone, nutrient B alone, then both together. Compare the together result with the two single results added up. Is it equal, more, or less?",
+ needs:["b-cec","b-ion"],
+ model:["Interactions compare the yield response to two nutrients applied **together** with the **sum** of their responses applied **separately** (10.3). Start with additive, then build the other two from it (review).",
+  "**Additive:** the combined effect equals the sum of the single effects. Example: N alone raises yield 10%, P alone 10%, both together 20% (review). In the lecture's wheat trial, P alone gave +25 bu/ac, K alone +12, both +39, close to 25 + 12 = 37, so it counts as additive (10.3).",
+  "**Synergistic:** the whole is **greater than the sum** of the parts, for example 10% + 10% but 50% together (review). It is typical when both nutrients are deficient, so relieving only one limitation does little (10.3). Corn example: N alone +11 bu/ac, P alone +17, both together +80 (10.3).",
+  "**Antagonistic:** the combined effect is **less than the sum**; the clearest case is when adding both, or too much of one, **lowers** yield, for example through toxicity or one nutrient blocking the uptake of another (10.3, 1.1, review). Examples: heavy P cuts mycorrhizae and induces **zinc deficiency**; high **Ca lowers Mn, Fe and Zn** uptake; Ca, Mg and K **compete for CEC sites** (8.2, 10.3)."],
+ mem:["10% + 10% gives 20%: additive.",
+  "More than 20% (say 50%): synergistic, the whole beats the sum (both nutrients were short).",
+  "Less than 20%, clearest when yield drops: antagonistic (P blocks Zn, Ca blocks micros)."],
+ pts:[{c:"What is being compared?",a:"The response to both together vs the sum of the single responses."},
+  {c:"Additive?",a:"Together = sum of the parts (with an example)."},
+  {c:"Synergistic?",a:"Together > sum, typical when both are deficient (with an example)."},
+  {c:"Antagonistic?",a:"Together < sum, clearest as a yield decrease from toxicity or blocked uptake (example: P-induced Zn deficiency, or Ca vs micronutrients)."}],
+ cites:"10.3, 8.2, 1.1; review 12/1",
+ tip:"Small disagreement to know about: in the review he calls a combined gain smaller than either single gain antagonistic; in 10.3 he says a gain that is only less than the sum is \"debated\", and that everyone agrees on antagonism when yield actually drops. Lead with the yield-drop case and you are safe."},
+
+{n:2,
+ q:"Describe how the C:N ratios of residues and microbes interact and determine the short-term fate of N in residues (mineralization or immobilization).",
+ plain:"Microbes eat residue. Their bodies need carbon and nitrogen in a fixed balance. Explain why a carbon-heavy residue makes them take N out of the soil (immobilization), and an N-rich residue makes them release N (mineralization).",
+ needs:["b-cn","b-ion"],
+ model:["The microbes that decompose residue keep their own body **C:N roughly constant, about 8:1** (2.4). They also respire part of the carbon they eat as CO2, so the break-even C:N for their food is higher, **about 20 to 25:1** (2.4).",
+  "**High C:N residue (above about 25:1, clearly above 35:1):** there is too much carbon for the N it carries, so the microbes are **N-limited**. They take ammonium and nitrate from the soil solution and keep it in their biomass: **net immobilization**. Plant-available N drops right after the residue goes in (2.4, review).",
+  "**Low C:N residue (below about 20:1, clearly below 15:1):** the residue has more N than the microbes need; **carbon is limiting**, so they release the excess N to the soil as ammonium: **net mineralization** (2.4, review). Low C:N examples from lecture: blood meal, feather meal, poultry manure; many composts sit higher (2.4).",
+  "**Between about 20 and 25:1** the outcome varies, because how easily the carbon breaks down also matters (2.4). Immobilization is **temporary and not a loss**: as carbon is respired and microbes die, N returns. But it can starve a crop planted right after the residue, a mismatch between N release and crop demand (2.4)."],
+ mem:["Microbes need about 8:1 and burn off some carbon, so food at about 20 to 25:1 is break-even.",
+  "Too much carbon (above 25:1): they pull N from the soil, so immobilization.",
+  "Too much N (below 20:1): they release the extra, so mineralization. Immobilization is temporary, not a loss."],
+ pts:[{c:"What C:N do microbes need, and why is the threshold higher?",a:"About 8:1 in their bodies; they respire part of the carbon, so the residue threshold is about 20 to 25:1."},
+  {c:"High C:N residue?",a:"Excess carbon, N-limited microbes take soil ammonium and nitrate into biomass: net immobilization."},
+  {c:"Low C:N residue?",a:"Excess N, carbon-limited microbes release the extra N as ammonium: net mineralization."},
+  {c:"Thresholds and timing?",a:"Below about 20:1 mineralize, above about 25:1 immobilize, gray zone between; immobilization is temporary but can short a young crop."}],
+ cites:"2.4; review 12/1",
+ tip:"In the review a student said 25:1 and the instructor added \"even more so, 20 to 1 or less\" for mineralization. Giving both numbers with the gray zone (2.4) covers it."},
+
+{n:3,
+ q:"Describe the difference between conventional and conservation tillage, and two forms of conservation tillage. What is conservation tillage most effective at improving in terms of properties/processes related to soil health and conservation?",
+ plain:"Conventional tillage turns over the whole field. Conservation tillage leaves crop residue covering the ground. Name two kinds and say what they protect most: the soil itself, from erosion.",
+ needs:["b-loss"],
+ model:["**Conventional tillage** works the whole soil surface, for example with a moldboard plow (which turns the soil over), a disk or a chisel plow, and buries most of the residue. It loosens the soil, breaks clods, mixes in fertilizer and residue and controls weeds, but leaves the surface bare (14.2).",
+  "**Conservation tillage** is any system that leaves **at least 30% of the soil surface covered by residue** (14.2, review). Two forms: **no-till**, where the seed goes into a narrow slot and almost nothing else is disturbed (direct seeding); and **strip-till**, where only a narrow strip a few inches wide is tilled for the seed row and most of the surface, maybe 80 to 85%, stays covered (14.2, review).",
+  "Conservation tillage is **most effective at reducing soil erosion, by both water and wind**: residue shields the surface, and soil loss drops steeply once cover reaches about 30 to 40% (14.2, review).",
+  "Other effects: **more organic carbon at the surface** (but less deeper, so total soil carbon changes little), better aggregation and more available water, more **mycorrhizal fungi** and soil fauna, and less total and particulate P lost (though dissolved P losses can rise) (14.2, review)."],
+ mem:["Conventional: whole surface tilled, residue buried, soil bare.",
+  "Conservation: at least 30% residue cover. No-till (seed slot) and strip-till (narrow tilled strip).",
+  "Best at: cutting erosion (water and wind). Bonus: surface carbon, aggregates, mycorrhizae."],
+ pts:[{c:"Conventional tillage?",a:"Whole surface tilled (moldboard plow, disk, chisel), residue buried, soil left bare."},
+  {c:"Conservation tillage definition?",a:"At least 30% of the surface stays covered by residue."},
+  {c:"Two forms?",a:"No-till (seed slot only) and strip-till (narrow tilled strip, most surface covered)."},
+  {c:"Most effective at?",a:"Reducing erosion by water and wind."},
+  {c:"Other soil-health effects?",a:"More surface organic carbon (not deeper), better aggregation and water, more mycorrhizal fungi."}],
+ cites:"14.2; review 12/1",
+ tip:"Lecture 14.2 names a third type the transcript spells \"rich tillage\" (planting on cleaned-up strips, used with poor drainage). It reads like ridge tillage [check]. Use no-till and strip-till, the two the instructor confirmed in the review."},
+
+{n:4,
+ q:"Describe the difference between a drip system and a seepage system in terms of water dynamics. How do you expected they will affect N and P cycling differently?",
+ plain:"Drip drips a little water right at the roots. Seepage raises the water table and floods the root zone from below. Say how much water each moves, and what that does to N and P losses.",
+ needs:["b-loss","b-redox","b-sorb","b-move"],
+ model:["**Drip:** small amounts of water come out of emitters (every 6 to 12 inches) right at the root zone, on the surface or buried, so **little water percolates below the roots or runs off** (10.4, review). Efficient, but costly, makes plastic waste, and can still over-irrigate if it is left on too long (10.4).",
+  "**Seepage:** the **water table is raised** so water moves up into the root zone by capillary action (used on Florida Spodosols, for example around Hastings). It is the cheapest system but **uses a lot of water**, loses much to evaporation, can build up salts, and keeps the soil wet, at times saturated (10.4, review).",
+  "**N:** with drip, less water moves through the soil, so **less nitrate leaching**, and N can be fed in small doses through the drip (fertigation, 10.2). Under seepage, more nitrate can **leach and run off**, and where the soil goes **anoxic** (no oxygen), **denitrification** turns nitrate into N gases, another loss (2.6, review).",
+  "**P:** with drip there is less leaching, runoff and erosion, so P stays put (review). Under seepage, runoff and erosion can carry P away, and in anoxic soil iron is reduced (Fe3+ to Fe2+), so **iron oxides release sorbed phosphate** into the water, where it can be lost (4.2, review)."],
+ mem:["Drip: little water, right at the roots, so less leaching of N and P (but it can be over-run).",
+  "Seepage: lots of water, water table up: leaching, runoff, evaporation, salts.",
+  "Wet and anoxic under seepage: N lost as gas (denitrification), P released from iron oxides."],
+ pts:[{c:"Drip water dynamics?",a:"Small amounts at the root zone; little percolation or runoff."},
+  {c:"Seepage water dynamics?",a:"Raised water table, capillary rise; high water use, evaporation, wet or saturated soil."},
+  {c:"N difference?",a:"Drip: less nitrate leaching, fertigation possible. Seepage: more leaching/runoff, plus denitrification when anoxic."},
+  {c:"P difference?",a:"Drip: less runoff, erosion and leaching. Seepage: P lost with runoff and erosion, and released from reduced iron oxides when anoxic."}],
+ cites:"10.4, 10.2, 2.6, 4.2; review 12/1",
+ tip:"The instructor warned this one may come as a case study rather than \"describe X and Y\" (review 12/1). The logic stays the same: how much water moves, then what that water does to N and P."},
+
+{n:6,
+ q:"A consultant recommends that you add all your P at planting, in bands, whereas they recommend you split applications of potassium (50% at planting and 50% later in the growing season) and apply it through broadcasting. Why do they make these recommendations?",
+ plain:"Why put all the P in a strip near the seed at planting, but spread K over the whole field in two doses? The answer is how far each nutrient moves in soil, plus how salty K fertilizer is. In the review he also asked which of the 4Rs are involved.",
+ needs:["b-4r","b-move","b-sorb","b-cec"],
+ model:["Two of the 4Rs are at work: **right time** (all at planting vs split) and **right place** (band vs broadcast) (review, 10.2). Both follow from how **mobile** each nutrient is in the soil.",
+  "**P is immobile.** It reaches roots mainly by slow **diffusion** and is quickly sorbed or precipitated by Fe, Al or Ca (1.1, 4.2). A **band near the seed** shortens the distance P must diffuse and reduces its contact with soil, so less is fixed and more is taken up; banding often allows lower rates (5.2, 10.2, review). Because P does not readily leach, there is little risk in applying **all of it at planting**, when young roots need it (10.2, review). P has little salt injury risk, so it can go close to the seed (5.2, 10.2).",
+  "**K is more mobile than P** (in between N and P; even more mobile on Florida sands), so one big dose can **leach** before the crop uses it, for example after a heavy rain. **Splitting** it keeps supply matched to uptake (1.1, 10.2, review).",
+  "K fertilizers such as potassium chloride have a **high salt index**: a large band near the seed at planting can burn seedlings and delay emergence. **Broadcasting** spreads the salt out (6.3, 10.2, review)."],
+ mem:["P is immobile: band it near the roots (short diffusion, less fixation), all at planting (no leaching worry).",
+  "K is more mobile: split it so rain does not wash it out.",
+  "K is salty: broadcast it, keep it off the seed. 4Rs: right time + right place."],
+ pts:[{c:"Which of the 4Rs?",a:"Right time (planting vs split) and right place (band vs broadcast)."},
+  {c:"Why band P?",a:"Immobile, moves by slow diffusion; a band near the roots shortens the path and cuts fixation."},
+  {c:"Why all P at planting?",a:"It does not leach readily, and young roots need it early."},
+  {c:"Why split K?",a:"More mobile than P, so a single dose can leach, especially on sands after heavy rain."},
+  {c:"Why broadcast K?",a:"High salt index; banded near the seed it can injure seedlings."}],
+ cites:"10.2, 1.1, 4.2, 5.2, 6.3; review 12/1",
+ tip:"Name the Rs out loud in your answer; the instructor added \"which of the 4Rs are involved\" when he reviewed it (review 12/1)."},
+
+{n:7,
+ q:"Describe why iron availability is often limited in soils and two strategies you could use to increase its availability to plants when fertilizing for iron.",
+ plain:"Soil has lots of iron, but plants still go short. Why? Then give two fertilizer tricks that get iron into the plant anyway.",
+ needs:["b-redox","b-sorb","b-chelate","b-ph"],
+ model:["Soils usually hold a lot of **total iron**, but very little is **dissolved**. In aerated soils iron is mostly **Fe3+**, locked in iron oxides and other minerals or precipitated, so solution Fe sits **orders of magnitude below what plants need** at most pH values (8.1, 8.2, review). Availability falls further as **pH rises** (above about 7 to 7.5), and high calcium also suppresses Fe uptake (8.2, 10.3, review). Deficiency shows as yellowing between the veins of **new** leaves (8.1).",
+  "**Strategy 1: chelated Fe fertilizer** (EDTA, DTPA, EDDHA). The chelate grabs the Fe and keeps it dissolved, away from sorption and precipitation, so it can diffuse to the roots. Choose a chelate that stays stable at your soil's pH (8.2, 8.3, review).",
+  "**Strategy 2: foliar application.** Spraying Fe on the leaves **bypasses the soil** reactions completely, so uptake is more efficient; in lecture, foliar sprays often matched soil applications at a fraction of the rate (8.3, review).",
+  "Other options: **banding** Fe, which raises its concentration in a small zone and limits soil contact, helped further by an acid-forming source such as ammonium sulfate or elemental S (8.3, review); and on **high-pH** soils, **lowering pH** toward 6 to 6.5, as long as other nutrients do not suffer. Not on soils that are already acidic (review)."],
+ mem:["Lots of Fe in soil, almost none dissolved: Fe3+ locked in oxides, worse at high pH.",
+  "Fix 1: chelates keep it dissolved. Fix 2: foliar spray skips the soil.",
+  "Also: band it, or lower the pH if (and only if) it is high."],
+ pts:[{c:"Total vs available?",a:"Total Fe high; solution Fe far below plant demand."},
+  {c:"Why so little dissolved?",a:"Oxidized Fe3+ is locked in oxides and minerals or precipitated; worse at high pH (and with high Ca)."},
+  {c:"Strategy 1 and how it works?",a:"Chelated Fe (EDTA, EDDHA): keeps Fe in solution, away from sorption and precipitation."},
+  {c:"Strategy 2 and how it works?",a:"Foliar spray: bypasses the soil entirely."},
+  {c:"Bonus options?",a:"Banding (with acid-forming sources); lowering a high pH toward 6 to 6.5."}],
+ cites:"8.1, 8.2, 8.3, 10.3; review 12/1",
+ tip:"He said the same logic works for copper, zinc or manganese (review 12/1). For any \"how\" question, give the mechanism, not just the name (Exam 1 review, 0.4)."},
+
+{n:8,
+ q:"What is the difference among BMPs that focus on nutrient management, irrigation management, and protection of water resources? Describe each and give an example.",
+ plain:"BMPs (best management practices) come in three kinds. Two keep nutrients in the field; the third catches nutrients that already escaped. Describe each with one example.",
+ needs:["b-bmp","b-4r","b-loss"],
+ model:["All BMPs aim to **balance crop production with environmental protection** in a way growers can afford and carry out (13.1, review). They differ in **where** they act.",
+  "**Nutrient management** works at the **field level** to get more of the applied nutrient into the crop, so less is left to lose. Example: applying the **4Rs**, guided by **soil and tissue testing** so you do not over-fertilize; splitting N, banding, controlled-release fertilizer (13.1, 13.3, review).",
+  "**Irrigation management** keeps the water, and the nutrients dissolved in it, **in the root zone** by not over-irrigating. Example: irrigation scheduling with **soil moisture sensors**; switching from sprinklers to **drip**; maintaining the system so it waters evenly (13.3, 10.4, review).",
+  "**Water-resource protection** acts **after nutrients have left the field**: the crop can no longer use them, but they can be caught before they reach a lake, river or spring. Example: **buffer strips** and setbacks along water, **retention ponds**, **constructed wetlands**, ditch maintenance, check dams, and **fencing livestock out of streams** (13.1, 13.3, 13.4, review)."],
+ mem:["Nutrient management: feed the crop efficiently (4Rs, soil and tissue tests).",
+  "Irrigation management: keep the water in the root zone (sensors, drip, scheduling).",
+  "Water protection: catch what escaped (buffers, wetlands, ponds, fencing cattle out)."],
+ pts:[{c:"What do all BMPs share?",a:"Balance production and environmental protection, economically and technically feasible."},
+  {c:"Nutrient management plus example?",a:"Field-level nutrient efficiency: 4Rs, soil and tissue testing."},
+  {c:"Irrigation management plus example?",a:"Keep water and dissolved nutrients in the root zone: soil moisture sensors, drip, scheduling."},
+  {c:"Water-resource protection plus example?",a:"After nutrients leave the field: buffer strips, constructed wetlands, retention ponds, livestock fencing."}],
+ cites:"13.1, 13.3, 13.4, 10.4; review 12/1",
+ tip:"Skip agencies and law: the memo says you do not need which agency does which step (memo 11/11). If you want one extra line: costly BMPs are often supported by cost share, because preventing pollution is cheaper than treating it downstream (review 12/1)."},
+
+{n:9,
+ q:"Compare the benefits and challenges of integrating livestock directly in rotation vs. raising animals separately from cropland while still using their manure on cropland.",
+ plain:"Farm A grazes cattle on its fields as part of the rotation. Farm B keeps animals in a barn or poultry house and spreads their manure on its crop fields. For nutrients, what is good and hard about each?",
+ needs:["b-cn","b-loss"],
+ model:["**Integrated:** animals graze in the rotation, for example two years of row crops such as corn or peanuts, then two years of bahiagrass or bermudagrass grazed by cattle (review, 12.4).",
+  "**Integrated, benefits:** manure lands straight on the field, with **no hauling, storage or spreading**, so nutrients are recycled in place (review, 12.4). Grazing done well can **stimulate grass growth**, so the same excretion yields more forage (review). Florida sod-based rotations (bahiagrass before peanut and cotton) raised soil organic matter, water holding, earthworms and infiltration, cut disease and nematodes, raised peanut yields, and **reduced N and K fertilizer** needs (12.4).",
+  "**Integrated, challenges:** animals **do not use the field evenly**; they excrete more near water, shade or feed, so nutrients pile up in hotspots and run short elsewhere (review). **Overgrazing** erases the benefits (12.4). The farmer needs fencing, animals, new skills and equipment, and fewer years are in cash crops (12.4).",
+  "**Separate (barn, poultry house or feedlot, manure spread on cropland):** benefit, a spreader can put manure **evenly** where it is needed (review). Challenges: you need a **tractor, spreader, labor and manure storage**, and storage is both a cost and a **chance for nutrient losses** before the manure reaches the field (review). When animals and crops sit far apart, hauling manure does not pay, so manure becomes a liability and **P builds up** near livestock areas while crop areas run short (12.4)."],
+ mem:["Integrated: manure lands free on site, grazing boosts grass, soil gains (organic matter, fewer pests, less N and K fertilizer).",
+  "But: uneven dung hotspots, overgrazing risk, fencing and animal skills.",
+  "Separate: even spreading, but machinery, labor, storage losses, and hauling distance (P surplus near animals)."],
+ pts:[{c:"Describe both systems?",a:"Grazing in the rotation vs confined animals with manure hauled and spread."},
+  {c:"Integrated benefits?",a:"In-place recycling, no hauling or storage; grazing stimulates growth; soil and pest benefits."},
+  {c:"Integrated challenges?",a:"Uneven excretion (hotspots); overgrazing; fencing, animals and skills."},
+  {c:"Separate benefits?",a:"Manure can be spread uniformly where and when needed."},
+  {c:"Separate challenges?",a:"Equipment, labor, storage costs and losses; distance makes hauling uneconomic, so P piles up near livestock."}],
+ cites:"12.4; review 12/1",
+ tip:"Keep it about nutrients, as he asked: \"especially when it comes to nutrient management\" (review 12/1)."}
+];
+
+</script>
+<script>
+/* ---------- interactive prompt types: sort, match, order, choice, tf, estimate ---------- */
+function ixShuffleNot(a){ if(a.length<2) return a.slice(); var s; var tries=0; do{ s=shuffle(a); tries++; }while(tries<8 && s.every(function(v,i){return v===a[i];})); return s; }
+function ixBar(h){ return h+'<div class="ixbar"><button class="dbtn pri ixcheck">Check</button><button class="dbtn ixretry" hidden>Try again</button><button class="dbtn ixsol" hidden>Show me</button><span class="ixmsg"></span></div>'; }
+function ixSort(host,x,done){
+ var match=x.t==='match';
+ var cols=match?x.pairs.map(function(p){return p[0];}):x.cols;
+ var items=match?x.pairs.map(function(p,i){return [p[1],i];}):x.items;
+ var h='<div class="dz ixpool" data-z="-1"></div><div class="ixcols'+(match?' m':'')+'" style="--n:'+cols.length+'">';
+ cols.forEach(function(c,i){ h+='<div class="ixcol"><div class="ixh">'+esc(c)+'</div><div class="dz" data-z="'+i+'"></div></div>'; });
+ h+='</div>';
+ host.innerHTML=ixBar('<div class="ixhint">'+(match?'Drag each answer onto its term, or tap an answer, then tap the term.':'Drag each chip into a column, or tap a chip, then tap the column.')+'</div>'+h);
+ var pool=host.querySelector('.ixpool'), sel=null, locked=false, first=true;
+ var chips=shuffle(items.map(function(_,i){return i;})).map(function(i){
+   var b=document.createElement('span'); b.className='chip2'; b.setAttribute('data-i',i); b.textContent=items[i][0]; pool.appendChild(b); return b; });
+ function zoneOf(z){ return host.querySelector('.dz[data-z="'+z+'"]'); }
+ function place(chip,zone){
+   if(match && zone!==pool){ var cur=zone.querySelector('.chip2'); if(cur&&cur!==chip) pool.appendChild(cur); }
+   zone.appendChild(chip); chip.classList.remove('ok','bad');
+ }
+ function select(c){ if(sel) sel.classList.remove('sel'); sel=(sel===c)?null:c; if(sel) sel.classList.add('sel'); host.classList.toggle('picking',!!sel); }
+ chips.forEach(function(c){
+   var sx,sy,drag=false,ghost=null,pid=null;
+   function kill(){ if(ghost){ ghost.remove(); ghost=null; } c.classList.remove('lift'); }
+   function unbind(){ window.removeEventListener('pointermove',mv); window.removeEventListener('pointerup',up); window.removeEventListener('pointercancel',cn); window.removeEventListener('blur',bl); pid=null; }
+   function mv(e){
+     if(e.pointerId!==pid||locked) return;
+     if(!drag && Math.abs(e.clientX-sx)+Math.abs(e.clientY-sy)>8){ drag=true; ghost=c.cloneNode(true); ghost.classList.remove('sel'); ghost.classList.add('ghost'); document.body.appendChild(ghost); c.classList.add('lift'); }
+     if(drag&&ghost){ ghost.style.left=(e.clientX-ghost.offsetWidth/2)+'px'; ghost.style.top=(e.clientY-ghost.offsetHeight/2)+'px'; if(e.cancelable) e.preventDefault(); }
+   }
+   function end(e,cancel){
+     var was=drag, el=null;
+     if(was&&ghost){ ghost.style.display='none'; if(!cancel) el=document.elementFromPoint(e.clientX,e.clientY); }
+     kill(); drag=false; unbind();
+     if(was){ var z=el&&el.closest('.dz'); if(z&&host.contains(z)) place(c,z); if(sel) select(sel); }
+     else if(!cancel) select(c);
+   }
+   function up(e){ if(e.pointerId===pid) end(e,false); }
+   function cn(e){ if(e.pointerId===pid) end(e,true); }
+   function bl(){ if(pid!==null){ kill(); drag=false; unbind(); } }
+   c.addEventListener('pointerdown',function(e){
+     if(locked) return;
+     if(pid!==null){ kill(); unbind(); }
+     pid=e.pointerId; drag=false; sx=e.clientX; sy=e.clientY;
+     window.addEventListener('pointermove',mv,{passive:false}); window.addEventListener('pointerup',up); window.addEventListener('pointercancel',cn); window.addEventListener('blur',bl);
+   });
+ });
+ host.querySelectorAll('.dz').forEach(function(z){ z.addEventListener('click',function(e){ if(locked||!sel||e.target.closest('.chip2')) return; place(sel,z); select(sel); }); });
+ host.querySelectorAll('.ixh').forEach(function(hd){ hd.addEventListener('click',function(){ if(locked||!sel) return; place(sel,hd.nextElementSibling); select(sel); }); });
+ var msg=host.querySelector('.ixmsg'), bc=host.querySelector('.ixcheck'), br=host.querySelector('.ixretry'), bs=host.querySelector('.ixsol');
+ function finish(t,ok){ locked=true; host.classList.add('solved'); bc.hidden=true; br.hidden=true; bs.hidden=true; msg.textContent=t; done(!!ok); }
+ bc.addEventListener('click',function(){
+   if(pool.querySelector('.chip2')){ msg.textContent='Place every chip first.'; return; }
+   var right=0; chips.forEach(function(c){ var ok=+c.parentNode.getAttribute('data-z')===items[+c.getAttribute('data-i')][1]; c.classList.toggle('ok',ok); c.classList.toggle('bad',!ok); if(ok) right++; });
+   if(right===chips.length) finish('All '+right+' right.',first);
+   else { first=false; msg.textContent=right+' of '+chips.length+' right.'; br.hidden=false; bs.hidden=false; bc.hidden=true; }
+ });
+ br.addEventListener('click',function(){ chips.forEach(function(c){ if(c.classList.contains('bad')) pool.appendChild(c); c.classList.remove('ok','bad'); }); br.hidden=true; bs.hidden=true; bc.hidden=false; msg.textContent=''; });
+ bs.addEventListener('click',function(){ chips.forEach(function(c){ zoneOf(items[+c.getAttribute('data-i')][1]).appendChild(c); c.classList.remove('bad'); c.classList.add('ok'); }); finish('Here is where each one goes.',false); });
+}
+function ixOrder(host,x,done){
+ var n=x.items.length, cur=ixShuffleNot(x.items.map(function(_,i){return i;})), locked=false, first=true;
+ host.innerHTML=ixBar('<div class="ixhint">'+esc(x.hint||'Put these in order with the arrows, first at the top.')+'</div><ol class="ixord"></ol>');
+ var list=host.querySelector('.ixord');
+ function draw(marks){
+   list.innerHTML='';
+   cur.forEach(function(it,pos){
+     var li=document.createElement('li'); li.className='ixrow'+(marks?(x.items[it]===x.items[pos]?' ok':' bad'):'');
+     li.innerHTML='<span class="ixtxt">'+esc(x.items[it])+'</span><span class="ixarr"><button class="ixup" aria-label="move up"'+(pos===0||locked?' disabled':'')+'>&#9650;</button><button class="ixdn" aria-label="move down"'+(pos===n-1||locked?' disabled':'')+'>&#9660;</button></span>';
+     li.querySelector('.ixup').addEventListener('click',function(){ var t=cur[pos-1]; cur[pos-1]=cur[pos]; cur[pos]=t; draw(); });
+     li.querySelector('.ixdn').addEventListener('click',function(){ var t=cur[pos+1]; cur[pos+1]=cur[pos]; cur[pos]=t; draw(); });
+     list.appendChild(li);
+   });
+ }
+ draw();
+ var msg=host.querySelector('.ixmsg'), bc=host.querySelector('.ixcheck'), br=host.querySelector('.ixretry'), bs=host.querySelector('.ixsol');
+ function finish(t,ok){ locked=true; draw(true); host.classList.add('solved'); bc.hidden=true; br.hidden=true; bs.hidden=true; msg.textContent=t; done(!!ok); }
+ bc.addEventListener('click',function(){ var right=cur.filter(function(it,pos){return x.items[it]===x.items[pos];}).length; /* by text, so repeated items (two "Winter fallow" rows) can swap */
+   if(right===n) finish('In order.',first); else { first=false; draw(true); msg.textContent=right+' of '+n+' in the right place.'; bc.hidden=true; br.hidden=false; bs.hidden=false; } });
+ br.addEventListener('click',function(){ draw(); bc.hidden=false; br.hidden=true; bs.hidden=true; msg.textContent=''; });
+ bs.addEventListener('click',function(){ cur=x.items.map(function(_,i){return i;}); finish('Here is the order.',false); });
+}
+function ixChoice(host,x,done){
+ var h='<div class="ixhint">'+esc(x.hint||'Pick one. Wrong picks tell you why.')+'</div><div class="ixch">';
+ shuffle(x.opts.map(function(_,i){return i;})).forEach(function(i){ h+='<button class="opt ixopt" data-i="'+i+'">'+esc(x.opts[i][0])+'</button><div class="ixfb" data-f="'+i+'"></div>'; });
+ host.innerHTML=h+'</div>';
+ var solved=false, first=true;
+ host.querySelectorAll('.ixopt').forEach(function(b){ b.addEventListener('click',function(){
+   if(solved) return; var i=+b.getAttribute('data-i'), o=x.opts[i], fb=host.querySelector('[data-f="'+i+'"]');
+   b.classList.add(o[1]?'correct':'wrong'); b.disabled=true; if(o[2]){ fb.textContent=o[2]; fb.classList.add('show',o[1]?'ok':'bad'); }
+   if(o[1]){ solved=true; host.querySelectorAll('.ixopt').forEach(function(z){z.disabled=true;}); host.classList.add('solved'); done(first); } else first=false;
+ }); });
+}
+function ixTF(host,x,done){
+ var h='<div class="ixhint">'+esc(x.hint||'Quick round: true or false?')+'</div><div class="ixtf">';
+ x.items.forEach(function(it,i){ h+='<div class="tfrow" data-i="'+i+'"><div class="tfq">'+esc(it[0])+'</div><div class="tfb"><button class="dbtn" data-v="1">True</button><button class="dbtn" data-v="0">False</button></div><div class="tfw"></div></div>'; });
+ host.innerHTML=h+'</div><div class="ixbar"><span class="ixmsg"></span></div>';
+ var answered=0,right=0;
+ host.querySelectorAll('.tfrow').forEach(function(r){
+   var it=x.items[+r.getAttribute('data-i')];
+   r.querySelectorAll('button').forEach(function(b){ b.addEventListener('click',function(){
+     if(r.dataset.done) return; r.dataset.done='1'; answered++;
+     var ok=(+b.getAttribute('data-v')===1)===!!it[1]; if(ok) right++;
+     r.classList.add(ok?'ok':'bad'); b.classList.add('picked');
+     r.querySelector('.tfw').textContent=(it[1]?'True. ':'False. ')+(it[2]||'');
+     if(answered===x.items.length){ host.querySelector('.ixmsg').textContent=right+' of '+answered+' right.'; host.classList.add('solved'); done(right===answered); }
+   }); });
+ });
+}
+function ixEstimate(host,x,done){
+ var mid=x.start!=null?x.start:(x.min+x.max)/2;
+ host.innerHTML='<div class="ixhint">'+esc(x.hint||'Slide to your estimate, then lock it in.')+'</div><div class="ixest"><input type="range" min="'+x.min+'" max="'+x.max+'" step="'+x.step+'" value="'+mid+'"><div class="ixval"><b>'+mid+'</b> '+esc(x.unit||'')+'</div></div><div class="ixbar"><button class="dbtn pri ixcheck">Lock it in</button><span class="ixmsg"></span></div>';
+ var r=host.querySelector('input'), v=host.querySelector('.ixval b');
+ function fmt(n){ return (+n).toFixed(x.dec||0); }
+ r.addEventListener('input',function(){ v.textContent=fmt(r.value); });
+ host.querySelector('.ixcheck').addEventListener('click',function(e){
+   var g=+r.value, a=x.ans, off=Math.abs(g-a), tol=x.tol||x.step;
+   r.disabled=true; e.target.hidden=true; host.classList.add('solved');
+   host.querySelector('.ixmsg').innerHTML='You said <b>'+fmt(g)+'</b>. Answer: <b>'+fmt(a)+'</b> '+esc(x.unit||'')+'. '+(off<=tol?'Spot on.':(off<=3*tol?'Close.':'Off this time, see why below.'));
+   done(off<=tol);
+ });
+}
+
+/* ---------- added 2026-12-01 for the essay drills: multi (select all that apply) and gap (fill the gap). Tap only, no drag. ---------- */
+function ixMulti(host,x,done){
+ var h='<div class="ixhint">'+esc(x.hint||'Select every option that applies, then check.')+'</div><div class="ixch ixmulti">';
+ shuffle(x.opts.map(function(_,i){return i;})).forEach(function(i){ h+='<button class="opt ixopt ixm" aria-pressed="false" data-i="'+i+'"><span class="ixbox"></span>'+esc(x.opts[i][0])+'</button><div class="ixfb" data-f="'+i+'"></div>'; });
+ host.innerHTML=ixBar(h+'</div>');
+ var locked=false, first=true, btns=host.querySelectorAll('.ixm');
+ var msg=host.querySelector('.ixmsg'), bc=host.querySelector('.ixcheck'), br=host.querySelector('.ixretry'), bs=host.querySelector('.ixsol');
+ function on(b){ return b.getAttribute('aria-pressed')==='true'; }
+ btns.forEach(function(b){ b.addEventListener('click',function(){ if(locked) return; b.setAttribute('aria-pressed',on(b)?'false':'true'); b.classList.toggle('picked',on(b)); }); });
+ function clearMarks(){ btns.forEach(function(b){ b.classList.remove('correct','wrong','missed'); }); host.querySelectorAll('.ixfb').forEach(function(f){ f.className='ixfb'; f.textContent=''; }); }
+ function reveal(){ btns.forEach(function(b){ var o=x.opts[+b.getAttribute('data-i')], f=host.querySelector('[data-f="'+b.getAttribute('data-i')+'"]');
+   b.classList.remove('wrong','missed'); b.classList.toggle('correct',!!o[1]); b.classList.toggle('picked',!!o[1]); b.setAttribute('aria-pressed',o[1]?'true':'false'); b.disabled=true;
+   if(o[2]){ f.textContent=(o[1]?'Yes. ':'No. ')+o[2]; f.className='ixfb show '+(o[1]?'ok':'bad'); } }); }
+ function finish(t,ok){ locked=true; reveal(); host.classList.add('solved'); bc.hidden=true; br.hidden=true; bs.hidden=true; msg.textContent=t; done(!!ok); }
+ bc.addEventListener('click',function(){
+   var picked=0, right=0, wrong=0, missed=0;
+   btns.forEach(function(b){ var o=x.opts[+b.getAttribute('data-i')], p=on(b); if(p) picked++;
+     if(p&&o[1]){ right++; b.classList.add('correct'); } else if(p&&!o[1]){ wrong++; b.classList.add('wrong'); } else if(!p&&o[1]){ missed++; b.classList.add('missed'); } });
+   if(!picked){ msg.textContent='Pick at least one first.'; return; }
+   if(!wrong&&!missed){ finish('All '+right+' right.',first); return; }
+   first=false; locked=true;
+   msg.textContent=right+' right'+(wrong?', '+wrong+' should not be picked':'')+(missed?', '+missed+' missing':'')+'.';
+   btns.forEach(function(b){ if(b.classList.contains('wrong')){ var i=b.getAttribute('data-i'), o=x.opts[+i], f=host.querySelector('[data-f="'+i+'"]'); if(o[2]){ f.textContent=o[2]; f.className='ixfb show bad'; } } });
+   bc.hidden=true; br.hidden=false; bs.hidden=false;
+ });
+ br.addEventListener('click',function(){ locked=false; btns.forEach(function(b){ if(b.classList.contains('wrong')){ b.setAttribute('aria-pressed','false'); b.classList.remove('picked'); } }); clearMarks(); bc.hidden=false; br.hidden=true; bs.hidden=true; msg.textContent=''; });
+ bs.addEventListener('click',function(){ finish('Here are all the right ones.',false); });
+}
+function ixGap(host,x,done){
+ var parts=String(x.text).split(/\[([^\]]+)\]/), ans=[], h='<div class="ixhint">'+esc(x.hint||'Tap a word to drop it into the highlighted gap. Tap a filled gap to clear it.')+'</div><div class="ixgap">';
+ parts.forEach(function(p,i){ if(i%2){ h+='<button class="gapb" data-b="'+ans.length+'" aria-label="gap '+(ans.length+1)+'"></button>'; ans.push(p); } else h+=esc(p); });
+ h+='</div><div class="gapbank">';
+ var words=shuffle(ans.concat(x.extra||[]));
+ words.forEach(function(w,i){ h+='<button class="gapc" data-c="'+i+'">'+esc(w)+'</button>'; });
+ host.innerHTML=ixBar(h+'</div>');
+ var blanks=host.querySelectorAll('.gapb'), chips=host.querySelectorAll('.gapc'), fill=ans.map(function(){return -1;}), active=0, locked=false, first=true;
+ var msg=host.querySelector('.ixmsg'), bc=host.querySelector('.ixcheck'), br=host.querySelector('.ixretry'), bs=host.querySelector('.ixsol');
+ function nextEmpty(from){ for(var k=0;k<fill.length;k++){ var j=(from+k)%fill.length; if(fill[j]<0) return j; } return -1; }
+ function draw(){
+   blanks.forEach(function(b,i){ b.textContent=fill[i]<0?' ':words[fill[i]]; b.classList.toggle('act',!locked&&i===active); b.classList.toggle('full',fill[i]>=0); });
+   chips.forEach(function(c,i){ c.hidden=fill.indexOf(i)>=0; });
+ }
+ blanks.forEach(function(b,i){ b.addEventListener('click',function(){ if(locked) return; if(fill[i]>=0){ fill[i]=-1; b.classList.remove('ok','bad'); } active=i; draw(); }); });
+ chips.forEach(function(c,ci){ c.addEventListener('click',function(){ if(locked) return; if(active<0||fill[active]>=0) active=nextEmpty(0); if(active<0) return;
+   fill[active]=ci; blanks[active].classList.remove('ok','bad'); active=nextEmpty(active+1); draw(); }); });
+ function finish(t,ok){ locked=true; active=-1; draw(); host.classList.add('solved'); bc.hidden=true; br.hidden=true; bs.hidden=true; msg.textContent=t; done(!!ok); }
+ bc.addEventListener('click',function(){
+   if(fill.indexOf(-1)>=0){ msg.textContent='Fill every gap first.'; return; }
+   var right=0; blanks.forEach(function(b,i){ var ok=words[fill[i]]===ans[i]; b.classList.toggle('ok',ok); b.classList.toggle('bad',!ok); if(ok) right++; });
+   if(right===ans.length){ finish('All '+right+' right.',first); return; }
+   first=false; locked=true; active=-1; draw(); msg.textContent=right+' of '+ans.length+' right.'; bc.hidden=true; br.hidden=false; bs.hidden=false;
+ });
+ br.addEventListener('click',function(){ locked=false; blanks.forEach(function(b,i){ if(b.classList.contains('bad')){ fill[i]=-1; b.classList.remove('bad'); } b.classList.remove('ok'); }); active=nextEmpty(0); draw(); bc.hidden=false; br.hidden=true; bs.hidden=true; msg.textContent=''; });
+ bs.addEventListener('click',function(){ var used=[]; fill=ans.map(function(a){ for(var i=0;i<words.length;i++){ if(words[i]===a&&used.indexOf(i)<0){ used.push(i); return i; } } return -1; });
+   blanks.forEach(function(b){ b.classList.remove('bad'); b.classList.add('ok'); }); finish('Here are the right words.',false); });
+ draw();
+}
+var IXT={sort:ixSort,match:ixSort,order:ixOrder,choice:ixChoice,tf:ixTF,estimate:ixEstimate,multi:ixMulti,gap:ixGap};
+
+(function(){ if(window.__ghostSweep) return; window.__ghostSweep=1;
+ function sweep(){ document.querySelectorAll('.chip2.ghost').forEach(function(g){ g.remove(); }); document.querySelectorAll('.chip2.lift').forEach(function(x){ x.classList.remove('lift'); }); }
+ window.addEventListener('pointerdown',sweep,true);
+ document.addEventListener('visibilitychange',sweep);
+ window.addEventListener('pageshow',sweep);
+})();
+/* ---------- tabs first, so the page works even if later code throws ---------- */
+function byId(id){return document.getElementById(id);}
+(function(){
+ var tabs=document.querySelectorAll('.tab');
+ tabs.forEach(function(t){
+   t.addEventListener('click',function(){
+     tabs.forEach(function(x){x.classList.remove('on');});
+     document.querySelectorAll('.view').forEach(function(v){v.classList.remove('on');});
+     t.classList.add('on');
+     var v=byId('v-'+t.getAttribute('data-v')); if(v) v.classList.add('on');
+     state.tab=t.getAttribute('data-v'); save();
+     window.scrollTo(0,0);
+   });
+ });
+})();
+function showTab(name){ var t=document.querySelector('.tab[data-v="'+name+'"]'); if(t) t.click(); }
+
+/* ---------- state: localStorage with memory fallback (iOS file:// throws). Key fixed across redeploys. ---------- */
+var LS='nutSWS4116_final_v1';
+var _mem={};
+function _lsGet(k){try{return localStorage.getItem(k);}catch(e){return (k in _mem)?_mem[k]:null;}}
+function _lsSet(k,v){try{localStorage.setItem(k,v);}catch(e){_mem[k]=v;}}
+var state={};
+try{state=JSON.parse(_lsGet(LS)||'{}')||{};}catch(e){state={};}
+function save(){_lsSet(LS,JSON.stringify(state));}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+function md(s){return esc(s).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');}
+if(typeof BASICS==='undefined'){ window.BASICS=[]; }
+if(typeof FINAL9==='undefined'){ window.FINAL9=[]; }
+function basicById(id){ for(var i=0;i<BASICS.length;i++){ if(BASICS[i].id===id) return BASICS[i]; } return null; }
+
+/* ---------- exam countdown (ET = UTC-5 in December) ---------- */
+function renderCountdown(){
+ var el=byId('examwhen'); if(!el) return;
+ var opens=Date.UTC(2026,11,5,5,0,0), closes=Date.UTC(2026,11,9,4,59,59), now=Date.now();
+ var day=86400000, txt;
+ if(now<opens){ var d=Math.ceil((opens-now)/day); txt='Opens in '+d+' day'+(d===1?'':'s'); }
+ else if(now<=closes){ var h=Math.floor((closes-now)/3600000); txt='Open now · closes in '+(h>=48?Math.floor(h/24)+' days':h+' hours'); }
+ else txt='Closed';
+ el.textContent=txt;
+}
+
+/* ---------- progress ---------- */
+function f9Practiced(q){ var p=state['f_'+q.n]; return !!(p&&p.length); }
+function updateProg(){
+ var bd=0; BASICS.forEach(function(b){ if(state['b_'+b.id]) bd++; });
+ var fd=0; FINAL9.forEach(function(q){ if(f9Practiced(q)) fd++; });
+ var tot=BASICS.length+FINAL9.length;
+ byId('pbd').textContent=bd; byId('pbt').textContent=BASICS.length;
+ byId('pfd').textContent=fd; byId('pft').textContent=FINAL9.length;
+ byId('pf').style.width=(tot?100*(bd+fd)/tot:0)+'%';
+}
+
+/* ---------- Basics (Start here) ---------- */
+function qChip(n){ return '<button class="qchip" data-goq="'+n+'">Q'+n+'</button>'; }
+function bindGoQ(root){
+ root.querySelectorAll('[data-goq]').forEach(function(b){ b.addEventListener('click',function(e){ e.preventDefault(); e.stopPropagation(); goQ(+b.getAttribute('data-goq')); }); });
+}
+function goQ(n){
+ showTab('final');
+ var d=byId('q-'+n); if(!d) return;
+ d.open=true; state['qo_'+n]=1; save();
+ setTimeout(function(){ d.scrollIntoView({behavior:'smooth',block:'start'}); },60);
+}
+function goBasic(id){
+ showTab('basics');
+ var d=byId(id); if(!d) return;
+ d.open=true;
+ setTimeout(function(){ d.scrollIntoView({behavior:'smooth',block:'start'}); },60);
+}
+function renderBasics(){
+ var host=byId('basics'); if(!host) return; host.innerHTML='';
+ BASICS.forEach(function(b,i){
+   var det=document.createElement('details'); det.className='lec bcard'+(state['b_'+b.id]?' studied':''); det.id=b.id;
+   if(state['bo_'+b.id]) det.open=true;
+   var h='<summary><span class="num">'+(i+1)+'</span><span class="ttl">'+esc(b.t)+'<span class="cv">Needed for '+b.qs.map(function(n){return 'Q'+n;}).join(', ')+'</span></span><span class="meta"><span class="bdone">'+(state['b_'+b.id]?'&#10003; checked':'')+'</span></span><span class="chev">&#8250;</span></summary>';
+   h+='<div class="lbody">';
+   h+='<div class="bserves">Serves practice question'+(b.qs.length>1?'s':'')+' '+b.qs.map(qChip).join(' ')+'</div>';
+   h+='<p class="bplain">'+md(b.plain)+'</p>';
+   if(b.fig && typeof BFIG!=='undefined' && BFIG[b.fig]) h+='<div class="bfig">'+BFIG[b.fig]+'</div>';
+   h+='<div class="banal"><span>Picture it</span>'+md(b.analogy)+'</div>';
+   if(b.more&&b.more.length) h+='<ul class="bmore">'+b.more.map(function(x){return '<li>'+md(x)+'</li>';}).join('')+'</ul>';
+   if(b.flag) h+='<div class="bflag"><b>Lecture slip.</b> '+md(b.flag)+'</div>';
+   h+='<div class="bcite">Lectures: '+esc(b.cite)+'</div>';
+   if(b.ck) h+='<div class="sec">Check yourself</div><div class="pr bck"><div class="prq">'+esc(b.ck.q)+'</div><div class="ix"></div></div>';
+   h+='</div>';
+   det.innerHTML=h;
+   det.addEventListener('toggle',function(){ state['bo_'+b.id]=det.open?1:0; save(); });
+   bindGoQ(det);
+   if(b.ck && IXT[b.ck.t]){
+     try{ IXT[b.ck.t](det.querySelector('.ix'),b.ck,function(){
+       state['b_'+b.id]=1; save(); det.classList.add('studied');
+       det.querySelector('.bdone').innerHTML='&#10003; checked'; updateProg();
+     }); }catch(err){ if(window.console) console.error('basic',b.id,err); }
+   }
+   host.appendChild(det);
+ });
+}
+
+/* ---------- Final 9 ---------- */
+var F9_LS='nutSWS4116_final_drafts_v1';
+var drafts={};
+try{drafts=JSON.parse(_lsGet(F9_LS)||'{}')||{};}catch(e){drafts={};}
+function draftSave(){ try{_lsSet(F9_LS,JSON.stringify(drafts));}catch(e){} }
+function renderFinal9(){
+ var host=byId('final9'); if(!host) return; host.innerHTML='';
+ FINAL9.forEach(function(q,qi){
+   var det=document.createElement('details'); det.className='lec f9'+(q.crit?' crit':'')+(f9Practiced(q)?' studied':''); det.id='q-'+q.n;
+   if(state['qo_'+q.n]) det.open=true;
+   var got=state['f_'+q.n]||[];
+   var h='<summary><span class="num">Q'+q.n+'</span><span class="ttl">'+esc(q.q)+(q.crit?'<span class="critpill">very critical</span>':'')+'</span><span class="meta"><b class="fcount">'+got.length+'/'+q.pts.length+'</b> points</span><span class="chev">&#8250;</span></summary>';
+   h+='<div class="lbody">';
+   h+='<div class="fsec">What it is asking, in plain words</div><p class="fplain">'+md(q.plain)+'</p>';
+   h+='<div class="fsec">Basics it needs</div><div class="fneeds">'+q.needs.map(function(id){ var b=basicById(id); return b?'<button class="bchip" data-gob="'+id+'">'+esc(b.t)+'</button>':''; }).join('')+'</div>';
+   h+='<div class="fsec">Build it yourself</div><p class="fhint">Write your answer (it stays on this device), then open each point below. Tick the ones your answer already had.</p>';
+   h+='<textarea class="fdraft" rows="6" placeholder="Your short answer...">'+esc(drafts[q.n]||'')+'</textarea>';
+   h+='<ol class="fpts">';
+   q.pts.forEach(function(p,i){
+     var on=got.indexOf(i)>=0;
+     h+='<li class="fpt'+(on?' had':'')+'" data-i="'+i+'"><button class="fcue">'+esc(p.c)+'</button><div class="fans">'+md(p.a)+'</div><label class="tick"><input type="checkbox"'+(on?' checked':'')+'> I had this</label></li>';
+   });
+   h+='</ol><div class="fscore"></div>';
+   h+='<div class="fsec">Model answer (the full-points version)</div><div class="fmodel">'+q.model.map(function(p){return '<p>'+md(p)+'</p>';}).join('')+'</div>';
+   h+='<div class="fsec">Memory version</div><ol class="fmem">'+q.mem.map(function(m){return '<li>'+md(m)+'</li>';}).join('')+'</ol>';
+   if(q.tip) h+='<div class="ftip"><b>From the instructor.</b> '+md(q.tip)+'</div>';
+   h+='<div class="bcite">Lectures: '+esc(q.cites)+'</div>';
+   h+='</div>';
+   det.innerHTML=h;
+   det.addEventListener('toggle',function(){ state['qo_'+q.n]=det.open?1:0; save(); });
+   det.querySelectorAll('[data-gob]').forEach(function(b){ b.addEventListener('click',function(){ goBasic(b.getAttribute('data-gob')); }); });
+   var ta=det.querySelector('.fdraft'); ta.addEventListener('input',function(){ drafts[q.n]=ta.value; draftSave(); });
+   function score(){
+     var g=state['f_'+q.n]||[];
+     det.querySelector('.fcount').textContent=g.length+'/'+q.pts.length;
+     det.querySelector('.fscore').textContent=g.length?('You had '+g.length+' of '+q.pts.length+' points.'+(g.length===q.pts.length?' Full marks.':' Read the model answer for the rest, then try again tomorrow.')):'';
+     det.classList.toggle('studied',g.length>0); updateProg();
+   }
+   det.querySelectorAll('.fpt').forEach(function(li){
+     var i=+li.getAttribute('data-i');
+     li.querySelector('.fcue').addEventListener('click',function(){ li.classList.toggle('open'); });
+     li.querySelector('input').addEventListener('change',function(e){
+       var g=(state['f_'+q.n]||[]).filter(function(x){return x!==i;});
+       if(e.target.checked){ g.push(i); li.classList.add('open'); }
+       state['f_'+q.n]=g; save(); li.classList.toggle('had',e.target.checked); score();
+     });
+   });
+   score();
+   host.appendChild(det);
+ });
+}
+
+function restoreTab(){ var t=state.tab&&document.querySelector('.tab[data-v="'+state.tab+'"]'); if(t) showTab(state.tab); }
+
+/* ---------- boot, every init guarded ---------- */
+['renderCountdown','renderBasics','renderFinal9','updateProg','restoreTab']
+  .forEach(function(fn){ try{ window[fn](); }catch(e){ if(window.console) console.error(fn,e); } });
+
+</script>
+</body>
+</html>
